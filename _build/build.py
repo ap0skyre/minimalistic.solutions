@@ -99,6 +99,15 @@ def schema(lang, m):
                    'screenshot': [f'{SITE}/assets/img/killswitch/{s}.webp' for s in shots],
                    'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
                    'publisher': ORG}, crumbs(lang, m)]
+    elif kind == 'deaddrop':
+        shots = ['map', 'note', 'wheel', 'sonar', 'projects', 'themes']
+        graph += [{'@type': 'MobileApplication', 'name': 'DEADDROP: Notes & Mind Map', 'url': url(lang, m['out']),
+                   'operatingSystem': 'Android', 'applicationCategory': 'ProductivityApplication',
+                   'description': desc, 'inLanguage': lang,
+                   'image': f'{SITE}/assets/img/deaddrop/icon.webp',
+                   'screenshot': [f'{SITE}/assets/img/deaddrop/{s}.webp' for s in shots],
+                   'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+                   'publisher': ORG}, crumbs(lang, m)]
     elif kind == 'badsector':
         shots = ['tel-board', 'holo-hint', 'sam-board', 'tel-analysis', 'sam-intro']
         graph += [{'@type': ['MobileApplication', 'VideoGame'], 'name': 'BADSECTOR', 'url': url(lang, m['out']),
@@ -194,15 +203,30 @@ def topbar(lang, m, P):
     def cur(k):
         return ' aria-current="page"' if k == active else ''
 
-    links = [
-        ('apps', f'{P}#apps', L('Apps', 'Aplikacje')),
-        ('outlier', f'{P}outlier/', 'Outlier'),
-        ('killswitch', f'{P}killswitch/', 'Killswitch'),
-        ('badsector', f'{P}badsector/', 'Badsector'),
-        ('contact', f'{P}#contact', L('Contact', 'Kontakt')),
+    # Apps and Games open as drop-downs on wide screens and as groups in the phone sheet.
+    groups = [
+        ('apps', L('Apps', 'Aplikacje'), f'{P}#apps', L('All apps', 'Wszystkie aplikacje'), [
+            ('outlier', f'{P}outlier/', 'Outlier', L('RPG fitness tracker', 'Fitness tracker RPG'), 'var(--outlier)', ''),
+            ('killswitch', f'{P}killswitch/', 'Killswitch', L('Infinite scroll blocker', 'Blokada nieskończonego scrolla'), 'var(--killswitch)', ''),
+            ('deaddrop', f'{P}deaddrop/', 'Deaddrop', L('Encrypted notes on a map', 'Szyfrowane notatki na mapie'), 'var(--deaddrop)', ' data-round'),
+        ]),
+        ('games', L('Games', 'Gry'), f'{P}#games', L('All games', 'Wszystkie gry'), [
+            ('badsector', f'{P}badsector/', 'Badsector', L('No-guess minesweeper', 'Saper bez zgadywania'), 'var(--badsector)', ''),
+        ]),
     ]
-    nav = ''.join(f'<li><a href="{h}"{cur(k)}>{t}</a></li>' for k, h, t in links)
-    sheet = ''.join(f'<li><a href="{h}">{t}<small>{"&#8599;" if k in ("outlier", "killswitch", "badsector") else "&#8600;"}</small></a></li>' for k, h, t in links)
+    contact = (f'{P}#contact', L('Contact', 'Kontakt'))
+    nav = ''
+    sheet = ''
+    for gid, name, all_href, all_name, items in groups:
+        here = ' data-current' if active in [k for k, *_ in items] else ''
+        lis = ''.join(f'<li><a href="{h}" style="--c:{c}"{r}{cur(k)}><b>{t}</b><small>{d}</small></a></li>'
+                      for k, h, t, d, c, r in items)
+        nav += (f'<li class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-{gid}"{here}>{name}<i aria-hidden="true"></i></button>'
+                f'<ul class="dd-menu" id="dd-{gid}">{lis}<li><a class="dd-all" href="{all_href}">{all_name}<span aria-hidden="true">&#8600;</span></a></li></ul></li>')
+        sheet += f'<li class="sheet-h"><span class="mono-label">{name}</span></li>'
+        sheet += ''.join(f'<li><a href="{h}"{cur(k)}>{t}<small>&#8599;</small></a></li>' for k, h, t, *_ in items)
+    nav += f'<li><a href="{contact[0]}">{contact[1]}</a></li>'
+    sheet += f'<li><a href="{contact[0]}">{contact[1]}<small>&#8600;</small></a></li>'
     sw = lang_switch(lang, m)
     login = (f'<a class="btn btn--ghost" href="{LOGIN}" rel="nofollow">'
              f'<span class="t">{L("Login", "Zaloguj")}</span><span class="g" aria-hidden="true"><i>&#8599;</i></span></a>')
@@ -241,14 +265,15 @@ def footer(lang, m, P, A):
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="{P or './'}"><span class="brand-mark" aria-hidden="true"></span><span>minimalistic<span class="dim">.solutions</span></span></a>
-        <p>{L('Independent Android studio. Small apps with no ads and clear privacy policies.',
-              'Niezależne studio aplikacji na Androida. Proste aplikacje bez reklam, z czytelną polityką prywatności.')}</p>
+        <p>{L('Independent studio. Small apps and games with no ads and clear privacy policies.',
+              'Niezależne studio. Proste aplikacje i gry bez reklam, z czytelną polityką prywatności.')}</p>
       </div>
       <div>
-        <h2 class="foot-h">{L('Apps', 'Aplikacje')}</h2>
+        <h2 class="foot-h">{L('Apps &amp; games', 'Aplikacje i gry')}</h2>
         <ul>
           <li><a href="{P}outlier/">Outlier</a></li>
           <li><a href="{P}killswitch/">Killswitch</a></li>
+          <li><a href="{P}deaddrop/">DEADDROP</a></li>
           <li><a href="{P}badsector/">BADSECTOR</a></li>
           <li><a href="{PLAY[lang]}" rel="noopener">{L('Outlier on Google Play', 'Outlier w Google Play')} &#8599;</a></li>
           <li><a href="{PLAY_KS[lang]}" rel="noopener">{L('Killswitch on Google Play', 'Killswitch w Google Play')} &#8599;</a></li>
@@ -260,6 +285,8 @@ def footer(lang, m, P, A):
           <li><a href="{P}outlier/privacy-policy/">{L('Outlier privacy', 'Outlier: prywatność')}</a></li>
           <li><a href="{P}outlier/delete-account/">{L('Outlier account deletion', 'Outlier: usunięcie konta')}</a></li>
           <li><a href="{P}killswitch/privacy-policy/">{L('Killswitch privacy', 'Killswitch: prywatność')}</a></li>
+          <li><a href="{P}deaddrop/privacy-policy/">{L('DEADDROP privacy', 'DEADDROP: prywatność')}</a></li>
+          <li><a href="{P}deaddrop/terms/">{L('DEADDROP terms', 'DEADDROP: warunki')}</a></li>
           <li><a href="{P}badsector/privacy-policy/">{L('BADSECTOR privacy', 'BADSECTOR: prywatność')}</a></li>
           <li><a href="{P}badsector/terms/">{L('BADSECTOR terms', 'BADSECTOR: warunki')}</a></li>
           <li><a href="{P}badsector/delete-data/">{L('BADSECTOR data deletion', 'BADSECTOR: usunięcie danych')}</a></li>

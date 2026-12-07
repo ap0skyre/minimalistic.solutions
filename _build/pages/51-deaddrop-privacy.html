@@ -1,0 +1,294 @@
+<!--{
+"out": "deaddrop/privacy-policy/index.html",
+"depth": 2,
+"crumb": "deaddrop",
+"theme": "theme-deaddrop",
+"favicon": "deaddrop.svg",
+"back": "../",
+"back_name": "DEADDROP",
+"title_en": "DEADDROP privacy policy | minimalistic.solutions",
+"title_pl": "DEADDROP: polityka prywatności | minimalistic.solutions",
+"desc": "DEADDROP privacy policy. The app has no internet access, collects nothing and shows no ads. Notes are encrypted on your phone; exports are locked with your password.",
+"schema": "doc",
+"desc_pl": "Polityka prywatności DEADDROP. Aplikacja nie ma dostępu do internetu, niczego nie zbiera i nie ma reklam. Notatki są szyfrowane na telefonie, a eksport chroni Twoje hasło."
+}-->
+
+<header class="doc-head">
+  <div class="wrap">
+    <p class="mono-label" data-scramble>legal_doc // deaddrop // privacy_policy.txt</p>
+    <h1 class="h-display"><span lang="en">Privacy policy</span><span lang="pl">Polityka prywatności</span></h1>
+    <dl class="doc-meta">
+      <div><dt><span lang="en">App</span><span lang="pl">Aplikacja</span></dt><dd>DEADDROP</dd></div>
+      <div><dt><span lang="en">Version</span><span lang="pl">Wersja</span></dt><dd>1.0</dd></div>
+      <div><dt><span lang="en">Last updated</span><span lang="pl">Ostatnia zmiana</span></dt><dd><span lang="en">December 7, 2026</span><span lang="pl">7 grudnia 2026</span></dd></div>
+      <div><dt><span lang="en">Contact</span><span lang="pl">Kontakt</span></dt><dd><a class="tlink" href="mailto:{{MAIL}}">{{MAIL}}</a></dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============================ ENGLISH ============================ -->
+<div class="doc wrap" lang="en">
+<!--TOC-->
+<div class="prose">
+
+<section id="who">
+<h2>Who we are</h2>
+<p>DEADDROP ("the App") is an independent Android notes app in which notes are bubbles on a map, linked by what they mean to each other. It is made by minimalistic.solutions: there is no company behind it and no team, just one developer. This policy covers the App as distributed on Google Play under the package name <code>com.minimalistic.deaddrop</code>.</p>
+<p>For any privacy-related question, write to the address at the bottom of this page.</p>
+</section>
+
+<section id="short">
+<h2>The short version</h2>
+<div class="note"><b>POLICY</b>DEADDROP has no internet access. It collects nothing, sends nothing and shows no ads. There is no account, no server, no analytics SDK and no tracking of any kind. Your notes are encrypted on your phone, and uninstalling the App deletes all of them.</div>
+<p>Notes can hold personal things, so the rest of this document says exactly what the App keeps on your phone, how it protects it, and the two permissions it uses.</p>
+</section>
+
+<section id="collect">
+<h2>Data we collect</h2>
+<p>None. Not "anonymised", not "aggregated": none. The App does not hold Android's <code>INTERNET</code> permission, so it has no way to send anything to us or to anyone else. This is checked every time the App is built: a version that asked for internet access would fail to build. Specifically, we never receive:</p>
+<ul>
+<li>Your notes, photos, voice notes or anything else you put in the App</li>
+<li>Your name, email address, phone number, or any account identifier. There is no account</li>
+<li>An advertising ID, device ID, or any other persistent identifier</li>
+<li>Location data, precise or coarse</li>
+<li>Your contacts, files or other apps' data</li>
+<li>Usage analytics, crash reports, or diagnostic logs</li>
+<li>Payment information. The App has no purchases of any kind</li>
+</ul>
+<div class="note"><b>POLICY</b>We do not sell your data, because we do not have any of your data to sell.</div>
+</section>
+
+<section id="stored">
+<h2>Data stored on your device</h2>
+<p>Everything the App keeps lives in its own private storage, which Android isolates from other apps. In full, that is:</p>
+<table class="table">
+<thead><tr><th>Stored</th><th>How</th></tr></thead>
+<tbody>
+<tr><td><small>NOTES</small>Titles, text, checklists, code, tags, categories, links between notes and where each bubble sits on its map</td><td>Encrypted with AES-256-GCM. The key is created on your phone and kept by Android Keystore; it never leaves the phone and the App never shows it</td></tr>
+<tr><td><small>PHOTOS</small>Pictures you add to notes</td><td>Scaled down to at most 2048 px, stripped of their metadata (including location and camera details), then encrypted like notes</td></tr>
+<tr><td><small>VOICE NOTES</small>Recordings you make in notes</td><td>Recorded into the App's private cache and encrypted into the note as soon as you stop; the plain recording is deleted at once. Playback decrypts into memory only</td></tr>
+<tr><td><small>NOTE HEAT</small>When you last opened your notes, the 400 most recent</td><td>Used only to make recently touched bubbles glow warmer. Never exported</td></tr>
+<tr><td><small>SETTINGS</small>Theme, themes you made, language, haptics, calm motion, tilt, app lock and its delay</td><td>So the App looks and behaves the way you set it</td></tr>
+</tbody>
+</table>
+<p>That is the complete list. None of it leaves your device unless you export it yourself (section 06).</p>
+</section>
+
+<section id="perms">
+<h2>Permissions</h2>
+<h3>Microphone (<code>RECORD_AUDIO</code>)</h3>
+<p>Used only to record voice notes. Android asks you for it the first time you start a recording, never earlier. The App records only while the recording control is running and never listens in the background. If you decline, every other feature keeps working.</p>
+<h3>Biometric prompt (<code>USE_BIOMETRIC</code>)</h3>
+<p>Used only for the optional app lock. When the lock is on, the App asks Android to confirm it is you, with your fingerprint or your phone's own screen lock. Android handles the check and tells the App only whether it succeeded. The App never sees, receives or stores your fingerprint, face data, PIN or password.</p>
+<h3>What the App does not request</h3>
+<ul>
+<li><strong>Internet:</strong> not requested, as described in section 03</li>
+<li><strong>Storage:</strong> photos come through Android's own photo picker, which hands the App only the pictures you choose</li>
+<li><strong>Location, contacts, camera, phone:</strong> not requested</li>
+</ul>
+<h3>Other things the App touches</h3>
+<ul>
+<li><strong>Motion sensor:</strong> the optional tilt effect reads which way the phone is held, in memory, to lean the map. No permission is needed and nothing is stored</li>
+<li><strong>Clipboard:</strong> written only when you tap Copy on a theme code, and read only when you tap Paste to add one</li>
+<li><strong>Link suggestions:</strong> worked out on your phone from words your notes share. Nothing is looked up anywhere</li>
+</ul>
+</section>
+
+<section id="export">
+<h2>Export, import and backup</h2>
+<p>Android's cloud backup and device-to-device transfer are switched off for the App, so your notes are not copied to Google Drive or to a new phone behind your back. To move notes, you export them yourself:</p>
+<ul>
+<li>An export is a single <code>.deaddrop</code> file holding your notes, their photos and voice notes, and the themes you made</li>
+<li>It is locked with a password you choose, at least 8 characters long. The key is derived from it with PBKDF2-HMAC-SHA256 over 120,000 rounds and a fresh random salt for every file, and the content is encrypted with AES-256-GCM, so any change to the file is detected</li>
+<li>You decide where the file goes: you save it through Android's file picker or send it with the share menu. Whichever app or service you send it to receives only the encrypted file, under its own privacy policy</li>
+<li>Importing adds the notes in the file to the ones you have. Where the same note exists in both, the newer version is kept. Import never deletes a note</li>
+</ul>
+<div class="note"><b>NOTE</b>We never see your password and cannot recover it. If you forget it, the file cannot be opened by anyone, including us.</div>
+</section>
+
+<section id="third">
+<h2>Third-party services</h2>
+<p>None. The App contains no advertising network, no analytics or crash-reporting library (no Firebase, Crashlytics, Sentry or similar), no sign-in provider and no cloud storage. Besides its own code it uses only open-source libraries for its interface (Android Jetpack and a blur effect), and none of them send or collect anything.</p>
+<p>The App is distributed through Google Play, and Google collects its own data about installs under <a href="https://policies.google.com/privacy" rel="noopener">its own privacy policy</a>. If you have allowed your phone to share usage and diagnostics with Google, Google Play may show us anonymous, aggregated statistics such as install counts and crash rates. They do not identify you and contain nothing from your notes.</p>
+</section>
+
+<section id="rights">
+<h2>Your rights</h2>
+<h3>European Union (GDPR)</h3>
+<p>GDPR grants you rights over personal data a controller holds about you. We hold none of yours, so in practice these rights are met by how the App is built rather than by a request process, but they are stated here in full:</p>
+<div class="rights">
+<div><b>Access</b><p>Everything the App keeps is visible inside it. Nothing is held elsewhere.</p></div>
+<div><b>Rectification</b><p>Edit any note or setting in the App at any time.</p></div>
+<div><b>Erasure</b><p>Delete notes in the App, or uninstall it. Uninstalling removes everything at once.</p></div>
+<div><b>Portability</b><p>Export your notes to a <code>.deaddrop</code> file whenever you like (section 06).</p></div>
+<div><b>Object / withdraw</b><p>Revoke the microphone permission in Android Settings, or turn the lock off.</p></div>
+<div><b>Complaint</b><p>In Poland, the President of the Personal Data Protection Office (UODO), or your own national authority.</p></div>
+</div>
+<h3>California (CCPA / CPRA)</h3>
+<p>We do not collect, sell, or share personal information as those terms are defined under California law. There is no data to request, delete, or opt out of.</p>
+</section>
+
+<section id="age">
+<h2>Minimum age</h2>
+<p>The App is intended for users aged 13 and older. Because it collects no personal data from anyone, it cannot collect personal data from a child.</p>
+</section>
+
+<section id="security">
+<h2>Data security and retention</h2>
+<p>Your notes are encrypted before they are written to storage, with a key that Android Keystore keeps for the App alone. The optional app lock adds your fingerprint or screen lock on top, after a delay you choose. Keeping your phone's screen lock on and its software up to date is the single most effective thing you can do for it.</p>
+<ul>
+<li><strong>Notes, photos, voice notes:</strong> kept until you delete them or uninstall the App</li>
+<li><strong>Note heat:</strong> only the 400 most recent openings, older ones are dropped automatically</li>
+<li><strong>Settings:</strong> kept until you change them or uninstall</li>
+<li><strong>Exports:</strong> kept wherever you put them, until you delete them</li>
+</ul>
+<p>Uninstalling the App deletes its storage and its Keystore key together, so nothing readable is left behind. There is no server-side retention period, because there is no server.</p>
+</section>
+
+<section id="changes">
+<h2>Policy changes</h2>
+<p>We may update this Privacy Policy from time to time. When we do, the "Last updated" date at the top of this page changes. If a future version of the App ever starts sending or collecting any data at all, that will be described here and announced inside the App before it takes effect.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Questions, concerns, or anything in this policy you think is wrong: write directly.</p>
+<div class="mail-cta"><a class="btn btn--solid" href="mailto:{{MAIL}}"><span class="t">{{MAIL}}</span><span class="g" aria-hidden="true"><i>@</i></span></a></div>
+</section>
+
+</div>
+</div><!--/doc-->
+
+<!-- ============================ POLSKI ============================ -->
+<div class="doc wrap" lang="pl">
+<!--TOC-->
+<div class="prose">
+<p class="translation-note">Tłumaczenie polskie ma charakter informacyjny. W razie rozbieżności rozstrzyga wersja angielska.</p>
+
+<section id="pl-who">
+<h2>Kim jesteśmy</h2>
+<p>DEADDROP („Aplikacja”) to niezależna aplikacja do notatek na Androida, w której notatki są bąblami na mapie, połączonymi według tego, co dla siebie znaczą. Tworzy ją minimalistic.solutions: nie stoi za nią firma ani zespół, tylko jeden programista. Ta polityka dotyczy Aplikacji rozpowszechnianej w Google Play pod nazwą pakietu <code>com.minimalistic.deaddrop</code>.</p>
+<p>W sprawach prywatności napisz na adres podany na dole tej strony.</p>
+</section>
+
+<section id="pl-short">
+<h2>W skrócie</h2>
+<div class="note"><b>ZASADA</b>DEADDROP nie ma dostępu do internetu. Niczego nie zbiera, niczego nie wysyła i nie wyświetla reklam. Nie ma konta, serwera, SDK analitycznego ani żadnego śledzenia. Notatki są szyfrowane na telefonie, a odinstalowanie Aplikacji usuwa je wszystkie.</div>
+<p>W notatkach bywają osobiste rzeczy, dlatego dalsza część dokumentu mówi dokładnie, co Aplikacja przechowuje na telefonie, jak to chroni i do czego służą jej dwa uprawnienia.</p>
+</section>
+
+<section id="pl-collect">
+<h2>Jakie dane zbieramy</h2>
+<p>Żadnych. Nie „zanonimizowanych”, nie „zagregowanych”: żadnych. Aplikacja nie ma uprawnienia Androida <code>INTERNET</code>, więc nie może niczego wysłać ani nam, ani nikomu innemu. Jest to sprawdzane przy każdym budowaniu Aplikacji: wersja, która prosiłaby o dostęp do internetu, nie zbudowałaby się. W szczególności nigdy nie otrzymujemy:</p>
+<ul>
+<li>Twoich notatek, zdjęć, notatek głosowych ani niczego innego, co umieszczasz w Aplikacji</li>
+<li>Imienia, adresu e-mail, numeru telefonu ani żadnego identyfikatora konta. Konta nie ma</li>
+<li>Identyfikatora reklamowego, identyfikatora urządzenia ani innego trwałego identyfikatora</li>
+<li>Danych o lokalizacji, dokładnej ani przybliżonej</li>
+<li>Kontaktów, plików ani danych innych aplikacji</li>
+<li>Statystyk użycia, raportów o awariach ani logów diagnostycznych</li>
+<li>Danych płatniczych. Aplikacja nie ma żadnych zakupów</li>
+</ul>
+<div class="note"><b>ZASADA</b>Nie sprzedajemy Twoich danych, bo nie mamy żadnych Twoich danych, które moglibyśmy sprzedać.</div>
+</section>
+
+<section id="pl-stored">
+<h2>Dane zapisane na telefonie</h2>
+<p>Wszystko, co Aplikacja przechowuje, znajduje się w jej prywatnej pamięci, którą Android oddziela od innych aplikacji. Pełna lista:</p>
+<table class="table">
+<thead><tr><th>Co</th><th>Jak</th></tr></thead>
+<tbody>
+<tr><td><small>NOTATKI</small>Tytuły, tekst, listy zadań, kod, tagi, kategorie, połączenia między notatkami i miejsce każdego bąbla na mapie</td><td>Szyfrowane AES-256-GCM. Klucz powstaje na telefonie i przechowuje go Android Keystore; nigdy nie opuszcza telefonu, a Aplikacja nigdy go nie pokazuje</td></tr>
+<tr><td><small>ZDJĘCIA</small>Obrazy dodane do notatek</td><td>Zmniejszane do najwyżej 2048 px, pozbawiane metadanych (w tym lokalizacji i danych aparatu), a potem szyfrowane jak notatki</td></tr>
+<tr><td><small>NOTATKI GŁOSOWE</small>Nagrania zrobione w notatkach</td><td>Nagrywane do prywatnej pamięci podręcznej Aplikacji i szyfrowane do notatki, gdy tylko zatrzymasz nagrywanie; jawne nagranie jest od razu usuwane. Odtwarzanie odszyfrowuje dźwięk tylko w pamięci</td></tr>
+<tr><td><small>TEMPERATURA</small>Kiedy ostatnio otwierałeś notatki, 400 ostatnich otwarć</td><td>Służy tylko temu, żeby ostatnio ruszane bąble świeciły cieplej. Nigdy nie trafia do eksportu</td></tr>
+<tr><td><small>USTAWIENIA</small>Motyw, motywy, które stworzyłeś, język, wibracje, spokojny ruch, przechył, blokada Aplikacji i jej opóźnienie</td><td>Żeby Aplikacja wyglądała i działała tak, jak ją ustawisz</td></tr>
+</tbody>
+</table>
+<p>To pełna lista. Nic z tego nie opuszcza telefonu, chyba że sam to wyeksportujesz (punkt 06).</p>
+</section>
+
+<section id="pl-perms">
+<h2>Uprawnienia</h2>
+<h3>Mikrofon (<code>RECORD_AUDIO</code>)</h3>
+<p>Służy tylko do nagrywania notatek głosowych. Android pyta o nie przy pierwszym nagraniu, nigdy wcześniej. Aplikacja nagrywa tylko wtedy, gdy nagrywanie jest włączone, i nigdy nie nasłuchuje w tle. Jeśli odmówisz, wszystkie inne funkcje działają dalej.</p>
+<h3>Okno biometryczne (<code>USE_BIOMETRIC</code>)</h3>
+<p>Służy tylko do opcjonalnej blokady Aplikacji. Gdy blokada jest włączona, Aplikacja prosi Androida o potwierdzenie, że to Ty: odciskiem palca albo blokadą ekranu telefonu. Sprawdzenie wykonuje Android i przekazuje Aplikacji tylko, czy się udało. Aplikacja nigdy nie widzi, nie otrzymuje ani nie zapisuje odcisku palca, danych twarzy, kodu PIN ani hasła.</p>
+<h3>O co Aplikacja nie prosi</h3>
+<ul>
+<li><strong>Internet:</strong> nie jest wymagany, jak opisano w punkcie 03</li>
+<li><strong>Pamięć:</strong> zdjęcia przychodzą przez systemowy wybór zdjęć Androida, który przekazuje Aplikacji tylko obrazy wybrane przez Ciebie</li>
+<li><strong>Lokalizacja, kontakty, aparat, telefon:</strong> nie są wymagane</li>
+</ul>
+<h3>Inne rzeczy, z których Aplikacja korzysta</h3>
+<ul>
+<li><strong>Czujnik ruchu:</strong> opcjonalny efekt przechyłu odczytuje w pamięci, jak trzymasz telefon, żeby pochylić mapę. Nie wymaga uprawnienia i niczego nie zapisuje</li>
+<li><strong>Schowek:</strong> zapisywany tylko, gdy stukniesz Kopiuj przy kodzie motywu, i odczytywany tylko, gdy stukniesz Wklej, żeby dodać motyw</li>
+<li><strong>Podpowiedzi połączeń:</strong> wyliczane na telefonie ze słów, które notatki mają wspólne. Niczego się nigdzie nie sprawdza</li>
+</ul>
+</section>
+
+<section id="pl-export">
+<h2>Eksport, import i kopie zapasowe</h2>
+<p>Kopia zapasowa Androida w chmurze i przenoszenie danych między urządzeniami są dla Aplikacji wyłączone, więc notatki nie są kopiowane na Dysk Google ani na nowy telefon bez Twojej wiedzy. Żeby przenieść notatki, eksportujesz je sam:</p>
+<ul>
+<li>Eksport to jeden plik <code>.deaddrop</code> z notatkami, ich zdjęciami i notatkami głosowymi oraz motywami, które stworzyłeś</li>
+<li>Plik jest zamknięty hasłem, które wybierasz, o długości co najmniej 8 znaków. Klucz powstaje z hasła przez PBKDF2-HMAC-SHA256 w 120 000 rundach z nową, losową solą dla każdego pliku, a treść jest szyfrowana AES-256-GCM, więc każda zmiana w pliku zostanie wykryta</li>
+<li>To Ty decydujesz, dokąd plik trafi: zapisujesz go przez systemowy wybór plików albo wysyłasz przez menu udostępniania. Aplikacja lub usługa, do której go wyślesz, dostaje tylko zaszyfrowany plik, na zasadach własnej polityki prywatności</li>
+<li>Import dodaje notatki z pliku do tych, które już masz. Jeśli ta sama notatka jest w obu miejscach, zostaje nowsza wersja. Import nigdy nie usuwa notatek</li>
+</ul>
+<div class="note"><b>UWAGA</b>Nigdy nie widzimy Twojego hasła i nie możemy go odzyskać. Jeśli je zapomnisz, nikt nie otworzy pliku, także my.</div>
+</section>
+
+<section id="pl-third">
+<h2>Usługi stron trzecich</h2>
+<p>Żadne. Aplikacja nie zawiera sieci reklamowej, biblioteki analitycznej ani biblioteki raportowania awarii (żadnego Firebase, Crashlytics, Sentry ani podobnych), dostawcy logowania ani chmury. Poza własnym kodem korzysta tylko z otwartych bibliotek interfejsu (Android Jetpack i efekt rozmycia), a żadna z nich niczego nie wysyła ani nie zbiera.</p>
+<p>Aplikacja jest rozpowszechniana przez Google Play, a Google zbiera własne dane o instalacjach na zasadach <a href="https://policies.google.com/privacy?hl=pl" rel="noopener">swojej polityki prywatności</a>. Jeśli zgodziłeś się na udostępnianie Google danych o użytkowaniu i diagnostyce telefonu, Google Play może pokazywać nam anonimowe, zbiorcze statystyki, takie jak liczba instalacji czy odsetek awarii. Nie pozwalają one Cię zidentyfikować i nie zawierają niczego z Twoich notatek.</p>
+</section>
+
+<section id="pl-rights">
+<h2>Twoje prawa</h2>
+<h3>Unia Europejska (RODO)</h3>
+<p>RODO daje Ci prawa do danych osobowych, które przechowuje administrator. Nie przechowujemy żadnych Twoich danych, więc w praktyce prawa te realizuje sama budowa Aplikacji, a nie procedura wniosków. Dla porządku wymieniamy je w całości:</p>
+<div class="rights">
+<div><b>Dostęp</b><p>Wszystko, co Aplikacja przechowuje, widać w niej samej. Nic nie jest przechowywane gdzie indziej.</p></div>
+<div><b>Sprostowanie</b><p>Każdą notatkę i ustawienie zmienisz w Aplikacji w dowolnej chwili.</p></div>
+<div><b>Usunięcie</b><p>Usuń notatki w Aplikacji albo ją odinstaluj. Odinstalowanie usuwa wszystko od razu.</p></div>
+<div><b>Przenoszenie</b><p>Wyeksportuj notatki do pliku <code>.deaddrop</code>, kiedy chcesz (punkt 06).</p></div>
+<div><b>Sprzeciw / wycofanie</b><p>Cofnij uprawnienie do mikrofonu w ustawieniach Androida albo wyłącz blokadę.</p></div>
+<div><b>Skarga</b><p>W Polsce do Prezesa Urzędu Ochrony Danych Osobowych (UODO) albo do organu w Twoim kraju.</p></div>
+</div>
+<h3>Kalifornia (CCPA / CPRA)</h3>
+<p>Nie zbieramy, nie sprzedajemy i nie udostępniamy danych osobowych w rozumieniu prawa Kalifornii. Nie ma danych, o które można wnioskować, które można usunąć albo z których można zrezygnować.</p>
+</section>
+
+<section id="pl-age">
+<h2>Minimalny wiek</h2>
+<p>Aplikacja jest przeznaczona dla osób od 13. roku życia. Ponieważ od nikogo nie zbiera danych osobowych, nie może ich zebrać także od dziecka.</p>
+</section>
+
+<section id="pl-security">
+<h2>Bezpieczeństwo i przechowywanie danych</h2>
+<p>Notatki są szyfrowane, zanim trafią do pamięci, kluczem, który Android Keystore przechowuje wyłącznie dla Aplikacji. Opcjonalna blokada dodaje do tego odcisk palca albo blokadę ekranu, po wybranym przez Ciebie czasie. Włączona blokada ekranu telefonu i aktualne oprogramowanie to najskuteczniejsze, co możesz dla tych danych zrobić.</p>
+<ul>
+<li><strong>Notatki, zdjęcia, notatki głosowe:</strong> przechowywane, dopóki ich nie usuniesz albo nie odinstalujesz Aplikacji</li>
+<li><strong>Temperatura notatek:</strong> tylko 400 ostatnich otwarć, starsze są usuwane automatycznie</li>
+<li><strong>Ustawienia:</strong> przechowywane, dopóki ich nie zmienisz albo nie odinstalujesz Aplikacji</li>
+<li><strong>Eksporty:</strong> leżą tam, gdzie je zapiszesz, dopóki ich nie usuniesz</li>
+</ul>
+<p>Odinstalowanie Aplikacji usuwa jej pamięć razem z kluczem w Keystore, więc nie zostaje nic, co dałoby się odczytać. Nie ma okresu przechowywania na serwerze, bo nie ma serwera.</p>
+</section>
+
+<section id="pl-changes">
+<h2>Zmiany polityki</h2>
+<p>Możemy od czasu do czasu aktualizować tę Politykę prywatności. Wtedy zmienia się data „Ostatnia zmiana” na górze strony. Jeśli przyszła wersja Aplikacji kiedykolwiek zacznie wysyłać lub zbierać jakiekolwiek dane, opiszemy to tutaj i zapowiemy w Aplikacji, zanim zmiana wejdzie w życie.</p>
+</section>
+
+<section id="pl-contact">
+<h2>Kontakt</h2>
+<p>Pytania, wątpliwości albo coś w tej polityce, co Twoim zdaniem jest nie tak: napisz bezpośrednio.</p>
+<div class="mail-cta"><a class="btn btn--solid" href="mailto:{{MAIL}}"><span class="t">{{MAIL}}</span><span class="g" aria-hidden="true"><i>@</i></span></a></div>
+</section>
+
+</div>
+</div><!--/doc-->

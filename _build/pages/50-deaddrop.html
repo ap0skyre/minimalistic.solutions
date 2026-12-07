@@ -1,0 +1,270 @@
+<!--{
+"out": "deaddrop/index.html",
+"depth": 1,
+"active": "deaddrop",
+"crumb": "deaddrop",
+"theme": "theme-deaddrop",
+"favicon": "deaddrop.svg",
+"title_en": "DEADDROP: encrypted notes on a mind map | minimalistic.solutions",
+"title_pl": "DEADDROP: szyfrowane notatki na mapie myśli | minimalistic.solutions",
+"desc": "DEADDROP is a notes app shaped like a map: notes are bubbles, links say how they relate, any bubble opens into a deeper map. Encrypted on your phone, no internet access.",
+"schema": "deaddrop",
+"desc_pl": "DEADDROP to notatki w kształcie mapy: notatki to bąble, połączenia mówią, jak się do siebie mają, a każdy bąbel otwiera głębszą mapę. Szyfrowane na telefonie, bez internetu."
+}-->
+
+<!-- ============================ HERO ============================ -->
+<section class="p-hero">
+  <div class="wrap p-hero-grid">
+    <div>
+      <div class="app-id hero-fade">
+        <img src="{{A}}assets/img/deaddrop/icon.webp" width="96" height="96" alt="DEADDROP icon" alt-pl="Ikona DEADDROP">
+        <div>
+          <div class="mono-label" style="color:var(--fg)">DEADDROP: Notes &amp; Mind Map</div>
+          <span class="status" style="margin-top:4px"><i></i><span lang="en">Coming soon to Google Play</span><span lang="pl">Wkrótce w Google Play</span></span>
+        </div>
+      </div>
+      <h1 class="h-display">
+        <span lang="en"><span class="ln"><span>Every note</span></span><span class="ln"><span class="dim">is a dot.</span></span><span class="ln"><span>Connect them<i class="dd-core" aria-hidden="true"></i></span></span></span>
+        <span lang="pl"><span class="ln"><span>Każda notatka</span></span><span class="ln"><span class="dim">to punkt.</span></span><span class="ln"><span>Połącz je<i class="dd-core" aria-hidden="true"></i></span></span></span>
+      </h1>
+      <div class="hero-fade">
+        <div class="dd-spectrum" aria-hidden="true"><i style="--c:var(--k-plain)"></i><i style="--c:var(--k-ev)"></i><i style="--c:var(--k-co)"></i><i style="--c:var(--k-de)"></i><i style="--c:var(--k-pa)"></i><i style="--c:var(--k-so)"></i></div>
+        <p class="lede">
+          <span lang="en">DEADDROP is a notes app shaped like a map. Every note is a bubble, every link says how two notes relate, and any bubble opens into a deeper map. It is all encrypted on your phone, and the app has no internet access at all.</span>
+          <span lang="pl">DEADDROP to aplikacja do notatek w kształcie mapy. Każda notatka to bąbel, każde połączenie mówi, jak dwie notatki się do siebie mają, a każdy bąbel otwiera głębszą mapę. Wszystko jest zaszyfrowane na telefonie, a aplikacja w ogóle nie ma dostępu do internetu.</span>
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--solid" href="#how" data-dir="down"><span class="t"><span lang="en">How it works</span><span lang="pl">Jak to działa</span></span><span class="g" aria-hidden="true"><i>&#8595;</i></span></a>
+          <a class="btn btn--ghost" href="privacy-policy/"><span class="t"><span lang="en">Privacy policy</span><span lang="pl">Polityka prywatności</span></span><span class="g" aria-hidden="true"><i>&#8599;</i></span></a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="galton dd-map hud hero-fade" aria-label="A live map of notes. Drag a bubble onto another to link them; each new link takes the next link type." aria-label-pl="Żywa mapa notatek. Przeciągnij bąbel na inny, żeby je połączyć; każde nowe połączenie dostaje kolejny rodzaj.">
+      <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+      <div class="hud-in">
+        <div class="hud-bar"><span><b>live</b>.map</span><span><span lang="en">Links</span><span lang="pl">Połączenia</span> <output id="dd-out">05</output></span></div>
+        <canvas id="dd-map"></canvas>
+        <div class="galton-foot">
+          <span><span lang="en">Drag a bubble onto another</span><span lang="pl">Przeciągnij bąbel na inny</span></span>
+          <button type="button" id="dd-reset"><span lang="en">Reset &#8635;</span><span lang="pl">Od nowa &#8635;</span></button>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ STATS ============================ -->
+<div class="stats" aria-label="DEADDROP in numbers" aria-label-pl="DEADDROP w liczbach">
+  <div class="stat" data-reveal style="--c:var(--k-so)"><div class="n">0</div><div class="l"><span lang="en">Internet permissions</span><span lang="pl">Uprawnień do internetu</span></div></div>
+  <div class="stat" data-reveal style="--i:1;--c:var(--k-ev)"><div class="n">256</div><div class="l"><span lang="en">Bit AES, on the phone</span><span lang="pl">Bitów AES, na telefonie</span></div></div>
+  <div class="stat" data-reveal style="--i:2;--c:var(--k-de)"><div class="n">6</div><div class="l"><span lang="en">Kinds of link</span><span lang="pl">Rodzajów połączeń</span></div></div>
+  <div class="stat" data-reveal style="--i:3;--c:var(--t-spektrum)"><div class="n">4</div><div class="l"><span lang="en">Themes, plus your own</span><span lang="pl">Motywy i Twoje własne</span></div></div>
+</div>
+
+<!-- ============================ HOW ============================ -->
+<section class="section" id="how" style="border-top:0">
+  <div class="wrap">
+    <h2 class="h2" data-reveal><span lang="en">Write it down.<br>Then say why it matters.</span><span lang="pl">Zapisz to.<br>Potem powiedz, czemu to ważne.</span></h2>
+    <ol class="rail">
+      <li data-reveal style="--c:var(--k-ev)">
+        <span class="arrow">&gt;</span>
+        <h3><span lang="en">Drop a note</span><span lang="pl">Upuść notatkę</span></h3>
+        <p><span lang="en">Tap + and a bubble lands on the map. Inside it: text, checklists, code, photos and voice notes. Type [[ and a title to link a note from inside another one.</span><span lang="pl">Stuknij + i na mapie ląduje bąbel. W środku: tekst, listy zadań, kod, zdjęcia i notatki głosowe. Wpisz [[ i tytuł, żeby połączyć notatkę prosto z tekstu innej.</span></p>
+      </li>
+      <li data-reveal style="--i:1;--c:var(--k-so)">
+        <span class="arrow">&gt;&gt;</span>
+        <h3><span lang="en">Say how it relates</span><span lang="pl">Powiedz, jak się łączy</span></h3>
+        <p><span lang="en">Drag one bubble onto another and a wheel opens: evidence, contradicts, depends on, part of, source, or just plain. Every kind has its own colour on the map.</span><span lang="pl">Przeciągnij bąbel na inny, a otworzy się koło: dowód, przeczy, zależy od, część, źródło albo zwykłe. Każdy rodzaj ma na mapie swój kolor.</span></p>
+      </li>
+      <li data-reveal style="--i:2;--c:var(--k-de)">
+        <span class="arrow">&gt;&gt;&gt;</span>
+        <h3><span lang="en">Go a layer deeper</span><span lang="pl">Zejdź warstwę niżej</span></h3>
+        <p><span lang="en">Projects hold maps, and any bubble can hold a map of its own. Swipe to go in and back out. Nothing has to fit on one screen.</span><span lang="pl">Projekty mieszczą mapy, a każdy bąbel może mieć własną mapę. Przesuwasz, żeby wejść i wrócić. Nic nie musi mieścić się na jednym ekranie.</span></p>
+      </li>
+      <li data-reveal style="--i:3;--c:var(--k-co)">
+        <span class="arrow">///</span>
+        <h3><span lang="en">Find it again</span><span lang="pl">Znajdź to znowu</span></h3>
+        <p><span lang="en">Hold a bubble and SONAR walks its links step by step. Notes you touched lately glow warmer, notes linked to nothing wait in one place, and a clock replays how a map grew.</span><span lang="pl">Przytrzymaj bąbel, a SONAR przeprowadzi Cię po jego połączeniach krok po kroku. Ostatnio ruszane notatki świecą cieplej, niepołączone czekają w jednym miejscu, a zegar odtwarza, jak mapa rosła.</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ DEPTH ============================ -->
+<section class="section" id="depth">
+  <div class="wrap">
+    <div class="split" style="align-items:end">
+      <div>
+        <p class="mono-label" data-scramble><span lang="en">Depth</span><span lang="pl">Głębia</span></p>
+        <h2 class="h2" style="margin-top:20px" data-reveal><span lang="en">Zoom in until<br>it&#8217;s a page.</span><span lang="pl">Przybliżaj,<br>aż zostanie strona.</span></h2>
+      </div>
+      <p class="body" data-reveal style="--i:1"><span lang="en">Projects hold maps, maps hold bubbles, and every bubble opens into its note. The same notes, shown here in three of the app&#8217;s four themes.</span><span lang="pl">Projekty mieszczą mapy, mapy mieszczą bąble, a każdy bąbel otwiera się w swoją notatkę. Te same notatki, pokazane tu w trzech z czterech motywów aplikacji.</span></p>
+    </div>
+    <div class="dd-layers">
+      <figure data-reveal style="--i:0;--c:var(--t-spektrum)"><div class="frame"><img src="{{A}}assets/img/deaddrop/projects.webp" srcset="{{A}}assets/img/deaddrop/projects-360.webp 360w, {{A}}assets/img/deaddrop/projects.webp 720w" sizes="(max-width: 1080px) 46vw, 330px" width="720" height="1497" alt="The projects layer: a card for a Lisbon trip project with 3 maps, 15 bubbles and 12 links, and a button to enter it." alt-pl="Warstwa projektów: karta projektu wyjazdu do Lizbony z 3 mapami, 15 bąblami i 12 połączeniami oraz przyciskiem wejścia." loading="lazy" decoding="async"><span class="tag">01 // <span lang="en">Projects</span><span lang="pl">Projekty</span></span></div><figcaption><b><span lang="en">Every project, a swipe apart</span><span lang="pl">Każdy projekt o jedno przesunięcie</span></b><span>Spektrum</span></figcaption></figure>
+      <figure data-reveal style="--i:1;--c:var(--t-rezonans)"><div class="frame"><img src="{{A}}assets/img/deaddrop/map.webp" srcset="{{A}}assets/img/deaddrop/map-360.webp 360w, {{A}}assets/img/deaddrop/map.webp 720w" sizes="(max-width: 1080px) 46vw, 330px" width="720" height="1497" alt="A map called Itinerary: eight bubbles such as Day 1 Alfama, Tram 28 and Train tickets, joined by coloured links." alt-pl="Mapa Itinerary: osiem bąbli, m.in. Day 1 Alfama, Tram 28 i Train tickets, połączonych kolorowymi liniami." loading="lazy" decoding="async"><span class="tag">02 // <span lang="en">Map</span><span lang="pl">Mapa</span></span></div><figcaption><b><span lang="en">Notes as bubbles, links in colour</span><span lang="pl">Notatki jako bąble, połączenia w kolorach</span></b><span>Rezonans</span></figcaption></figure>
+      <figure data-reveal style="--i:2;--c:var(--t-nokturn)"><div class="frame"><img src="{{A}}assets/img/deaddrop/bubble.webp" srcset="{{A}}assets/img/deaddrop/bubble-360.webp 360w, {{A}}assets/img/deaddrop/bubble.webp 720w" sizes="(max-width: 1080px) 46vw, 330px" width="720" height="1497" alt="A bubble picked on a thesis map: a card shows Main argument, its 4 links, the start of the note and an Open button." alt-pl="Bąbel wybrany na mapie pracy dyplomowej: karta pokazuje Main argument, jego 4 połączenia, początek notatki i przycisk Otwórz." loading="lazy" decoding="async"><span class="tag">03 // <span lang="en">Bubble</span><span lang="pl">Bąbel</span></span></div><figcaption><b><span lang="en">Tap one: its links and a preview</span><span lang="pl">Stuknij: połączenia i podgląd</span></b><span>Nokturn</span></figcaption></figure>
+      <figure data-reveal style="--i:3;--c:var(--t-rezonans)"><div class="frame"><img src="{{A}}assets/img/deaddrop/note.webp" srcset="{{A}}assets/img/deaddrop/note-360.webp 360w, {{A}}assets/img/deaddrop/note.webp 720w" sizes="(max-width: 1080px) 46vw, 330px" width="720" height="1497" alt="The open note Day 1 Alfama: text with links to other notes in double brackets, a checklist, then its links and the notes that mention it." alt-pl="Otwarta notatka Day 1 Alfama: tekst z linkami do innych notatek w podwójnych nawiasach, lista zadań, a pod nią połączenia i notatki, które o niej wspominają." loading="lazy" decoding="async"><span class="tag">04 // <span lang="en">Note</span><span lang="pl">Notatka</span></span></div><figcaption><b><span lang="en">Text, checklists, [[links]], backlinks</span><span lang="pl">Tekst, listy, [[linki]], odwołania</span></b><span>Rezonans</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FEATURES ============================ -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="feat dd-feat" style="--c:var(--k-ev)">
+      <figure class="phone hud" data-reveal><span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span><div class="hud-in"><img src="{{A}}assets/img/deaddrop/wheel.webp" srcset="{{A}}assets/img/deaddrop/wheel-360.webp 360w, {{A}}assets/img/deaddrop/wheel.webp 720w" sizes="(max-width: 1080px) 70vw, 360px" width="720" height="1497" alt="The link wheel open between two notes, with six kinds: plain, evidence, contradicts, depends on, part of and source. Evidence is marked as the current one." alt-pl="Koło połączeń otwarte między dwiema notatkami, sześć rodzajów: zwykłe, dowód, przeczy, zależy od, część i źródło. Dowód jest oznaczony jako obecny." loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="k" data-reveal>&gt; <span lang="en">link wheel</span><span lang="pl">koło połączeń</span></span>
+        <h2 class="h2" data-reveal><span lang="en">A line that says <span class="acc-text">why.</span></span><span lang="pl">Linia, która mówi <span class="acc-text">dlaczego.</span></span></h2>
+        <p class="body" data-reveal><span lang="en">Drop one bubble on another and the wheel opens right there. Pick what the link means and the map draws it in that colour, so a contradiction never looks like a source. Kinds that fit the two notes are marked before you choose.</span><span lang="pl">Upuść bąbel na inny, a koło otworzy się w tym miejscu. Wybierz, co znaczy połączenie, a mapa narysuje je w tym kolorze, więc sprzeczność nigdy nie wygląda jak źródło. Rodzaje, które pasują do tych dwóch notatek, są oznaczone, zanim wybierzesz.</span></p>
+        <div class="dd-kinds" data-reveal>
+          <div style="--c:var(--k-ev)"><b><span lang="en">EVIDENCE</span><span lang="pl">DOWÓD</span></b><p><span lang="en">One note backs up the other.</span><span lang="pl">Jedna notatka jest dowodem na drugą.</span></p></div>
+          <div style="--c:var(--k-co)"><b><span lang="en">CONTRADICTS</span><span lang="pl">PRZECZY</span></b><p><span lang="en">One contradicts the other.</span><span lang="pl">Jedna przeczy drugiej.</span></p></div>
+          <div style="--c:var(--k-de)"><b><span lang="en">DEPENDS ON</span><span lang="pl">ZALEŻY OD</span></b><p><span lang="en">One only holds if the other does.</span><span lang="pl">Jedna zależy od drugiej.</span></p></div>
+          <div style="--c:var(--k-so)"><b><span lang="en">SOURCE</span><span lang="pl">ŹRÓDŁO</span></b><p><span lang="en">One is where the other came from.</span><span lang="pl">Jedna jest źródłem dla drugiej.</span></p></div>
+          <div style="--c:var(--k-pa)"><b><span lang="en">PART OF</span><span lang="pl">CZĘŚĆ</span></b><p><span lang="en">One is a piece of the other.</span><span lang="pl">Jedna jest częścią drugiej.</span></p></div>
+          <div style="--c:var(--k-plain)"><b><span lang="en">PLAIN</span><span lang="pl">ZWYKŁE</span></b><p><span lang="en">They are simply connected.</span><span lang="pl">Po prostu się łączą.</span></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat feat--rev dd-feat" style="--c:var(--t-spektrum)">
+      <div class="duo dd-sonar">
+        <span class="dd-ping" aria-hidden="true"><i></i><i></i><i></i></span>
+        <figure class="phone hud" data-reveal><span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span><div class="hud-in"><img src="{{A}}assets/img/deaddrop/sonar.webp" srcset="{{A}}assets/img/deaddrop/sonar-360.webp 360w, {{A}}assets/img/deaddrop/sonar.webp 720w" sizes="(max-width: 1080px) 70vw, 360px" width="720" height="1497" alt="SONAR centred on Day 1 Alfama, with the notes one step away arranged around it." alt-pl="SONAR wyśrodkowany na Day 1 Alfama, z notatkami odległymi o jeden krok ułożonymi dookoła." loading="lazy" decoding="async"></div></figure>
+        <figure class="phone hud" data-reveal><span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span><div class="hud-in"><img src="{{A}}assets/img/deaddrop/heat.webp" srcset="{{A}}assets/img/deaddrop/heat-360.webp 360w, {{A}}assets/img/deaddrop/heat.webp 720w" sizes="(max-width: 1080px) 70vw, 360px" width="720" height="1497" alt="The Itinerary map with note heat: bubbles opened lately glow warm orange, those left alone have cooled to violet." alt-pl="Mapa Itinerary z temperaturą notatek: niedawno otwierane bąble świecą ciepłym pomarańczem, dawno nieruszane wystygły do fioletu." loading="lazy" decoding="async"></div></figure>
+      </div>
+      <div>
+        <span class="k" data-reveal>&gt; <span lang="en">sonar &amp; heat</span><span lang="pl">sonar i temperatura</span></span>
+        <h2 class="h2" data-reveal><span lang="en">Lost a note? <span class="acc-text">Ping it.</span></span><span lang="pl">Zgubiona notatka? <span class="acc-text">Namierz ją.</span></span></h2>
+        <p class="body" data-reveal><span lang="en">Hold any bubble and SONAR puts it in the middle, with every note one step away around it. Go a step deeper, come back up, or walk sideways along the links; a tap shows the route you took. On the map itself, notes you opened or changed lately glow warm, and the ones you left alone slowly cool down.</span><span lang="pl">Przytrzymaj dowolny bąbel, a SONAR postawi go na środku, z notatkami odległymi o krok dookoła. Zejdź krok głębiej, wróć wyżej albo idź w bok po połączeniach; stuknięcie pokazuje przebytą trasę. Na samej mapie notatki otwierane lub zmieniane niedawno świecą ciepło, a te zostawione w spokoju powoli stygną.</span></p>
+        <div class="readout" data-reveal>
+          <div class="hud-bar"><span><b>sonar</b>.controls</span><span>Spektrum</span></div>
+          <dl>
+            <div><dt><span lang="en">Hold a bubble</span><span lang="pl">Przytrzymaj bąbel</span></dt><dd class="acc-text">SONAR</dd></div>
+            <div><dt>&#8595;</dt><dd><span lang="en">A step deeper</span><span lang="pl">Krok głębiej</span></dd></div>
+            <div><dt>&#8593;</dt><dd><span lang="en">Shallower</span><span lang="pl">Płycej</span></dd></div>
+            <div><dt>&#8592; &#8594;</dt><dd><span lang="en">Walk the links</span><span lang="pl">Idź po połączeniach</span></dd></div>
+            <div><dt><span lang="en">Heat</span><span lang="pl">Temperatura</span></dt><dd><span lang="en">Warm means touched lately</span><span lang="pl">Ciepłe to niedawno ruszane</span></dd></div>
+            <div><dt><span lang="en">Cut off</span><span lang="pl">Odcięte</span></dt><dd><span lang="en">Linked to nothing, with suggestions</span><span lang="pl">Bez połączeń, z podpowiedziami</span></dd></div>
+            <div><dt><span lang="en">Clock</span><span lang="pl">Zegar</span></dt><dd><span lang="en">Replays how a map grew</span><span lang="pl">Odtwarza, jak mapa rosła</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat dd-feat" style="--c:var(--t-nokturn)">
+      <div class="duo">
+        <figure class="phone hud" data-reveal><span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span><div class="hud-in"><img src="{{A}}assets/img/deaddrop/thinking.webp" srcset="{{A}}assets/img/deaddrop/thinking-360.webp 360w, {{A}}assets/img/deaddrop/thinking.webp 720w" sizes="(max-width: 1080px) 70vw, 360px" width="720" height="1497" alt="A map called Chapter 2 in the Nokturn theme: main argument, counter-example, survey data, method and an open question as glowing bubbles on a starry night." alt-pl="Mapa Chapter 2 w motywie Nokturn: główny argument, kontrprzykład, dane z ankiety, metoda i otwarte pytanie jako świecące bąble na gwiaździstym niebie." loading="lazy" decoding="async"></div></figure>
+        <figure class="phone hud" data-reveal><span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span><div class="hud-in"><img src="{{A}}assets/img/deaddrop/themes.webp" srcset="{{A}}assets/img/deaddrop/themes-360.webp 360w, {{A}}assets/img/deaddrop/themes.webp 720w" sizes="(max-width: 1080px) 70vw, 360px" width="720" height="1497" alt="Settings in the Rezonans theme: cards for Spektrum and Rezonans, six accent colours, the theme editor and theme codes." alt-pl="Ustawienia w motywie Rezonans: karty Spektrum i Rezonans, sześć kolorów akcentu, edytor motywu i kody motywów." loading="lazy" decoding="async"></div></figure>
+      </div>
+      <div>
+        <span class="k" data-reveal>&gt; <span lang="en">themes</span><span lang="pl">motywy</span></span>
+        <h2 class="h2" data-reveal><span lang="en">Four moods. <span class="acc-text">Or yours.</span></span><span lang="pl">Cztery nastroje. <span class="acc-text">Albo Twój.</span></span></h2>
+        <p class="body" data-reveal><span lang="en">A theme changes more than colour: the shape and glow of the bubbles, the backdrop, how links bend and move. Build your own in the editor and send it as a short code; pasted in settings, it becomes a new card.</span><span lang="pl">Motyw zmienia więcej niż kolor: kształt i blask bąbli, tło, to, jak połączenia się wyginają i ruszają. Zbuduj własny w edytorze i wyślij go jako krótki kod; wklejony w ustawieniach staje się nową kartą.</span></p>
+        <p class="dd-try" data-reveal><span lang="en">Tap a theme to try it on this page</span><span lang="pl">Stuknij motyw, by przymierzyć go na tej stronie</span></p>
+        <div class="dd-themes" data-reveal>
+          <button type="button" aria-pressed="false" style="--bg-t:#0a0a0b;--line-t:#222226;--txt:#ecebe6;--c:#ecebe6"><b>Studio</b><p><span lang="en">White phosphor, the studio&#8217;s terminal</span><span lang="pl">Biały fosfor, terminal studia</span></p><span class="sw"><i style="--s:#0a0a0b"></i><i style="--s:#6e6d68"></i><i style="--s:#ecebe6"></i><i style="--s:#ff4b40"></i></span></button>
+          <button type="button" aria-pressed="false" style="--bg-t:#070b17;--line-t:#1e2742;--txt:#e8ecf6;--c:#9db2ff"><b>Nokturn</b><p><span lang="en">Night blue and glowing orbs</span><span lang="pl">Nocny granat i świecące kule</span></p><span class="sw"><i style="--s:#070b17"></i><i style="--s:#5f6a8a"></i><i style="--s:#e8ecf6"></i><i style="--s:#9db2ff"></i></span></button>
+          <button type="button" aria-pressed="false" style="--bg-t:#0d0712;--line-t:#2d1a39;--txt:#fcefd6;--c:#ff8a2b"><b>Spektrum</b><p><span lang="en">Spectrogram, glowing notes</span><span lang="pl">Spektrogram, świecące notatki</span></p><span class="sw"><i style="--s:#0d0712"></i><i style="--s:#8e5089"></i><i style="--s:#fcefd6"></i><i style="--s:#ff8a2b"></i></span></button>
+          <button type="button" aria-pressed="false" style="--bg-t:#0a0a0b;--line-t:#242322;--txt:#efe9da;--c:#f7e600"><b>Rezonans</b><p><span lang="en">Black, ivory, humming strings</span><span lang="pl">Czerń, kość słoniowa, brzęczące struny</span></p><span class="sw"><i style="--s:#0a0a0b"></i><i style="--s:#706c62"></i><i style="--s:#efe9da"></i><i style="--s:#f7e600"></i></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRIVACY ============================ -->
+<section class="section" id="privacy">
+  <div class="wrap split">
+    <div>
+      <p class="mono-label" data-scramble><span lang="en">Privacy</span><span lang="pl">Prywatność</span></p>
+      <h2 class="h2" style="margin-top:20px" data-reveal><span lang="en">It cannot leak what it cannot send.</span><span lang="pl">Nie wyśle tego, czego nie może wysłać.</span></h2>
+      <p class="body" style="margin-top:28px" data-reveal><span lang="en">DEADDROP never asks Android for internet access, so it cannot open a single connection. Your notes are encrypted on the phone with a key the system keeps for the app, cloud backup is switched off, and moving notes to another phone goes through a file you lock with your own password.</span><span lang="pl">DEADDROP nigdy nie prosi Androida o dostęp do internetu, więc nie może otworzyć żadnego połączenia. Notatki są szyfrowane na telefonie kluczem, który system przechowuje dla aplikacji, kopia w chmurze jest wyłączona, a przeniesienie notatek na inny telefon odbywa się przez plik zabezpieczony Twoim hasłem.</span></p>
+    </div>
+    <div class="readout" data-reveal style="--i:1">
+      <div class="hud-bar"><span><b>deaddrop</b>.audit</span><span><span lang="en">From the privacy policy</span><span lang="pl">Z polityki prywatności</span></span></div>
+      <dl>
+        <div><dt><span lang="en">Internet access</span><span lang="pl">Dostęp do internetu</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Account</span><span lang="pl">Konto</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Analytics / crash SDK</span><span lang="pl">SDK analityki / crashy</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Advertising</span><span lang="pl">Reklamy</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Notes on the phone</span><span lang="pl">Notatki na telefonie</span></dt><dd>AES-256-GCM</dd></div>
+        <div><dt><span lang="en">Encryption key</span><span lang="pl">Klucz szyfrowania</span></dt><dd>Android Keystore</dd></div>
+        <div><dt><span lang="en">Cloud backup</span><span lang="pl">Kopia w chmurze</span></dt><dd><span lang="en">Switched off</span><span lang="pl">Wyłączona</span></dd></div>
+        <div><dt><span lang="en">Photos</span><span lang="pl">Zdjęcia</span></dt><dd><span lang="en">Location stripped</span><span lang="pl">Bez lokalizacji</span></dd></div>
+        <div><dt><span lang="en">Voice notes</span><span lang="pl">Notatki głosowe</span></dt><dd><span lang="en">Encrypted</span><span lang="pl">Szyfrowane</span></dd></div>
+        <div><dt><span lang="en">Export</span><span lang="pl">Eksport</span></dt><dd><span lang="en">Password-locked file</span><span lang="pl">Plik na hasło</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PERMISSIONS ============================ -->
+<section class="section" id="permissions">
+  <div class="wrap">
+    <h2 class="h2" data-reveal><span lang="en">Two permissions. Neither one is the internet.</span><span lang="pl">Dwa uprawnienia. Żadne nie otwiera internetu.</span></h2>
+    <div class="perm" data-reveal>
+      <div>
+        <code>RECORD_AUDIO</code>
+        <h3 class="h3"><span lang="en">Recording voice notes</span><span lang="pl">Nagrywanie notatek głosowych</span></h3>
+        <ul>
+          <li><span lang="en">Asked the first time you start a recording, not before</span><span lang="pl">Pytamy o nie przy pierwszym nagraniu, nie wcześniej</span></li>
+          <li><span lang="en">The recording is encrypted into the note as soon as you stop</span><span lang="pl">Nagranie trafia do notatki zaszyfrowane, gdy tylko je zatrzymasz</span></li>
+          <li class="no"><span lang="en">Never listens in the background</span><span lang="pl">Nigdy nie nasłuchuje w tle</span></li>
+          <li class="no"><span lang="en">Every other feature works without it</span><span lang="pl">Wszystko inne działa bez niego</span></li>
+        </ul>
+      </div>
+      <div>
+        <code>USE_BIOMETRIC</code>
+        <h3 class="h3"><span lang="en">Locking the app (optional)</span><span lang="pl">Blokada aplikacji (opcjonalna)</span></h3>
+        <ul>
+          <li><span lang="en">Fingerprint or your phone's own screen lock, through Android's prompt</span><span lang="pl">Odcisk palca albo blokada ekranu telefonu, przez okno Androida</span></li>
+          <li><span lang="en">The app only learns yes or no</span><span lang="pl">Aplikacja dowiaduje się tylko: tak albo nie</span></li>
+          <li class="no"><span lang="en">Never sees or stores your fingerprint</span><span lang="pl">Nigdy nie widzi ani nie zapisuje odcisku palca</span></li>
+          <li class="no"><span lang="en">Off until you turn the lock on</span><span lang="pl">Wyłączona, dopóki jej nie włączysz</span></li>
+        </ul>
+      </div>
+      <div style="grid-column:1 / -1">
+        <code>INTERNET</code>
+        <h3 class="h3"><span lang="en">Not requested</span><span lang="pl">Nie wymagane</span></h3>
+        <ul>
+          <li><span lang="en">Checked when the app is built: a version that asked for it would not build</span><span lang="pl">Sprawdzane przy budowaniu aplikacji: wersja, która by o nie prosiła, nie zbuduje się</span></li>
+          <li><span lang="en">Photos come through Android's photo picker, so there is no storage permission either</span><span lang="pl">Zdjęcia przychodzą przez systemowy wybór zdjęć, więc nie ma też uprawnienia do pamięci</span></li>
+          <li class="no"><span lang="en">No sync, no server, no account to sign in to</span><span lang="pl">Bez synchronizacji, serwera i konta do logowania</span></li>
+          <li class="no"><span lang="en">Works the same in airplane mode, permanently</span><span lang="pl">Działa tak samo w trybie samolotowym, zawsze</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-links" style="margin-top:clamp(40px,5vw,72px)" data-reveal>
+      <a href="privacy-policy/">
+        <span class="mono-label">v1.0 / 07.12.2026</span>
+        <span class="h3"><span><span lang="en">Privacy policy</span><span lang="pl">Polityka prywatności</span></span><i>&#8599;</i></span>
+      </a>
+      <a href="terms/">
+        <span class="mono-label">v1.0 / 07.12.2026</span>
+        <span class="h3"><span><span lang="en">Terms of use</span><span lang="pl">Warunki korzystania</span></span><i>&#8599;</i></span>
+      </a>
+      <a href="mailto:{{MAIL}}">
+        <span class="mono-label">{{MAIL}}</span>
+        <span class="h3"><span><span lang="en">Ask a question</span><span lang="pl">Zadaj pytanie</span></span><i>&#8599;</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FINAL ============================ -->
+<section class="section dd-final">
+  <canvas class="dd-dots" aria-hidden="true"></canvas>
+  <div class="wrap final">
+    <p class="h-display" data-wipe style="font-size:clamp(44px,8.4vw,150px)"><span lang="en">Connect<br><span class="acc-text">the dots</span><i class="dd-core" aria-hidden="true"></i></span><span lang="pl">Połącz<br><span class="acc-text">kropki</span><i class="dd-core" aria-hidden="true"></i></span></p>
+    <div class="dd-spectrum" data-reveal aria-hidden="true"><i style="--c:var(--k-plain)"></i><i style="--c:var(--k-ev)"></i><i style="--c:var(--k-co)"></i><i style="--c:var(--k-de)"></i><i style="--c:var(--k-pa)"></i><i style="--c:var(--k-so)"></i></div>
+    <p class="lede" data-reveal><span lang="en">DEADDROP is coming soon to Google Play. Want to know the day it ships? Send one line.</span><span lang="pl">DEADDROP już wkrótce w Google Play. Chcesz wiedzieć, kiedy wyjdzie? Napisz do nas jedno zdanie.</span></p>
+    <div class="btn-row" data-reveal>
+      <a class="btn btn--solid" href="mailto:{{MAIL}}?subject=DEADDROP%20launch"><span class="t"><span lang="en">Notify me</span><span lang="pl">Powiadom mnie</span></span><span class="g" aria-hidden="true"><i>@</i></span></a>
+      <a class="btn btn--ghost" href="#main"><span class="t"><span lang="en">Try the live map</span><span lang="pl">Wypróbuj mapę</span></span><span class="g" aria-hidden="true"><i>&#8593;</i></span></a>
+    </div>
+  </div>
+</section>
