@@ -1873,6 +1873,19 @@ html:lang(pl) .ks-block .big { font-size: min(34px, 8.3vw); }
    HOME HERO: background telemetry (canvas, very low contrast)
    ===================================================================== */
 .hero { position: relative; isolation: isolate; }
+/* soft light in the products' colours, under the network (like DEADDROP's hero, quieter) */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 44% at 74% 50%, rgba(45, 217, 218, 0.065), transparent 70%),
+    radial-gradient(26% 30% at 94% 8%, rgba(179, 157, 255, 0.05), transparent 70%),
+    radial-gradient(30% 34% at 6% 94%, rgba(247, 230, 0, 0.04), transparent 70%),
+    radial-gradient(20% 24% at 38% 14%, rgba(255, 59, 48, 0.03), transparent 70%);
+}
 .hero-bg {
   position: absolute;
   inset: 0;

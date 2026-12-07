@@ -208,7 +208,7 @@ def topbar(lang, m, P):
         ('apps', L('Apps', 'Aplikacje'), f'{P}#apps', L('All apps', 'Wszystkie aplikacje'), [
             ('outlier', f'{P}outlier/', 'Outlier', L('RPG fitness tracker', 'Fitness tracker RPG'), 'var(--outlier)', ''),
             ('killswitch', f'{P}killswitch/', 'Killswitch', L('Infinite scroll blocker', 'Blokada nieskończonego scrolla'), 'var(--killswitch)', ''),
-            ('deaddrop', f'{P}deaddrop/', 'Deaddrop', L('Encrypted notes on a map', 'Szyfrowane notatki na mapie'), 'var(--deaddrop)', ' data-round'),
+            ('deaddrop', f'{P}deaddrop/', 'Deaddrop', L('Encrypted notes on a map', 'Szyfrowane notatki na mapie'), 'var(--deaddrop-core)', ' data-round'),
         ]),
         ('games', L('Games', 'Gry'), f'{P}#games', L('All games', 'Wszystkie gry'), [
             ('badsector', f'{P}badsector/', 'Badsector', L('No-guess minesweeper', 'Saper bez zgadywania'), 'var(--badsector)', ''),
