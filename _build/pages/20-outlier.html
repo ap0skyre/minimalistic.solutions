@@ -14,6 +14,7 @@
 
 <!-- ============================ HERO ============================ -->
 <section class="p-hero">
+  <canvas class="ol-pop" aria-hidden="true"></canvas>
   <div class="wrap p-hero-grid">
     <div>
       <div class="app-id hero-fade">
@@ -24,8 +25,8 @@
         </div>
       </div>
       <h1 class="h-display">
-        <span lang="en"><span class="ln"><span>You are a</span></span><span class="ln"><span>data point.</span></span><span class="ln"><span class="acc-text">Find out which.</span></span></span>
-        <span lang="pl"><span class="ln"><span>Jesteś</span></span><span class="ln"><span>punktem danych.</span></span><span class="ln"><span class="acc-text">Sprawdź którym.</span></span></span>
+        <span lang="en"><span class="ln"><span>You are a</span></span> <span class="ln"><span>data point.</span></span> <span class="ln"><span class="acc-text">Find out which.</span></span></span>
+        <span lang="pl"><span class="ln"><span>Jesteś</span></span> <span class="ln"><span>punktem danych.</span></span> <span class="ln"><span class="acc-text">Sprawdź którym.</span></span></span>
       </h1>
       <div class="hero-fade">
         <p class="lede">
@@ -38,7 +39,7 @@
         </div>
       </div>
     </div>
-    <figure class="phone-shot hero-fade">
+    <figure class="phone-shot hero-fade" data-tilt>
       <div class="hud">
         <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
         <div class="hud-in"><img src="{{A}}assets/img/outlier/theme-samurai.webp" srcset="{{A}}assets/img/outlier/theme-samurai-360.webp 360w, {{A}}assets/img/outlier/theme-samurai.webp 720w" sizes="(max-width: 1080px) 380px, 440px" width="720" height="1280" alt="Outlier home screen in the SAMURAI_OS theme: rank, level and percentile with the samurai cat coach." alt-pl="Ekran główny Outliera w motywie SAMURAI_OS: ranga, poziom i percentyl oraz trener, kot-samuraj." fetchpriority="high"></div>
@@ -71,6 +72,7 @@
       <div class="hud-in">
         <div class="hud-bar"><span><b>percentile</b>.model</span><span><span lang="en">Try it</span><span lang="pl">Wypróbuj</span></span></div>
         <div class="gauss-body">
+        <p class="g-stamp" aria-hidden="true"><span lang="en">Outlier detected</span><span lang="pl">Wykryto outliera</span></p>
         <canvas id="gauss" aria-hidden="true"></canvas>
         <dl class="gauss-read">
           <div><dt><span lang="en">Deviation</span><span lang="pl">Odchylenie</span></dt><dd id="g-z">+1.00&#963;</dd></div>
@@ -186,13 +188,13 @@
     </div>
   </div>
   <div class="strip" tabindex="0" aria-label="Outlier themes" aria-label-pl="Motywy Outliera">
-    <figure data-reveal><div class="frame"><img src="{{A}}assets/img/outlier/theme-outlier.webp" srcset="{{A}}assets/img/outlier/theme-outlier-360.webp 360w, {{A}}assets/img/outlier/theme-outlier.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="Outlier default theme" alt-pl="Domyślny motyw Outliera" loading="lazy" decoding="async"></div><figcaption><span>Outlier</span><span><span lang="en">Default</span><span lang="pl">Domyślny</span></span></figcaption></figure>
-    <figure data-reveal style="--i:1"><div class="frame"><img src="{{A}}assets/img/outlier/theme-samurai.webp" srcset="{{A}}assets/img/outlier/theme-samurai-360.webp 360w, {{A}}assets/img/outlier/theme-samurai.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="SAMURAI_OS theme" alt-pl="Motyw SAMURAI_OS" loading="lazy" decoding="async"></div><figcaption><span>Samurai_OS</span><span></span></figcaption></figure>
-    <figure data-reveal style="--i:2"><div class="frame"><img src="{{A}}assets/img/outlier/theme-nexus.webp" srcset="{{A}}assets/img/outlier/theme-nexus-360.webp 360w, {{A}}assets/img/outlier/theme-nexus.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="NEXUS-6 theme" alt-pl="Motyw NEXUS-6" loading="lazy" decoding="async"></div><figcaption><span>Nexus-6</span><span></span></figcaption></figure>
-    <figure data-reveal style="--i:3"><div class="frame"><img src="{{A}}assets/img/outlier/theme-construct.webp" srcset="{{A}}assets/img/outlier/theme-construct-360.webp 360w, {{A}}assets/img/outlier/theme-construct.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="CONSTRUCT_OS theme" alt-pl="Motyw CONSTRUCT_OS" loading="lazy" decoding="async"></div><figcaption><span>Construct_OS</span><span></span></figcaption></figure>
-    <figure data-reveal style="--i:4"><div class="frame"><img src="{{A}}assets/img/outlier/theme-outrun.webp" srcset="{{A}}assets/img/outlier/theme-outrun-360.webp 360w, {{A}}assets/img/outlier/theme-outrun.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="OUTRUN_OS theme" alt-pl="Motyw OUTRUN_OS" loading="lazy" decoding="async"></div><figcaption><span>Outrun_OS</span><span></span></figcaption></figure>
-    <figure data-reveal style="--i:5"><div class="frame"><img src="{{A}}assets/img/outlier/theme-eclipse.webp" srcset="{{A}}assets/img/outlier/theme-eclipse-360.webp 360w, {{A}}assets/img/outlier/theme-eclipse.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="ECLIPSE_OS theme" alt-pl="Motyw ECLIPSE_OS" loading="lazy" decoding="async"></div><figcaption><span>Eclipse_OS</span><span></span></figcaption></figure>
-    <figure data-reveal style="--i:6"><div class="frame"><img src="{{A}}assets/img/outlier/theme-event.webp" srcset="{{A}}assets/img/outlier/theme-event-360.webp 360w, {{A}}assets/img/outlier/theme-event.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="EVENT_OS theme" alt-pl="Motyw EVENT_OS" loading="lazy" decoding="async"></div><figcaption><span>Event_OS</span><span></span></figcaption></figure>
+    <figure data-reveal><div class="frame"><img src="{{A}}assets/img/outlier/theme-outlier.webp" srcset="{{A}}assets/img/outlier/theme-outlier-360.webp 360w, {{A}}assets/img/outlier/theme-outlier.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="Outlier default theme" alt-pl="Domyślny motyw Outliera" loading="lazy" decoding="async"></div><figcaption><span>Outlier</span><button type="button" class="try" aria-pressed="false" style="--c:#2ee6ec;--bg-t:#060c0d"><span lang="en">Try it</span><span lang="pl">Przymierz</span></button></figcaption></figure>
+    <figure data-reveal style="--i:1"><div class="frame"><img src="{{A}}assets/img/outlier/theme-samurai.webp" srcset="{{A}}assets/img/outlier/theme-samurai-360.webp 360w, {{A}}assets/img/outlier/theme-samurai.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="SAMURAI_OS theme" alt-pl="Motyw SAMURAI_OS" loading="lazy" decoding="async"></div><figcaption><span>Samurai_OS</span><button type="button" class="try" aria-pressed="false" style="--c:#f2b230;--bg-t:#100809"><span lang="en">Try it</span><span lang="pl">Przymierz</span></button></figcaption></figure>
+    <figure data-reveal style="--i:2"><div class="frame"><img src="{{A}}assets/img/outlier/theme-nexus.webp" srcset="{{A}}assets/img/outlier/theme-nexus-360.webp 360w, {{A}}assets/img/outlier/theme-nexus.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="NEXUS-6 theme" alt-pl="Motyw NEXUS-6" loading="lazy" decoding="async"></div><figcaption><span>Nexus-6</span><button type="button" class="try" aria-pressed="false" style="--c:#e6a25a;--bg-t:#0d0a07"><span lang="en">Try it</span><span lang="pl">Przymierz</span></button></figcaption></figure>
+    <figure data-reveal style="--i:3"><div class="frame"><img src="{{A}}assets/img/outlier/theme-construct.webp" srcset="{{A}}assets/img/outlier/theme-construct-360.webp 360w, {{A}}assets/img/outlier/theme-construct.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="CONSTRUCT_OS theme" alt-pl="Motyw CONSTRUCT_OS" loading="lazy" decoding="async"></div><figcaption><span>Construct_OS</span><button type="button" class="try" aria-pressed="false" style="--c:#63ff3a;--bg-t:#060c05"><span lang="en">Try it</span><span lang="pl">Przymierz</span></button></figcaption></figure>
+    <figure data-reveal style="--i:4"><div class="frame"><img src="{{A}}assets/img/outlier/theme-outrun.webp" srcset="{{A}}assets/img/outlier/theme-outrun-360.webp 360w, {{A}}assets/img/outlier/theme-outrun.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="OUTRUN_OS theme" alt-pl="Motyw OUTRUN_OS" loading="lazy" decoding="async"></div><figcaption><span>Outrun_OS</span><button type="button" class="try" aria-pressed="false" style="--c:#b37bff;--bg-t:#0b0712"><span lang="en">Try it</span><span lang="pl">Przymierz</span></button></figcaption></figure>
+    <figure data-reveal style="--i:5"><div class="frame"><img src="{{A}}assets/img/outlier/theme-eclipse.webp" srcset="{{A}}assets/img/outlier/theme-eclipse-360.webp 360w, {{A}}assets/img/outlier/theme-eclipse.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="ECLIPSE_OS theme" alt-pl="Motyw ECLIPSE_OS" loading="lazy" decoding="async"></div><figcaption><span>Eclipse_OS</span><button type="button" class="try" aria-pressed="false" style="--c:#ff8a3d;--bg-t:#07080e"><span lang="en">Try it</span><span lang="pl">Przymierz</span></button></figcaption></figure>
+    <figure data-reveal style="--i:6"><div class="frame"><img src="{{A}}assets/img/outlier/theme-event.webp" srcset="{{A}}assets/img/outlier/theme-event-360.webp 360w, {{A}}assets/img/outlier/theme-event.webp 720w" sizes="(max-width: 767px) 62vw, 340px" width="720" height="1280" alt="EVENT_OS theme" alt-pl="Motyw EVENT_OS" loading="lazy" decoding="async"></div><figcaption><span>Event_OS</span><button type="button" class="try" aria-pressed="false" style="--c:#ffb21e;--bg-t:#0e0904"><span lang="en">Try it</span><span lang="pl">Przymierz</span></button></figcaption></figure>
   </div>
 </section>
 
@@ -245,5 +247,10 @@
     <div class="btn-row" data-reveal>
       <a class="btn btn--solid" href="{{PLAY}}" rel="noopener"><span class="t"><span lang="en">Get it on Google Play</span><span lang="pl">Pobierz z Google Play</span></span><span class="g" aria-hidden="true"><i>&#8599;</i></span></a>
     </div>
+    <button type="button" class="cat" data-reveal aria-label="Feed the cat" aria-label-pl="Nakarm kota">
+      <span class="cat-face" aria-hidden="true"> /\_/\ <br><i class="cat-eyes">( o.o )</i><br> &gt; ^ &lt; </span>
+      <span class="cat-say"><span class="cat-full"><span lang="en">fed. for now.</span><span lang="pl">najedzony. na razie.</span></span><span class="cat-hungry"><span lang="en">hungry. click to feed</span><span lang="pl">głodny. kliknij, żeby nakarmić</span></span></span>
+      <span class="cat-n" aria-live="polite">0</span>
+    </button>
   </div>
 </section>

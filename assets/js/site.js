@@ -5,9 +5,13 @@
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // canvas loops ask for colours every frame: remember them until a theme changes the body's style or class
+  var cssMemo = {};
   function css(name) {
-    return getComputedStyle(document.body).getPropertyValue(name).trim();
+    if (!(name in cssMemo)) cssMemo[name] = getComputedStyle(document.body).getPropertyValue(name).trim();
+    return cssMemo[name];
   }
+  new MutationObserver(function () { cssMemo = {}; }).observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
   function lang() { return root.getAttribute('data-lang') === 'pl' ? 'pl' : 'en'; }
 
   /* ------------------------------------------------------------------
@@ -80,6 +84,12 @@
     });
   }
   var scr = document.querySelectorAll('[data-scramble]');
+  // the real first letter of each scrambled label, for optical alignment while it is still scrambling
+  var firstCh = new WeakMap();
+  scr.forEach(function (el) {
+    var t = el.querySelectorAll('[lang]');
+    [].forEach.call(t.length ? t : [el], function (node) { firstCh.set(node, node.textContent.trim().charAt(0)); });
+  });
   if ('IntersectionObserver' in window) {
     var sio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { scramble(en.target); sio.unobserve(en.target); } });
@@ -377,6 +387,7 @@
       outP.textContent = num(p, 1) + '%';
       outT.textContent = 'TOP ' + (top < 0.1 ? '<' + num(0.1, 1) : num(top, 1)) + '%';
       slider.style.setProperty('--p', ((z + 3) / 6 * 100) + '%');
+      gc.closest('.gauss-panel').classList.toggle('is-out', z >= 2.9);
       slider.setAttribute('aria-valuetext', outZ.textContent + ', ' + outP.textContent);
     }
     function layoutG() { gd = fitCanvas(gc); render(); }
@@ -583,7 +594,7 @@
         return true;
       });
       N.forEach(function (n) {
-        var k = Math.max(0, 1 - (t - n.hit) / 1400);
+        var k = Math.min(1, Math.max(0, 1 - (t - n.hit) / 1400)); // a redraw at t=0 after a resize can come after a hit
         ctx.globalAlpha = 0.32 + k * 0.68; ctx.fillStyle = k > 0 ? n.c : fg;
         ctx.beginPath(); ctx.arc(n.x, n.y, 1.6 + k * 2.6, 0, 6.2832); ctx.fill();
         if (k > 0) {
@@ -814,7 +825,7 @@
   }
 
   /* DEADDROP themes: try one on the whole page; it opens as a circle from the card. */
-  var tryBtns = document.querySelectorAll('.dd-themes button');
+  var tryBtns = document.querySelectorAll('.dd-themes button, .strip .try');
   tryBtns.forEach(function (b) {
     b.addEventListener('click', function (e) {
       var on = b.getAttribute('aria-pressed') !== 'true';
@@ -824,9 +835,11 @@
         var bs = document.body.style;
         if (on) {
           bs.setProperty('--acc', c);
+          bs.setProperty('--acc-2', c);
           bs.setProperty('--acc-soft', 'color-mix(in srgb, ' + c + ' 8%, transparent)');
           bs.setProperty('--bg', bg);
-        } else ['--acc', '--acc-soft', '--bg'].forEach(function (k) { bs.removeProperty(k); });
+          bs.setProperty('--dd-grad', 'linear-gradient(100deg, ' + c + ', ' + c + ')');
+        } else ['--acc', '--acc-2', '--acc-soft', '--bg', '--dd-grad'].forEach(function (k) { bs.removeProperty(k); });
       }
       if (reduce || !document.startViewTransition) { apply(); return; }
       var r = b.getBoundingClientRect();
@@ -895,4 +908,647 @@
       function () { if (!fRaf) { fLast = performance.now(); fRaf = requestAnimationFrame(fStep); } },
       function () { cancelAnimationFrame(fRaf); fRaf = 0; });
   }
+  /* DEADDROP: a text selection is painted as one red-to-violet gradient that runs
+     across every selected line (CSS ::selection only takes flat colours). */
+  var selLayer = null, selRaf = 0;
+  function selClear() {
+    if (selLayer) selLayer.textContent = '';
+    root.classList.remove('dd-sel');
+  }
+  function selPaint() {
+    selRaf = 0;
+    var sel = document.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return selClear();
+    var r = sel.getRangeAt(0), host = r.commonAncestorContainer;
+    if (host.nodeType !== 1) host = host.parentElement;
+    if (!host || !host.closest('.theme-deaddrop') || host.closest('input, textarea')) return selClear();
+    var rects = [], walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT), n, sub = document.createRange();
+    while ((n = walker.nextNode()) && rects.length < 800) {
+      if (!r.intersectsNode(n) || !n.data.trim()) continue;
+      sub.setStart(n, n === r.startContainer ? r.startOffset : 0);
+      sub.setEnd(n, n === r.endContainer ? r.endOffset : n.length);
+      [].forEach.call(sub.getClientRects(), function (q) { if (q.width > 0.5 && q.height > 0) rects.push(q); });
+    }
+    if (!rects.length) return selClear();
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    rects.forEach(function (q) { x0 = Math.min(x0, q.left); y0 = Math.min(y0, q.top); x1 = Math.max(x1, q.right); y1 = Math.max(y1, q.bottom); });
+    if (!selLayer) {
+      selLayer = document.createElement('div');
+      selLayer.className = 'sel-layer';
+      selLayer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(selLayer);
+    }
+    var sx = window.scrollX, sy = window.scrollY, html = '';
+    rects.forEach(function (q) {
+      html += '<i style="left:' + (q.left + sx) + 'px;top:' + (q.top + sy) + 'px;width:' + q.width + 'px;height:' + q.height +
+        'px;background-size:' + (x1 - x0) + 'px ' + (y1 - y0) + 'px;background-position:' + (x0 - q.left) + 'px ' + (y0 - q.top) + 'px"></i>';
+    });
+    selLayer.innerHTML = html;
+    root.classList.add('dd-sel');
+  }
+  if (document.querySelector('.theme-deaddrop')) {
+    document.addEventListener('selectionchange', function () { if (!selRaf) selRaf = requestAnimationFrame(selPaint); });
+    window.addEventListener('resize', function () { if (!selRaf) selRaf = requestAnimationFrame(selPaint); });
+  }
+  /* ------------------------------------------------------------------
+     Panes that lean toward the cursor like glass: the home Galton window
+     and anything marked data-tilt.
+     ------------------------------------------------------------------ */
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.hero .galton, [data-tilt]').forEach(function (el) {
+      var ev = null, raf = 0;
+      var tilt = function () {
+        raf = 0;
+        var r = el.getBoundingClientRect();
+        var x = Math.min(Math.max((ev.clientX - r.left) / r.width, 0), 1);
+        var y = Math.min(Math.max((ev.clientY - r.top) / r.height, 0), 1);
+        el.style.transform = 'perspective(1100px) rotateX(' + ((0.5 - y) * 7).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 7).toFixed(2) + 'deg)';
+        el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      };
+      el.addEventListener('pointermove', function (e) {
+        ev = e;
+        el.classList.add('tilt');
+        if (!raf) raf = requestAnimationFrame(tilt);
+      });
+      el.addEventListener('pointerleave', function () {
+        cancelAnimationFrame(raf); raf = 0;
+        el.classList.remove('tilt');
+        el.style.transform = '';
+        el.style.removeProperty('--mx');
+        el.style.removeProperty('--my');
+      });
+    });
+  }
+
+  /* The page light takes the colour of the product card in the middle of the screen. */
+  var amb = document.querySelector('.ambient');
+  if (amb && 'IntersectionObserver' in window) {
+    var ambCur = null;
+    var ambIo = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (e.isIntersecting) ambCur = e.target;
+        else if (ambCur === e.target) ambCur = null;
+      });
+      if (!ambCur) { amb.style.removeProperty('--amb-a'); amb.style.removeProperty('--amb-b'); return; }
+      var st = getComputedStyle(ambCur), a = st.getPropertyValue('--acc').trim(), b = st.getPropertyValue('--acc-2').trim() || a;
+      amb.style.setProperty('--amb-a', 'color-mix(in srgb, ' + a + ' 11%, transparent)');
+      amb.style.setProperty('--amb-b', 'color-mix(in srgb, ' + b + ' 7%, transparent)');
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('[data-amb]').forEach(function (el) { ambIo.observe(el); });
+  }
+
+  /* Each section's top rule glints once as it scrolls in. */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var seenIo = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('seen');
+        seenIo.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.section').forEach(function (el) { seenIo.observe(el); });
+  }
+
+  /* Principles and bento cells: a soft spotlight follows the cursor. */
+  document.querySelectorAll('.principle, .cell').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Games section: a quiet minefield. Cells open in small floods and
+     around the cursor, show their numbers and flags, then close again.
+     ------------------------------------------------------------------ */
+  var sb = document.querySelector('.sector-bg');
+  if (sb) {
+    var SZ = 36, sd, sK, sC = [], sCols = 0, sRows = 0, sRaf = 0, sLast = 0, sNext = 0, sPx = -1, sPy = -1;
+    var sCell = function (x, y) { return x >= 0 && y >= 0 && x < sCols && y < sRows ? sC[y * sCols + x] : null; };
+    var sLayout = function () {
+      sd = fitCanvas(sb);
+      sK = { fg: css('--fg'), num: css('--badsector'), flag: css('--badsector-2'), font: '600 13px ' + css('--mono') };
+      sCols = Math.ceil(sd.w / SZ); sRows = Math.ceil(sd.h / SZ); sC = [];
+      for (var i = 0; i < sCols * sRows; i++) sC.push({ m: Math.random() < 0.14, n: 0, v: 0, from: 0, until: 0 });
+      for (var y = 0; y < sRows; y++) for (var x = 0; x < sCols; x++) {
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          var o = sCell(x + dx, y + dy);
+          if ((dx || dy) && o && o.m) sC[y * sCols + x].n++;
+        }
+      }
+    };
+    var sOpen = function (c, from, life) {
+      if (c.until < from) c.from = from;
+      c.until = Math.max(c.until, from + life);
+    };
+    // open the way minesweeper does: empty cells spread to their neighbours, numbers stop the spread
+    var sFlood = function (now, life) {
+      var start = Math.floor(Math.random() * sC.length);
+      if (sC[start].m) return;
+      var q = [[start % sCols, Math.floor(start / sCols), 0]], seen = {}, count = 0;
+      seen[start] = 1;
+      while (q.length && count < 22) {
+        var it = q.shift(), c = sCell(it[0], it[1]);
+        sOpen(c, now + it[2] * 70, life); count++;
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          var x = it[0] + dx, y = it[1] + dy, o = sCell(x, y), id = y * sCols + x;
+          if (!o || seen[id]) continue;
+          seen[id] = 1;
+          if (o.m) { if (c.n && Math.random() < 0.5) sOpen(o, now + it[2] * 70 + 300, life); }
+          else if (!c.n) q.push([x, y, it[2] + 1]);
+        }
+      }
+    };
+    var sDraw = function (now, k) {
+      var ctx = sd.ctx, fg = sK.fg, num = sK.num, flag = sK.flag;
+      ctx.clearRect(0, 0, sd.w, sd.h);
+      ctx.font = sK.font;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (var i = 0; i < sC.length; i++) {
+        var c = sC[i], on = now >= c.from && now < c.until ? 1 : 0;
+        c.v = k < 0 ? on : c.v + (on - c.v) * Math.min(1, k / (on ? 140 : 900));
+        var x = (i % sCols) * SZ, y = Math.floor(i / sCols) * SZ;
+        // covered tile, fading out as the cell opens
+        ctx.globalAlpha = 0.035 * (1 - c.v);
+        ctx.fillStyle = fg;
+        ctx.fillRect(x + 2, y + 2, SZ - 4, SZ - 4);
+        if (c.v < 0.02) continue;
+        if (c.m) {
+          ctx.globalAlpha = 0.65 * c.v;
+          ctx.fillStyle = flag;
+          ctx.beginPath(); ctx.moveTo(x + 14, y + 10); ctx.lineTo(x + 24, y + 14.5); ctx.lineTo(x + 14, y + 19); ctx.fill();
+          ctx.fillRect(x + 13, y + 10, 1.5, 16);
+        } else if (c.n) {
+          ctx.globalAlpha = 0.6 * c.v;
+          ctx.fillStyle = num;
+          ctx.fillText(c.n, x + SZ / 2, y + SZ / 2 + 1);
+        } else {
+          ctx.globalAlpha = 0.03 * c.v;
+          ctx.fillStyle = num;
+          ctx.fillRect(x + 1, y + 1, SZ - 2, SZ - 2);
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    var sStep = function (now) {
+      var k = Math.min(now - sLast, 100);
+      sLast = now;
+      if (now > sNext) { sFlood(now, 3800); sNext = now + 700 + Math.random() * 900; }
+      if (sPx >= 0) {
+        var cx = Math.floor(sPx / SZ), cy = Math.floor(sPy / SZ);
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          var o = sCell(cx + dx, cy + dy);
+          if (o) sOpen(o, now, 1600);
+        }
+      }
+      sDraw(now, k);
+      sRaf = requestAnimationFrame(sStep);
+    };
+    var sStill = function () {
+      sLayout();
+      for (var i = 0; i < 6; i++) sFlood(0, 1e12);
+      sDraw(1e9, -1);
+    };
+    var sGames = sb.parentNode;
+    sGames.addEventListener('pointermove', function (e) {
+      var r = sb.getBoundingClientRect();
+      sPx = e.clientX - r.left; sPy = e.clientY - r.top;
+    });
+    sGames.addEventListener('pointerleave', function () { sPx = sPy = -1; });
+    if (reduce) {
+      sStill();
+      if ('ResizeObserver' in window) new ResizeObserver(sStill).observe(sb);
+    } else {
+      sLayout();
+      if ('ResizeObserver' in window) new ResizeObserver(sLayout).observe(sb);
+      whileVisible(sb,
+        function () { if (!sRaf) { sLast = performance.now(); sRaf = requestAnimationFrame(sStep); } },
+        function () { cancelAnimationFrame(sRaf); sRaf = 0; });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Contact section: a bank of oscilloscope lines; now and then a pulse
+     in one of the products' colours runs along one of them.
+     ------------------------------------------------------------------ */
+  var qb = document.querySelector('.signal-bg');
+  if (qb) {
+    var QGAP = 40, qd, qRaf = 0, qT0 = 0, qP = [], qNext = 0;
+    var QC = ['--outlier', '--killswitch', '--deaddrop', '--badsector'];
+    var qLayout = function () { qd = fitCanvas(qb); if (reduce) qDraw(4000); };
+    var qDraw = function (t) {
+      var ctx = qd.ctx, W = qd.w, n = Math.floor(qd.h / QGAP), fg = css('--fg');
+      if (!reduce && t > qNext) {
+        qP.push({ line: 1 + Math.floor(Math.random() * Math.max(1, n - 1)), t: t, c: css(QC[Math.floor(Math.random() * QC.length)]),
+          dir: Math.random() < 0.5 ? 1 : -1, amp: 12 + Math.random() * 12 });
+        qNext = t + 1100 + Math.random() * 1300;
+      }
+      qP = qP.filter(function (p) { return t - p.t < 4600; });
+      ctx.clearRect(0, 0, W, qd.h);
+      ctx.lineWidth = 1;
+      for (var i = 1; i <= n; i++) {
+        var y0 = i * QGAP, hot = null, px = 0;
+        qP.forEach(function (p) { if (p.line === i) hot = p; });
+        if (hot) { var q = (t - hot.t) / 4600; px = hot.dir > 0 ? -220 + q * (W + 440) : W + 220 - q * (W + 440); }
+        ctx.beginPath();
+        for (var x = 0; x <= W; x += 5) {
+          var y = y0 + Math.sin(x * 0.012 + t * 0.0009 + i * 1.7) * 1.4 + Math.sin(x * 0.031 - t * 0.0013 + i) * 0.8;
+          if (hot) y += Math.exp(-Math.pow((x - px) / 130, 2)) * hot.amp * Math.sin(x * 0.11 - t * 0.014);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.globalAlpha = 0.08; ctx.strokeStyle = fg; ctx.stroke();
+        if (hot) {
+          // only the stretch around the pulse takes the colour
+          var gr = ctx.createLinearGradient(px - 260, 0, px + 260, 0);
+          gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, hot.c); gr.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.75; ctx.strokeStyle = gr; ctx.lineWidth = 1.5; ctx.stroke(); ctx.lineWidth = 1;
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    var qStep = function (now) {
+      if (!qT0) qT0 = now;
+      qDraw(now - qT0);
+      qRaf = requestAnimationFrame(qStep);
+    };
+    qLayout();
+    if ('ResizeObserver' in window) new ResizeObserver(qLayout).observe(qb);
+    if (!reduce) whileVisible(qb,
+      function () { if (!qRaf) qRaf = requestAnimationFrame(qStep); },
+      function () { cancelAnimationFrame(qRaf); qRaf = 0; });
+  }
+
+  /* Data requests: the button unfolds the list of apps. */
+  var drB = document.querySelector('.dr-toggle');
+  if (drB) {
+    var drM = document.getElementById(drB.getAttribute('aria-controls'));
+    drB.addEventListener('click', function () {
+      var open = drB.getAttribute('aria-expanded') !== 'true';
+      drB.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drM.classList.toggle('open', open);
+    });
+  }
+  /* Stats count up when they scroll in; a zero spins through numbers and still lands on zero. */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var stIo = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        stIo.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute('data-n'), t0 = performance.now(), dur = end ? 1200 : 800;
+        var tick = function (now) {
+          var q = Math.min((now - t0) / dur, 1);
+          el.textContent = q >= 1 ? end : end ? Math.round(end * (1 - Math.pow(1 - q, 3))) : Math.floor(Math.random() * 100);
+          if (q < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.stat .n').forEach(function (n) {
+      var v = n.textContent.trim();
+      if (!/^\d+$/.test(v)) return;
+      n.setAttribute('data-n', v);
+      n.textContent = '0';
+      stIo.observe(n);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Outlier hero: the population as a bell curve of dots. The cursor
+     lights up the dots near it; one dot sits alone in the far tail.
+     ------------------------------------------------------------------ */
+  var op = document.querySelector('.ol-pop');
+  if (op) {
+    var od, oBase = 0, oCols = [], oPtr = null, oRaf = 0, oT0 = 0, oOut = null;
+    var oLayout = function () {
+      od = fitCanvas(op); oCols = [];
+      var step = 14, n = Math.floor(od.w / step), cx = od.w * 0.5, sig = od.w * 0.12;
+      for (var i = 0; i < n; i++) {
+        var x = i * step + step / 2, z = (x - cx) / sig;
+        oCols.push({ x: x, k: Math.round(15 * Math.exp(-z * z / 2)), ph: Math.random() * 6.28 });
+      }
+      // the curve sits on the bottom of the first screen, even when the hero is taller
+      oBase = Math.min(od.h, window.innerHeight) - 36;
+      oOut = { x: Math.max(24, cx - sig * 3.4), y: oBase };
+      if (reduce) oDraw(0);
+    };
+    var oDraw = function (t) {
+      var ctx = od.ctx, fg = css('--fg'), acc = css('--acc'), base = oBase;
+      ctx.clearRect(0, 0, od.w, od.h);
+      oCols.forEach(function (c) {
+        for (var j = 0; j < c.k; j++) {
+          var y = base - j * 11 + Math.sin(t * 0.0012 + c.ph + j * 0.4) * 1.2;
+          var d = oPtr ? Math.hypot(c.x - oPtr.x, y - oPtr.y) : 1e9, lit = Math.max(0, 1 - d / 150);
+          ctx.globalAlpha = 0.14 + lit * 0.55;
+          ctx.fillStyle = lit > 0 ? acc : fg;
+          ctx.fillRect(c.x - 1.5, y - 1.5, 3, 3);
+        }
+      });
+      // the one in the tail
+      var q = (t % 2600) / 2600;
+      ctx.fillStyle = acc; ctx.strokeStyle = acc;
+      ctx.globalAlpha = (1 - q) * 0.6;
+      ctx.beginPath(); ctx.arc(oOut.x, oOut.y, 4 + q * 20, 0, 6.2832); ctx.stroke();
+      ctx.globalAlpha = 0.9;
+      ctx.fillRect(oOut.x - 3, oOut.y - 3, 6, 6);
+      ctx.globalAlpha = 0.55;
+      ctx.font = '500 10px ' + css('--mono');
+      ctx.fillText(lang() === 'pl' ? 'TY?' : 'YOU?', oOut.x + 12, oOut.y - 8);
+      ctx.globalAlpha = 1;
+    };
+    var oStep = function (now) {
+      if (!oT0) oT0 = now;
+      oDraw(now - oT0);
+      oRaf = requestAnimationFrame(oStep);
+    };
+    var oHero = op.parentNode;
+    oHero.addEventListener('pointermove', function (e) {
+      var r = op.getBoundingClientRect();
+      oPtr = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    oHero.addEventListener('pointerleave', function () { oPtr = null; });
+    oLayout();
+    if ('ResizeObserver' in window) new ResizeObserver(oLayout).observe(op);
+    if (!reduce) whileVisible(op,
+      function () { if (!oRaf) oRaf = requestAnimationFrame(oStep); },
+      function () { cancelAnimationFrame(oRaf); oRaf = 0; });
+  }
+
+  /* Outlier ending: the cat. It gets hungry; a click feeds it. Meals are kept on this device only. */
+  var cat = document.querySelector('.cat');
+  if (cat) {
+    var catN = cat.querySelector('.cat-n'), catEyes = cat.querySelector('.cat-eyes'), catT = 0, meals = 0;
+    try { meals = +localStorage.getItem('ms-cat') || 0; } catch (err) {}
+    catN.textContent = meals;
+    var catHungry = function () { cat.classList.add('hungry'); catEyes.textContent = '( -.- )'; };
+    catHungry();
+    cat.addEventListener('click', function (e) {
+      meals++;
+      catN.textContent = meals;
+      try { localStorage.setItem('ms-cat', meals); } catch (err) {}
+      var eat = function () {
+        cat.classList.remove('hungry', 'fed');
+        void cat.offsetWidth;
+        cat.classList.add('fed');
+        catEyes.textContent = '( ^.^ )';
+        clearTimeout(catT);
+        catT = setTimeout(catHungry, 9000);
+      };
+      if (reduce) return eat();
+      // a fish flies in from where you clicked
+      var face = cat.querySelector('.cat-face').getBoundingClientRect();
+      var x0 = (e.clientX || face.left) - 90, y0 = (e.clientY || face.top) - 70;
+      var fish = document.createElement('span');
+      fish.className = 'cat-fish';
+      fish.textContent = '><>';
+      fish.style.left = x0 + 'px'; fish.style.top = y0 + 'px';
+      document.body.appendChild(fish);
+      fish.animate([
+        { transform: 'translate(0, 0) rotate(-20deg)', opacity: 0 },
+        { opacity: 1, offset: 0.2 },
+        { transform: 'translate(' + (face.left + face.width / 2 - x0 - 12) + 'px, ' + (face.top + face.height / 2 - y0 - 8) + 'px) rotate(20deg) scale(0.6)', opacity: 1 }
+      ], { duration: 550, easing: 'cubic-bezier(0.5, 0, 0.6, 1)' }).onfinish = function () { fish.remove(); eat(); };
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Killswitch hero: columns of an endless feed scroll up and vanish at
+     the kill line. Now and then one starts to binge, speeds up and gets
+     cut: it flashes red and stops.
+     ------------------------------------------------------------------ */
+  var kb = document.querySelector('.ks-bg');
+  if (kb) {
+    var kd, kCols = [], kRaf = 0, kLast = 0, kNext = 0, kLine = 0, KW = 96, KG = 18;
+    var kLayout = function () {
+      kd = fitCanvas(kb); kCols = [];
+      kLine = Math.max(88, kd.h * 0.12);
+      for (var i = 0, n = Math.ceil(kd.w / (KW + KG)); i < n; i++) {
+        kCols.push({ x: i * (KW + KG) + 9, ch: 130 + (i * 7 % 3) * 34, off: Math.random() * 300, v: 16 + Math.random() * 10, boost: 0, cut: 0 });
+      }
+      if (reduce) kDraw(0);
+    };
+    var kDraw = function (now) {
+      var ctx = kd.ctx, fg = css('--fg'), red = css('--killswitch');
+      ctx.clearRect(0, 0, kd.w, kd.h);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, kLine, kd.w, kd.h - kLine); ctx.clip();
+      ctx.lineWidth = 1;
+      kCols.forEach(function (c) {
+        var cut = c.cut > now ? (c.cut - now) / 1600 : 0, pitch = c.ch + KG;
+        ctx.strokeStyle = cut ? red : fg;
+        ctx.fillStyle = cut ? red : fg;
+        for (var y = kLine - (c.off % pitch); y < kd.h; y += pitch) {
+          ctx.globalAlpha = cut ? 0.08 + cut * 0.4 : 0.07;
+          ctx.strokeRect(c.x + 0.5, y + 0.5, KW, c.ch);
+          ctx.globalAlpha = cut ? 0.05 + cut * 0.2 : 0.045;
+          ctx.fillRect(c.x + 10, y + c.ch - 30, KW * 0.6, 4);
+          ctx.fillRect(c.x + 10, y + c.ch - 20, KW * 0.4, 4);
+        }
+      });
+      ctx.restore();
+      // the kill line, brighter over a column that was just cut
+      ctx.globalAlpha = 0.28; ctx.fillStyle = red;
+      ctx.fillRect(0, kLine, kd.w, 1);
+      kCols.forEach(function (c) {
+        if (c.cut <= now) return;
+        ctx.globalAlpha = (c.cut - now) / 1600;
+        ctx.fillRect(c.x - 6, kLine - 1, KW + 12, 3);
+      });
+      ctx.globalAlpha = 1;
+    };
+    var kStep = function (now) {
+      var dt = Math.min(now - kLast, 100) / 1000;
+      kLast = now;
+      if (now > kNext) {
+        var c = kCols[Math.floor(Math.random() * kCols.length)];
+        if (c.cut < now && !c.boost) c.boost = now;
+        kNext = now + 2600 + Math.random() * 2400;
+      }
+      kCols.forEach(function (c) {
+        var m = 1;
+        if (c.boost) {
+          // binge: speed climbs for 1.4 s, then the switch trips
+          var b = (now - c.boost) / 1400;
+          if (b >= 1) { c.boost = 0; c.cut = now + 1600; m = 0; }
+          else m = 1 + b * b * 14;
+        }
+        if (c.cut > now) m = 0;
+        c.off += c.v * m * dt;
+      });
+      kDraw(now);
+      kRaf = requestAnimationFrame(kStep);
+    };
+    kLayout();
+    if ('ResizeObserver' in window) new ResizeObserver(kLayout).observe(kb);
+    if (!reduce) whileVisible(kb,
+      function () { if (!kRaf) { kLast = performance.now(); kRaf = requestAnimationFrame(kStep); } },
+      function () { cancelAnimationFrame(kRaf); kRaf = 0; });
+
+    /* Doomscroll this page and Killswitch steps in, once per visit. Only scrolling done by hand counts
+       (wheel or finger), not the End key or a jump to an anchor. */
+    var dsLast = window.scrollY, dsLog = [], dsDone = false, dsHand = -1e9;
+    ['wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, function () { dsHand = performance.now(); }, { passive: true }); });
+    window.addEventListener('scroll', function () {
+      if (dsDone) return;
+      var now = performance.now(), y = window.scrollY;
+      if (now - dsHand > 300) { dsLast = y; return; }
+      dsLog.push([now, Math.abs(y - dsLast)]);
+      dsLast = y;
+      while (now - dsLog[0][0] > 2500) dsLog.shift();
+      var dist = dsLog.reduce(function (a, b) { return a + b[1]; }, 0), screens = dist / window.innerHeight;
+      if (screens < 5 || dsLog.length < 12) return;
+      dsDone = true;
+      var secs = Math.max((now - dsLog[0][0]) / 1000, 0.1), pl = lang() === 'pl', t = document.createElement('div');
+      var n = Math.round(screens), s1 = secs.toFixed(1);
+      if (pl) s1 = s1.replace('.', ',');
+      t.className = 'ks-toast';
+      t.setAttribute('role', 'status');
+      t.innerHTML = 'KILLSWITCH // ' + (pl ? 'AKTYWNY' : 'TRIGGERED') + '<b>' + (pl ? 'Spokojnie.' : 'Easy there.') + '</b>' +
+        (pl ? 'Przewinąłeś ' + n + ' ekranów w ' + s1 + ' s. Na telefonie w tym miejscu feed by się skończył.'
+            : 'You flicked through ' + n + ' screens in ' + s1 + ' s. On your phone, this is where the feed would end.') + '<i></i>';
+      document.body.appendChild(t);
+      setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 320); }, 3200);
+    }, { passive: true });
+  }
+  /* ------------------------------------------------------------------
+     Optical alignment. Every letter carries a little empty space on its
+     left (its side bearing), so text set flush with a box edge looks
+     indented. Pull each block of text left by the bearing of its first
+     letter, so the ink itself lines up with buttons, rules and panels.
+     ------------------------------------------------------------------ */
+  var WD = [[50, 'ultra-condensed'], [62.5, 'extra-condensed'], [75, 'condensed'], [87.5, 'semi-condensed'], [100, 'normal'],
+    [112.5, 'semi-expanded'], [125, 'expanded'], [150, 'extra-expanded'], [200, 'ultra-expanded']];
+  var optCx = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), optMemo = {};
+  optCx.canvas.width = 60; optCx.canvas.height = 100;
+  // em from the pen to the first ink of a letter, read off the pixels
+  // (text metrics round glyph bounds to 1/64 em: more than a pixel on a headline)
+  function inkEm(pre, wd, family, ch) {
+    var k = pre + '|' + wd + '|' + family + '|' + ch;
+    if (k in optMemo) return optMemo[k];
+    // the width goes in the shorthand too: browsers without ctx.fontStretch read it from there
+    optCx.font = pre + ' ' + wd + ' 64px ' + family;
+    if ('fontStretch' in optCx) optCx.fontStretch = wd;
+    optCx.clearRect(0, 0, 60, 100);
+    optCx.fillText(ch, 16, 72);
+    var d = optCx.getImageData(0, 0, 60, 100).data, x, y, m = 0;
+    for (x = 0; x < 60 && !m; x++) for (y = 0; y < 100; y++) m = Math.max(m, d[(y * 60 + x) * 4 + 3]);
+    // x is past the first inked column; its coverage says where inside it the edge falls
+    return (optMemo[k] = m ? (x - m / 255 - 16) / 64 : 0);
+  }
+  // how far the ink of a letter sits right of where its box starts, in em
+  function bearingEm(node, ch) {
+    var ts = getComputedStyle(node), s = parseFloat(ts.fontStretch) || 100, i = 0;
+    if (ts.textTransform === 'uppercase') ch = ch.toUpperCase();
+    // canvas only takes the named widths: interpolate between the two around it, as a variable font does
+    while (i < WD.length - 2 && WD[i + 1][0] <= s) i++;
+    var pre = ts.fontStyle + ' ' + ts.fontWeight, f = Math.min(1, Math.max(0, (s - WD[i][0]) / (WD[i + 1][0] - WD[i][0])));
+    var em = inkEm(pre, WD[i][1], ts.fontFamily, ch);
+    if (f > 0) em += f * (inkEm(pre, WD[i + 1][1], ts.fontFamily, ch) - em);
+    return { em: em, fs: parseFloat(ts.fontSize) };
+  }
+  // where each line after the first begins: [text node, offset]
+  function lineStarts(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, top = null, out = [], r = document.createRange();
+    while ((n = w.nextNode())) {
+      if (!n.data.trim() || !n.parentElement.getClientRects().length) continue;
+      var re = /\S+/g, m;
+      while ((m = re.exec(n.data))) {
+        r.setStart(n, m.index); r.setEnd(n, m.index + 1);
+        var q = r.getBoundingClientRect();
+        if (top === null || q.top > top + q.height * 0.5) {
+          if (top !== null) out.push([n, m.index]);
+          top = q.top;
+        }
+      }
+    }
+    return out;
+  }
+  // wrap the first letter of a line so it carries its own pull (an empty span would stay on the line above)
+  function pull(list) {
+    // split each text node from its end backwards, so earlier offsets stay valid
+    var byNode = new Map();
+    list.forEach(function (p0) { (byNode.get(p0[0]) || byNode.set(p0[0], []).get(p0[0])).push(p0[1]); });
+    var flat = [];
+    byNode.forEach(function (idx, node) { idx.sort(function (x, y) { return y - x; }).forEach(function (i) { flat.push([node, i]); }); });
+    flat.forEach(function (p0) {
+      var node = p0[0], i = p0[1], b = bearingEm(node.parentElement, node.data.charAt(i));
+      if (b.em * b.fs <= 0.3) return;
+      var letter = i ? node.splitText(i) : node;
+      letter.splitText(1);
+      var sp = document.createElement('span');
+      sp.className = 'opt-pull';
+      sp.style.marginLeft = (-b.em).toFixed(4) + 'em';
+      letter.parentNode.insertBefore(sp, letter);
+      sp.appendChild(letter);
+    });
+  }
+  var multi = [], optReady = false, optSeen = new WeakSet(), optStale = new Set();
+  // sections far off screen are not laid out yet (content-visibility), so their text has no position to measure:
+  // they get measured when the browser lays them out, just before they scroll in
+  function laidOut(el) { return !el.checkVisibility || el.checkVisibility({ contentVisibilityAuto: true }); }
+  function optical(root) {
+    var disp = new Map(), done = new Set(), indents = [], pulls = [];
+    var display = function (el) { if (!disp.has(el)) disp.set(el, getComputedStyle(el).display); return disp.get(el); };
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), t, r = document.createRange();
+    // read everything first, write afterwards: one layout instead of one per block
+    while ((t = w.nextNode())) {
+      if (!t.data.trim()) continue;
+      var el = t.parentElement;   // the block that holds this line of text
+      while (el && el !== document.body && display(el) === 'inline') el = el.parentElement;
+      if (!el || done.has(el) || optSeen.has(el)) continue;
+      done.add(el);
+      if (el.closest('svg, canvas, select, textarea, .sel-layer') || display(el) === 'none' || !laidOut(el)) continue;
+      optSeen.add(el);
+      var st = getComputedStyle(el);
+      if (/center|right|end/.test(st.textAlign) || st.direction === 'rtl') continue;
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+      while ((n = tw.nextNode()) && (!n.data.trim() || !n.parentElement.getClientRects().length));
+      if (!n) continue;
+      var i = n.data.search(/\S/), b = el.getBoundingClientRect();
+      r.setStart(n, i); r.setEnd(n, i + 1);
+      // only when the text itself starts the block (not an icon, a dot or an indent)
+      if (Math.abs(r.getBoundingClientRect().left - (b.left + parseFloat(st.borderLeftWidth) + parseFloat(st.paddingLeft))) > 1) continue;
+      var ch = el.getAttribute('data-n') || firstCh.get(n.parentElement) || n.data.charAt(i);
+      var be = bearingEm(n.parentElement, ch.charAt(0)), fs = parseFloat(st.fontSize);
+      if (be.em * be.fs > 0.3) indents.push([el, ((parseFloat(st.textIndent) - be.em * be.fs) / fs).toFixed(4) + 'em']);
+      if (b.height > (parseFloat(st.lineHeight) || fs * 1.2) * 1.5) {
+        multi.push(el);
+        pulls = pulls.concat(lineStarts(el));
+      }
+    }
+    // lines of blocks that changed width while they were off screen
+    optStale.forEach(function (el) { if (root.contains(el) && laidOut(el)) { optStale.delete(el); pulls = pulls.concat(lineStarts(el)); } });
+    // the first line moves with text-indent; it is inherited, so blocks inside keep their own start
+    indents.forEach(function (x) { x[0].style.textIndent = x[1]; x[0].setAttribute('data-opt', ''); });
+    indents.forEach(function (x) {
+      x[0].querySelectorAll('*').forEach(function (c) {
+        if (!c.hasAttribute('data-opt') && display(c) !== 'inline' && display(c) !== 'none') c.style.textIndent = '0';
+      });
+    });
+    pull(pulls);
+  }
+  document.addEventListener('contentvisibilityautostatechange', function (e) { if (optReady && !e.skipped) optical(e.target); }, true);
+  // lines move when the width changes: measure them again
+  var optW = window.innerWidth, optT = 0;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === optW) return;
+    optW = window.innerWidth;
+    clearTimeout(optT);
+    optT = setTimeout(function () {
+      var p2 = [];
+      multi.forEach(function (el) {
+        el.querySelectorAll('.opt-pull').forEach(function (x) { x.replaceWith(x.firstChild || ''); });
+        el.normalize();
+        if (laidOut(el)) p2 = p2.concat(lineStarts(el)); else optStale.add(el);
+      });
+      pull(p2);
+    }, 200);
+  });
+  var optRun = function () {
+    var go = function () { optical(document.body); optReady = true; };
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 600 }); else setTimeout(go, 1);
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(optRun); else optRun();
 })();

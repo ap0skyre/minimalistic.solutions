@@ -19,22 +19,22 @@
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="Outlier: RPG fitness tracker na Androida | minimalistic.solutions" property="og:title"/>
 <meta content="Tracker treningów i sylwetki, który porównuje Cię z prawdziwymi danymi populacji NHANES. Poziomy RPG od E do S, 89 animowanych ćwiczeń, treningi na żywo. Bez reklam." property="og:description"/>
-<meta content="https://minimalistic.solutions/assets/img/og.png?v=98781e26" property="og:image"/>
+<meta content="https://minimalistic.solutions/assets/img/outlier/og.jpg?v=17ee4f37" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
-<meta content="minimalistic.solutions" property="og:image:alt"/>
+<meta content="OUTLIER" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Outlier: RPG fitness tracker na Androida | minimalistic.solutions" name="twitter:title"/>
 <meta content="Tracker treningów i sylwetki, który porównuje Cię z prawdziwymi danymi populacji NHANES. Poziomy RPG od E do S, 89 animowanych ćwiczeń, treningi na żywo. Bez reklam." name="twitter:description"/>
-<meta content="https://minimalistic.solutions/assets/img/og.png?v=98781e26" name="twitter:image"/>
+<meta content="https://minimalistic.solutions/assets/img/outlier/og.jpg?v=17ee4f37" name="twitter:image"/>
 <link href="../../favicon.ico" rel="icon" sizes="48x48"/>
 <link href="../../assets/img/outlier/icon-192.png?v=02a6c0cb" rel="icon" type="image/png"/>
 <link href="../../apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="../../site.webmanifest" rel="manifest"/>
 <link as="font" crossorigin="" href="../../assets/fonts/Archivo-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../../assets/fonts/JetBrainsMono-latin.woff2" rel="preload" type="font/woff2"/>
-<link href="../../assets/css/fonts.css?v=78560826" rel="stylesheet"/>
-<link href="../../assets/css/site.css?v=94b2c466" rel="stylesheet"/>
+<link href="../../assets/css/fonts.css?v=61926a33" rel="stylesheet"/>
+<link href="../../assets/css/site.css?v=7232da98" rel="stylesheet"/>
 <script>(function(){var d=document.documentElement,l;d.classList.add('js');try{l=localStorage.getItem('ms-lang')}catch(e){}if(l&&l!==d.lang&&d.dataset.alt){location.replace(d.dataset.alt+location.hash)}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "name": "Outlier: RPG Fitness Tracker", "url": "https://minimalistic.solutions/pl/outlier/", "operatingSystem": "Android", "applicationCategory": "HealthApplication", "description": "Tracker treningów i sylwetki, który porównuje Cię z prawdziwymi danymi populacji NHANES. Poziomy RPG od E do S, 89 animowanych ćwiczeń, treningi na żywo. Bez reklam.", "inLanguage": "pl", "installUrl": "https://play.google.com/store/apps/details?id=com.project.outlier&hl=pl", "downloadUrl": "https://play.google.com/store/apps/details?id=com.project.outlier&hl=pl", "image": "https://minimalistic.solutions/assets/img/outlier/icon.webp?v=17bb8854", "screenshot": ["https://minimalistic.solutions/assets/img/outlier/theme-outlier.webp?v=5e74b230", "https://minimalistic.solutions/assets/img/outlier/theme-samurai.webp?v=c65b55df", "https://minimalistic.solutions/assets/img/outlier/theme-nexus.webp?v=b7a74580", "https://minimalistic.solutions/assets/img/outlier/theme-construct.webp?v=68e18809", "https://minimalistic.solutions/assets/img/outlier/theme-outrun.webp?v=1fc2b603", "https://minimalistic.solutions/assets/img/outlier/theme-eclipse.webp?v=b733dd50", "https://minimalistic.solutions/assets/img/outlier/theme-event.webp?v=82d5e75a"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://minimalistic.solutions/#org", "name": "minimalistic.solutions", "url": "https://minimalistic.solutions/", "logo": "https://minimalistic.solutions/assets/img/icon-512.png?v=46397399", "email": "empyreaninu@gmail.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://minimalistic.solutions/pl/"}, {"@type": "ListItem", "position": 2, "name": "Outlier", "item": "https://minimalistic.solutions/pl/outlier/"}]}]}</script>
 </head>
@@ -70,6 +70,7 @@
 <main id="main">
 <!-- ============================ HERO ============================ -->
 <section class="p-hero">
+<canvas aria-hidden="true" class="ol-pop"></canvas>
 <div class="wrap p-hero-grid">
 <div>
 <div class="app-id hero-fade">
@@ -81,7 +82,7 @@
 </div>
 <h1 class="h-display">
 
-<span class="ln"><span>Jesteś</span></span><span class="ln"><span>punktem danych.</span></span><span class="ln"><span class="acc-text">Sprawdź którym.</span></span>
+<span class="ln"><span>Jesteś</span></span> <span class="ln"><span>punktem danych.</span></span> <span class="ln"><span class="acc-text">Sprawdź którym.</span></span>
 </h1>
 <div class="hero-fade">
 <p class="lede">
@@ -94,7 +95,7 @@ Outlier porównuje Twoje ciało z prawdziwymi danymi populacji, a trening zamien
 </div>
 </div>
 </div>
-<figure class="phone-shot hero-fade">
+<figure class="phone-shot hero-fade" data-tilt="">
 <div class="hud">
 <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
 <div class="hud-in"><img alt="Ekran główny Outliera w motywie SAMURAI_OS: ranga, poziom i percentyl oraz trener, kot-samuraj." fetchpriority="high" height="1280" sizes="(max-width: 1080px) 380px, 440px" src="../../assets/img/outlier/theme-samurai.webp?v=c65b55df" srcset="../../assets/img/outlier/theme-samurai-360.webp?v=9701fe34 360w, ../../assets/img/outlier/theme-samurai.webp?v=c65b55df 720w" width="720"/></div>
@@ -125,6 +126,7 @@ Każdy pomiar trafia na rozkład normalny zbudowany z danych populacyjnych NHANE
 <div class="hud-in">
 <div class="hud-bar"><span><b>percentile</b>.model</span><span>Wypróbuj</span></div>
 <div class="gauss-body">
+<p aria-hidden="true" class="g-stamp">Wykryto outliera</p>
 <canvas aria-hidden="true" id="gauss"></canvas>
 <dl class="gauss-read">
 <div><dt>Odchylenie</dt><dd id="g-z">+1.00σ</dd></div>
@@ -237,13 +239,13 @@ Każdy pomiar trafia na rozkład normalny zbudowany z danych populacyjnych NHANE
 </div>
 </div>
 <div aria-label="Motywy Outliera" class="strip" tabindex="0">
-<figure data-reveal=""><div class="frame"><img alt="Domyślny motyw Outliera" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-outlier.webp?v=5e74b230" srcset="../../assets/img/outlier/theme-outlier-360.webp?v=92681ed6 360w, ../../assets/img/outlier/theme-outlier.webp?v=5e74b230 720w" width="720"/></div><figcaption><span>Outlier</span><span>Domyślny</span></figcaption></figure>
-<figure data-reveal="" style="--i:1"><div class="frame"><img alt="Motyw SAMURAI_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-samurai.webp?v=c65b55df" srcset="../../assets/img/outlier/theme-samurai-360.webp?v=9701fe34 360w, ../../assets/img/outlier/theme-samurai.webp?v=c65b55df 720w" width="720"/></div><figcaption><span>Samurai_OS</span><span></span></figcaption></figure>
-<figure data-reveal="" style="--i:2"><div class="frame"><img alt="Motyw NEXUS-6" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-nexus.webp?v=b7a74580" srcset="../../assets/img/outlier/theme-nexus-360.webp?v=8e820a22 360w, ../../assets/img/outlier/theme-nexus.webp?v=b7a74580 720w" width="720"/></div><figcaption><span>Nexus-6</span><span></span></figcaption></figure>
-<figure data-reveal="" style="--i:3"><div class="frame"><img alt="Motyw CONSTRUCT_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-construct.webp?v=68e18809" srcset="../../assets/img/outlier/theme-construct-360.webp?v=2fee7783 360w, ../../assets/img/outlier/theme-construct.webp?v=68e18809 720w" width="720"/></div><figcaption><span>Construct_OS</span><span></span></figcaption></figure>
-<figure data-reveal="" style="--i:4"><div class="frame"><img alt="Motyw OUTRUN_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-outrun.webp?v=1fc2b603" srcset="../../assets/img/outlier/theme-outrun-360.webp?v=9b5197f0 360w, ../../assets/img/outlier/theme-outrun.webp?v=1fc2b603 720w" width="720"/></div><figcaption><span>Outrun_OS</span><span></span></figcaption></figure>
-<figure data-reveal="" style="--i:5"><div class="frame"><img alt="Motyw ECLIPSE_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-eclipse.webp?v=b733dd50" srcset="../../assets/img/outlier/theme-eclipse-360.webp?v=438e0092 360w, ../../assets/img/outlier/theme-eclipse.webp?v=b733dd50 720w" width="720"/></div><figcaption><span>Eclipse_OS</span><span></span></figcaption></figure>
-<figure data-reveal="" style="--i:6"><div class="frame"><img alt="Motyw EVENT_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-event.webp?v=82d5e75a" srcset="../../assets/img/outlier/theme-event-360.webp?v=b50c6bd2 360w, ../../assets/img/outlier/theme-event.webp?v=82d5e75a 720w" width="720"/></div><figcaption><span>Event_OS</span><span></span></figcaption></figure>
+<figure data-reveal=""><div class="frame"><img alt="Domyślny motyw Outliera" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-outlier.webp?v=5e74b230" srcset="../../assets/img/outlier/theme-outlier-360.webp?v=92681ed6 360w, ../../assets/img/outlier/theme-outlier.webp?v=5e74b230 720w" width="720"/></div><figcaption><span>Outlier</span><button aria-pressed="false" class="try" style="--c:#2ee6ec;--bg-t:#060c0d" type="button">Przymierz</button></figcaption></figure>
+<figure data-reveal="" style="--i:1"><div class="frame"><img alt="Motyw SAMURAI_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-samurai.webp?v=c65b55df" srcset="../../assets/img/outlier/theme-samurai-360.webp?v=9701fe34 360w, ../../assets/img/outlier/theme-samurai.webp?v=c65b55df 720w" width="720"/></div><figcaption><span>Samurai_OS</span><button aria-pressed="false" class="try" style="--c:#f2b230;--bg-t:#100809" type="button">Przymierz</button></figcaption></figure>
+<figure data-reveal="" style="--i:2"><div class="frame"><img alt="Motyw NEXUS-6" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-nexus.webp?v=b7a74580" srcset="../../assets/img/outlier/theme-nexus-360.webp?v=8e820a22 360w, ../../assets/img/outlier/theme-nexus.webp?v=b7a74580 720w" width="720"/></div><figcaption><span>Nexus-6</span><button aria-pressed="false" class="try" style="--c:#e6a25a;--bg-t:#0d0a07" type="button">Przymierz</button></figcaption></figure>
+<figure data-reveal="" style="--i:3"><div class="frame"><img alt="Motyw CONSTRUCT_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-construct.webp?v=68e18809" srcset="../../assets/img/outlier/theme-construct-360.webp?v=2fee7783 360w, ../../assets/img/outlier/theme-construct.webp?v=68e18809 720w" width="720"/></div><figcaption><span>Construct_OS</span><button aria-pressed="false" class="try" style="--c:#63ff3a;--bg-t:#060c05" type="button">Przymierz</button></figcaption></figure>
+<figure data-reveal="" style="--i:4"><div class="frame"><img alt="Motyw OUTRUN_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-outrun.webp?v=1fc2b603" srcset="../../assets/img/outlier/theme-outrun-360.webp?v=9b5197f0 360w, ../../assets/img/outlier/theme-outrun.webp?v=1fc2b603 720w" width="720"/></div><figcaption><span>Outrun_OS</span><button aria-pressed="false" class="try" style="--c:#b37bff;--bg-t:#0b0712" type="button">Przymierz</button></figcaption></figure>
+<figure data-reveal="" style="--i:5"><div class="frame"><img alt="Motyw ECLIPSE_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-eclipse.webp?v=b733dd50" srcset="../../assets/img/outlier/theme-eclipse-360.webp?v=438e0092 360w, ../../assets/img/outlier/theme-eclipse.webp?v=b733dd50 720w" width="720"/></div><figcaption><span>Eclipse_OS</span><button aria-pressed="false" class="try" style="--c:#ff8a3d;--bg-t:#07080e" type="button">Przymierz</button></figcaption></figure>
+<figure data-reveal="" style="--i:6"><div class="frame"><img alt="Motyw EVENT_OS" decoding="async" height="1280" loading="lazy" sizes="(max-width: 767px) 62vw, 340px" src="../../assets/img/outlier/theme-event.webp?v=82d5e75a" srcset="../../assets/img/outlier/theme-event-360.webp?v=b50c6bd2 360w, ../../assets/img/outlier/theme-event.webp?v=82d5e75a 720w" width="720"/></div><figcaption><span>Event_OS</span><button aria-pressed="false" class="try" style="--c:#ffb21e;--bg-t:#0e0904" type="button">Przymierz</button></figcaption></figure>
 </div>
 </section>
 <!-- ============================ OUTLIER+ ============================ -->
@@ -293,6 +295,11 @@ Każdy pomiar trafia na rozkład normalny zbudowany z danych populacyjnych NHANE
 <div class="btn-row" data-reveal="">
 <a class="btn btn--solid" href="https://play.google.com/store/apps/details?id=com.project.outlier&amp;hl=pl" rel="noopener"><span class="t">Pobierz z Google Play</span><span aria-hidden="true" class="g"><i>↗</i></span></a>
 </div>
+<button aria-label="Nakarm kota" class="cat" data-reveal="" type="button">
+<span aria-hidden="true" class="cat-face"> /\_/\ <br/><i class="cat-eyes">( o.o )</i><br/> &gt; ^ &lt; </span>
+<span class="cat-say"><span class="cat-full">najedzony. na razie.</span><span class="cat-hungry">głodny. kliknij, żeby nakarmić</span></span>
+<span aria-live="polite" class="cat-n">0</span>
+</button>
 </div>
 </section>
 </main>
@@ -342,6 +349,6 @@ Każdy pomiar trafia na rozkład normalny zbudowany z danych populacyjnych NHANE
 </div>
 </div>
 </footer>
-<script defer="" src="../../assets/js/site.js?v=52120b25"></script>
+<script defer="" src="../../assets/js/site.js?v=417be4ed"></script>
 </body>
 </html>

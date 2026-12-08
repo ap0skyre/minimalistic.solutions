@@ -142,6 +142,8 @@ def head(lang, m, A):
                f'<link rel="alternate" hreflang="x-default" href="{url("en", m["out"])}">\n'
                f'<meta property="og:url" content="{url(lang, m["out"])}">')
         alt = abspath(other, m['out'])
+    prod = m.get('crumb') or m.get('active') or ''
+    og, og_alt = (f'assets/img/{prod}/og.jpg', prod.upper()) if prod in ('outlier', 'killswitch', 'deaddrop', 'badsector') else ('assets/img/og.png', 'minimalistic.solutions')
     return f'''<!DOCTYPE html>
 <html lang="{lang}" data-lang="{lang}" data-alt="{alt}">
 <head>
@@ -158,14 +160,14 @@ def head(lang, m, A):
 <meta property="og:locale:alternate" content="{'pl_PL' if lang == 'en' else 'en_US'}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}/assets/img/og.png">
+<meta property="og:image" content="{SITE}/{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="minimalistic.solutions">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{SITE}/assets/img/og.png">
+<meta name="twitter:image" content="{SITE}/{og}">
 <link rel="icon" href="{A}favicon.ico" sizes="48x48">
 <link rel="icon" href="{A}assets/img/{fav}" type="{fav_type}">
 <link rel="apple-touch-icon" href="{A}apple-touch-icon.png">
