@@ -52,7 +52,7 @@
 <!-- ============================ STATS ============================ -->
 <div class="stats" aria-label="Forever in numbers" aria-label-pl="Forever w liczbach">
   <div class="stat" data-reveal style="--c:var(--lynx)"><div class="n">2</div><div class="l"><span lang="en">Cats, switch between them</span><span lang="pl">Koty, między którymi się przełączasz</span></div></div>
-  <div class="stat" data-reveal style="--i:1;--c:var(--nyx)"><div class="n">9</div><div class="l"><span lang="en">Lives, one promise</span><span lang="pl">Żyć, jedna obietnica</span></div></div>
+  <div class="stat fv-nine" data-reveal style="--i:1;--c:var(--nyx)"><div class="n">9</div><div class="l"><span lang="en">Lives, one promise</span><span lang="pl">Żyć, jedna obietnica</span></div><div class="l fv-nine-inf" hidden><span lang="en">Forever, in every life</span><span lang="pl">Na zawsze, w każdym życiu</span></div></div>
   <div class="stat" data-reveal style="--i:2"><div class="n">0</div><div class="l"><span lang="en">Ways to lose</span><span lang="pl">Sposobów na przegraną</span></div></div>
   <div class="stat" data-reveal style="--i:3"><div class="n">~2<span class="acc-text">h</span></div><div class="l"><span lang="en">Of story, then the city is yours</span><span lang="pl">Fabuły, potem miasto jest Twoje</span></div></div>
 </div>
@@ -191,8 +191,9 @@
       <p class="mono-label" data-scramble><span lang="en">Pixel by pixel</span><span lang="pl">Piksel po pikselu</span></p>
       <h2 class="h2" style="margin-top:20px" data-reveal><span lang="en">Every pixel drawn by code.</span><span lang="pl">Każdy piksel narysowany kodem.</span></h2>
       <p class="body" style="margin-top:28px" data-reveal><span lang="en">No tilesets and no asset packs. The cats, the rain, the windows and even the title come out of short scripts that share one palette. Light falls from the top left, everything with height gets three tones and a 1-pixel outline in a darker shade of its own colour, and soft transitions are dithered, never blurred.</span><span lang="pl">Bez gotowych kafelków i paczek grafik. Koty, deszcz, okna, a nawet napis tytułowy wychodzą z krótkich skryptów, które dzielą jedną paletę. Światło pada z lewej góry, wszystko, co ma wysokość, dostaje trzy tony i kontur 1 px w ciemniejszym odcieniu własnego koloru, a miękkie przejścia robi raster, nigdy rozmycie.</span></p>
-      <div class="fv-pal" data-reveal aria-hidden="true">
-        <i style="--s:#141526"></i><i style="--s:#262946"></i><i style="--s:#3a3654"></i><i style="--s:#5d6496"></i><i style="--s:#9aa6c8"></i><i style="--s:#262833"></i><i style="--s:#6f7c95"></i><i style="--s:#a8673a"></i><i style="--s:#d9924e"></i><i style="--s:#f3b969"></i><i style="--s:#ffe1a0"></i><i style="--s:#fff0c0"></i><i style="--s:#6a9be0"></i><i style="--s:#e3475b"></i>
+      <div class="fv-pal" data-reveal role="group" aria-label="The game's palette, click a colour to copy it" aria-label-pl="Paleta gry, kliknij kolor, żeby go skopiować" data-copied="Copied" data-copied-pl="Skopiowano">
+        <button type="button" style="--s:#141526" aria-label="#141526"></button><button type="button" style="--s:#262946" aria-label="#262946"></button><button type="button" style="--s:#3a3654" aria-label="#3a3654"></button><button type="button" style="--s:#5d6496" aria-label="#5d6496"></button><button type="button" style="--s:#9aa6c8" aria-label="#9aa6c8"></button><button type="button" style="--s:#262833" aria-label="#262833"></button><button type="button" style="--s:#6f7c95" aria-label="#6f7c95"></button><button type="button" style="--s:#a8673a" aria-label="#a8673a"></button><button type="button" style="--s:#d9924e" aria-label="#d9924e"></button><button type="button" style="--s:#f3b969" aria-label="#f3b969"></button><button type="button" style="--s:#ffe1a0" aria-label="#ffe1a0"></button><button type="button" style="--s:#fff0c0" aria-label="#fff0c0"></button><button type="button" style="--s:#6a9be0" aria-label="#6a9be0"></button><button type="button" style="--s:#e3475b" aria-label="#e3475b"></button>
+        <span class="fv-pal-tip" aria-live="polite"></span>
       </div>
     </div>
     <div class="readout" data-reveal style="--i:1">
@@ -281,4 +282,10 @@
       <a class="btn btn--ghost" href="#main"><span class="t"><span lang="en">Back to the rooftop</span><span lang="pl">Wróć na dach</span></span><span class="g" aria-hidden="true"><i>&#8593;</i></span></a>
     </div>
   </div>
+  <div class="fv-meet" aria-hidden="true"><span class="fv-sprite fv-walk" data-cat="lynx"></span><span class="fv-sprite fv-walk" data-cat="nyx"></span><span class="fv-meet-heart"></span></div>
 </section>
+
+<div class="fv-meow" aria-hidden="true">
+  <div class="fv-say" style="--c:var(--nyx)"><b>Nyx</b><p><span lang="en">Meow?</span><span lang="pl">Miau?</span></p></div>
+  <div class="fv-say fv-say--r" style="--c:var(--lynx)"><b>Lynx</b><p><span lang="en">Meow.</span><span lang="pl">Miau.</span></p></div>
+</div>

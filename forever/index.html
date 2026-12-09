@@ -34,7 +34,7 @@
 <link as="font" crossorigin="" href="../assets/fonts/Archivo-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../assets/fonts/JetBrainsMono-latin.woff2" rel="preload" type="font/woff2"/>
 <link href="../assets/css/fonts.css?v=78560826" rel="stylesheet"/>
-<link href="../assets/css/site.css?v=25614477" rel="stylesheet"/>
+<link href="../assets/css/site.css?v=1835d324" rel="stylesheet"/>
 <script>(function(){var d=document.documentElement,l;d.classList.add('js');try{l=localStorage.getItem('ms-lang')}catch(e){}if(l&&l!==d.lang&&d.dataset.alt){location.replace(d.dataset.alt+location.hash)}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["MobileApplication", "VideoGame"], "name": "Forever", "url": "https://minimalistic.solutions/forever/", "operatingSystem": "Android", "applicationCategory": "GameApplication", "genre": ["Adventure", "Casual"], "gamePlatform": "Android", "description": "Forever is a calm pixel-art game for Android about two cats who look for each other in every life. A rainy city at night, no way to lose, no ads and no internet access.", "inLanguage": "en", "image": "https://minimalistic.solutions/assets/img/forever/icon-192.png?v=22e8cf80", "screenshot": ["https://minimalistic.solutions/assets/img/forever/plac-en.webp?v=c91b858b", "https://minimalistic.solutions/assets/img/forever/pralnia-en.webp?v=984b8b6f", "https://minimalistic.solutions/assets/img/forever/plac_snieg-en.webp?v=af2001ba", "https://minimalistic.solutions/assets/img/forever/kawiarnia-en.webp?v=c2552922", "https://minimalistic.solutions/assets/img/forever/mgla-en.webp?v=a81382c0"], "publisher": {"@type": "Organization", "@id": "https://minimalistic.solutions/#org", "name": "minimalistic.solutions", "url": "https://minimalistic.solutions/", "logo": "https://minimalistic.solutions/assets/img/icon-512.png?v=46397399", "email": "empyreaninu@gmail.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://minimalistic.solutions/"}, {"@type": "ListItem", "position": 2, "name": "Forever", "item": "https://minimalistic.solutions/forever/"}]}]}</script>
 </head>
@@ -107,7 +107,7 @@ A calm pixel-art game about two cats who look for each other in every life. A ra
 <!-- ============================ STATS ============================ -->
 <div aria-label="Forever in numbers" class="stats">
 <div class="stat" data-reveal="" style="--c:var(--lynx)"><div class="n">2</div><div class="l">Cats, switch between them</div></div>
-<div class="stat" data-reveal="" style="--i:1;--c:var(--nyx)"><div class="n">9</div><div class="l">Lives, one promise</div></div>
+<div class="stat fv-nine" data-reveal="" style="--i:1;--c:var(--nyx)"><div class="n">9</div><div class="l">Lives, one promise</div><div class="l fv-nine-inf" hidden="">Forever, in every life</div></div>
 <div class="stat" data-reveal="" style="--i:2"><div class="n">0</div><div class="l">Ways to lose</div></div>
 <div class="stat" data-reveal="" style="--i:3"><div class="n">~2<span class="acc-text">h</span></div><div class="l">Of story, then the city is yours</div></div>
 </div>
@@ -240,8 +240,9 @@ A calm pixel-art game about two cats who look for each other in every life. A ra
 <p class="mono-label" data-scramble="">Pixel by pixel</p>
 <h2 class="h2" data-reveal="" style="margin-top:20px">Every pixel drawn by code.</h2>
 <p class="body" data-reveal="" style="margin-top:28px">No tilesets and no asset packs. The cats, the rain, the windows and even the title come out of short scripts that share one palette. Light falls from the top left, everything with height gets three tones and a 1-pixel outline in a darker shade of its own colour, and soft transitions are dithered, never blurred.</p>
-<div aria-hidden="true" class="fv-pal" data-reveal="">
-<i style="--s:#141526"></i><i style="--s:#262946"></i><i style="--s:#3a3654"></i><i style="--s:#5d6496"></i><i style="--s:#9aa6c8"></i><i style="--s:#262833"></i><i style="--s:#6f7c95"></i><i style="--s:#a8673a"></i><i style="--s:#d9924e"></i><i style="--s:#f3b969"></i><i style="--s:#ffe1a0"></i><i style="--s:#fff0c0"></i><i style="--s:#6a9be0"></i><i style="--s:#e3475b"></i>
+<div aria-label="The game's palette, click a colour to copy it" class="fv-pal" data-copied="Copied" data-reveal="" role="group">
+<button aria-label="#141526" style="--s:#141526" type="button"></button><button aria-label="#262946" style="--s:#262946" type="button"></button><button aria-label="#3a3654" style="--s:#3a3654" type="button"></button><button aria-label="#5d6496" style="--s:#5d6496" type="button"></button><button aria-label="#9aa6c8" style="--s:#9aa6c8" type="button"></button><button aria-label="#262833" style="--s:#262833" type="button"></button><button aria-label="#6f7c95" style="--s:#6f7c95" type="button"></button><button aria-label="#a8673a" style="--s:#a8673a" type="button"></button><button aria-label="#d9924e" style="--s:#d9924e" type="button"></button><button aria-label="#f3b969" style="--s:#f3b969" type="button"></button><button aria-label="#ffe1a0" style="--s:#ffe1a0" type="button"></button><button aria-label="#fff0c0" style="--s:#fff0c0" type="button"></button><button aria-label="#6a9be0" style="--s:#6a9be0" type="button"></button><button aria-label="#e3475b" style="--s:#e3475b" type="button"></button>
+<span aria-live="polite" class="fv-pal-tip"></span>
 </div>
 </div>
 <div class="readout" data-reveal="" style="--i:1">
@@ -328,7 +329,12 @@ A calm pixel-art game about two cats who look for each other in every life. A ra
 <a class="btn btn--ghost" href="#main"><span class="t">Back to the rooftop</span><span aria-hidden="true" class="g"><i>↑</i></span></a>
 </div>
 </div>
+<div aria-hidden="true" class="fv-meet"><span class="fv-sprite fv-walk" data-cat="lynx"></span><span class="fv-sprite fv-walk" data-cat="nyx"></span><span class="fv-meet-heart"></span></div>
 </section>
+<div aria-hidden="true" class="fv-meow">
+<div class="fv-say" style="--c:var(--nyx)"><b>Nyx</b><p>Meow?</p></div>
+<div class="fv-say fv-say--r" style="--c:var(--lynx)"><b>Lynx</b><p>Meow.</p></div>
+</div>
 </main>
 <footer class="footer">
 <div class="wrap">
@@ -379,6 +385,6 @@ A calm pixel-art game about two cats who look for each other in every life. A ra
 </div>
 </div>
 </footer>
-<script defer="" src="../assets/js/site.js?v=361b842a"></script>
+<script defer="" src="../assets/js/site.js?v=9b009414"></script>
 </body>
 </html>

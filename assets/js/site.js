@@ -49,10 +49,15 @@
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        if (en.isIntersecting) { en.target._rv.forEach(function (el) { el.classList.add('in'); }); io.unobserve(en.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revealEls.forEach(function (el) { io.observe(el); });
+    revealEls.forEach(function (el) {
+      // a wipe starts fully clipped, and newer Chrome counts a clipped element as never visible: watch its parent
+      var t = el.hasAttribute('data-wipe') ? el.parentNode : el;
+      (t._rv = t._rv || []).push(el);
+      io.observe(t);
+    });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
@@ -1201,7 +1206,7 @@
         var tick = function (now) {
           var q = Math.min((now - t0) / dur, 1);
           el.textContent = q >= 1 ? end : end ? Math.round(end * (1 - Math.pow(1 - q, 3))) : Math.floor(Math.random() * 100);
-          if (q < 1) requestAnimationFrame(tick);
+          if (q < 1) requestAnimationFrame(tick); else el.dataset.counted = '1';
         };
         requestAnimationFrame(tick);
       });
@@ -1578,6 +1583,31 @@
   }
   function seeded(n) { return function () { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; }; }
 
+  // the weather picked in the hero; the rain at the end of the page follows it
+  var fvWeather = 'rain';
+  // tiny pixel figures for the page's small joys, drawn crisp at a whole-pixel scale
+  var PIX = {
+    heart: ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'],
+    z: ['XXXX', '..X.', '.X..', 'XXXX'],
+    inf: ['..XXXX........XXXX..', '.XXXXXX......XXXXXX.', 'XXX..XXX....XXX..XXX', 'XX....XXX..XXX....XX', 'XX.....XXXXXX.....XX',
+          'XX.....XXXXXX.....XX', 'XX....XXX..XXX....XX', 'XXX..XXX....XXX..XXX', '.XXXXXX......XXXXXX.', '..XXXX........XXXX..']
+  };
+  function pixSvg(rows, p) {
+    var w = rows[0].length, h = rows.length, d = '';
+    rows.forEach(function (r, y) { for (var x = 0; x < w; x++) if (r.charAt(x) === 'X') d += 'M' + x + ' ' + y + 'h1v1h-1z'; });
+    return '<svg width="' + w * p + '" height="' + h * p + '" viewBox="0 0 ' + w + ' ' + h + '" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + d + '"/></svg>';
+  }
+  // a figure placed at (x, y) inside host; its CSS animation carries it off and it removes itself
+  function fx(host, rows, p, x, y, cls, color) {
+    var el = document.createElement('span');
+    el.className = 'fv-fx ' + cls;
+    el.innerHTML = pixSvg(rows, p);
+    el.style.cssText = 'left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px;--p:' + p + 'px;color:' + color;
+    el.addEventListener('animationend', function (e) { if (e.animationName === 'fv-blink') el.remove(); });
+    host.appendChild(el);
+    return el;
+  }
+
   var fv = document.getElementById('fv-scene');
   if (fv) {
     var dir = document.querySelector('.app-id img').getAttribute('src').replace(/icon-192\.png.*$/, '');
@@ -1771,10 +1801,27 @@
       });
       document.querySelectorAll('[data-weather]').forEach(function (b) {
         b.addEventListener('click', function () {
-          weather = b.getAttribute('data-weather');
+          weather = fvWeather = b.getAttribute('data-weather');
           document.querySelectorAll('[data-weather]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
           if (reduce) draw(t0 + 10000);
         });
+      });
+
+      // typing "miau" twists the tails into a heart too, and the cats answer beside their heads
+      var mb = document.querySelector('.fv-meow');
+      document.addEventListener('fv:meow', function () {
+        touched = true; tailTo = FR - 1;
+        if (reduce) { tail = tailTo; draw(t0 + 10000); }
+        if (!mb) return;
+        var r = fv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        var cx = r.left + (offX + (TAX + N / 2 + sx) * k) / dpr, cy = r.top + (offY + (112 + sy) * k) / dpr;
+        var here = cy > 100 && cy < window.innerHeight - 60;
+        mb.classList.toggle('at-cats', here);
+        mb.style.left = mb.style.top = '';
+        if (!here) return;
+        mb.style.setProperty('--gap', Math.round(40 * k / dpr) + 'px'); // the two cats are about 30 scene pixels wide
+        var o = (mb.offsetParent || document.body).getBoundingClientRect();
+        mb.style.left = Math.round(cx - o.left) + 'px'; mb.style.top = Math.round(cy - o.top) + 'px';
       });
 
       layout();
@@ -1825,19 +1872,206 @@
     }, { threshold: 0.6 });
     fbIo.observe(fb);
     fbR.addEventListener('pointerdown', function () { fbR.dataset.user = '1'; });
+    document.addEventListener('fv:meow', function () { fbR.dataset.user = '1'; fbSet(100); });
     fbR.addEventListener('keydown', function () { fbR.dataset.user = '1'; });
   }
 
-  /* FOREVER: a tap makes a cat happy for a moment (hover does it with a mouse). */
+  /* FOREVER: petting. A tap (or the mouse moving over the cat) makes it happy and a heart
+     rises in its colour; six quick taps and it curls up and sleeps for a while. */
+  var HEADS = { lynx: [[28, 6], [29, 18]], nyx: [[19, 6], [18, 18]] }; // head top in sprite pixels: awake, asleep
   document.querySelectorAll('.fv-cat').forEach(function (c) {
-    var tm = 0;
-    c.addEventListener('click', function () {
+    var sp = c.querySelector('.fv-sprite'), who = sp.getAttribute('data-cat'), side = who === 'lynx' ? 1 : -1;
+    var tm = 0, st = 0, zt = 0, taps = 0, lastTap = 0, lastHeart = 0, slept = 0;
+    function head(i) {
+      var s = parseInt(getComputedStyle(sp).getPropertyValue('--s'), 10) || 5, h = HEADS[who][i];
+      var cr = c.getBoundingClientRect(), r = sp.getBoundingClientRect();
+      return [r.left - cr.left + h[0] * s, r.top - cr.top + h[1] * s, s];
+    }
+    function heart() {
+      if (reduce || c.classList.contains('sleep')) return;
+      var a = head(0), s = a[2], j = Math.floor(Math.random() * 5) - 2;
+      fx(c, PIX.heart, s, a[0] + (j - 2) * s, a[1] - 6 * s, 'fv-fx--up', 'var(--c)');
+    }
+    function zz() {
+      var a = head(1), s = a[2], p = Math.max(2, s - 2);
+      fx(c, PIX.z, p, a[0] + (side > 0 ? 2 * s : -2 * s - 4 * p), a[1] - 3 * s - 4 * p, 'fv-fx--z', 'var(--fg-2)').style.setProperty('--dir', side);
+    }
+    function happy() {
       c.classList.add('happy');
       clearTimeout(tm);
       tm = setTimeout(function () { c.classList.remove('happy'); }, 2200);
+    }
+    function wake() { c.classList.remove('sleep'); clearInterval(zt); clearTimeout(st); }
+    function sleep() {
+      c.classList.remove('happy'); c.classList.add('sleep'); taps = 0; slept = performance.now();
+      if (navigator.vibrate) navigator.vibrate([8, 140, 8]);
+      if (!reduce) { zz(); zt = setInterval(zz, 1100); }
+      st = setTimeout(function () { wake(); happy(); }, 9000);
+    }
+    c.addEventListener('click', function () {
+      var now = performance.now();
+      if (c.classList.contains('sleep')) { if (now - slept > 900) { wake(); happy(); heart(); } return; } // a fast tapper's next tap must not wake it at once
+      taps = now - lastTap < 1200 ? taps + 1 : 1;
+      lastTap = now;
+      if (taps >= 6) { sleep(); return; }
+      happy(); heart();
       if (navigator.vibrate) navigator.vibrate(10);
     });
+    c.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = sp.getBoundingClientRect(), now = performance.now();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom || now - lastHeart < 650) return;
+      lastHeart = now; heart();
+    });
+    document.addEventListener('fv:meow', function () { wake(); happy(); heart(); setTimeout(heart, 280); });
   });
+
+  /* FOREVER: nine lives, counted down by clicks; after the last one comes the one that does not end. */
+  var nine = document.querySelector('.fv-nine');
+  if (nine) {
+    var nN = nine.querySelector('.n'), nL = nine.querySelectorAll('.l'), lives = 9;
+    nine.addEventListener('click', function () {
+      if (nN.hasAttribute('data-n') && !nN.dataset.counted) return; // still counting up: its last frame would overwrite the click
+      lives = lives === 0 ? 9 : lives - 1; // 0 stands for infinity
+      var inf = lives === 0;
+      if (inf) nN.innerHTML = pixSvg(PIX.inf, Math.max(2, Math.round(parseFloat(getComputedStyle(nN).fontSize) * 0.07)));
+      else nN.textContent = lives;
+      nine.classList.toggle('inf', inf);
+      nL[0].hidden = inf; nL[1].hidden = !inf;
+      nN.classList.remove('fv-flip'); void nN.offsetWidth; nN.classList.add('fv-flip');
+      if (navigator.vibrate) navigator.vibrate(inf ? [12, 60, 12] : 8);
+    });
+  }
+
+  /* FOREVER: the palette swatches show and copy their colour. */
+  var pal = document.querySelector('.fv-pal');
+  if (pal) {
+    var tip = pal.querySelector('.fv-pal-tip'), tipT = 0;
+    var showTip = function (b, txt) {
+      tip.innerHTML = '<i style="background:' + b.getAttribute('aria-label') + '"></i>' + txt;
+      tip.classList.add('on');
+      var pr = pal.getBoundingClientRect(), br = b.getBoundingClientRect(), w = tip.offsetWidth;
+      tip.style.left = Math.round(Math.max(0, Math.min(br.left + br.width / 2 - pr.left - w / 2, pr.width - w))) + 'px';
+    };
+    var hideTip = function () { if (!tipT) tip.classList.remove('on'); };
+    pal.querySelectorAll('button').forEach(function (b) {
+      var hex = b.getAttribute('aria-label');
+      b.addEventListener('mouseenter', function () { if (!tipT) showTip(b, hex); });
+      b.addEventListener('focus', function () { if (!tipT) showTip(b, hex); });
+      b.addEventListener('mouseleave', hideTip);
+      b.addEventListener('blur', hideTip);
+      b.addEventListener('click', function () {
+        var say = function (txt) {
+          clearTimeout(tipT);
+          showTip(b, txt);
+          tipT = setTimeout(function () { tipT = 0; tip.classList.remove('on'); }, 1400);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(hex).then(function () { say(pal.getAttribute('data-copied') + ' ' + hex); }, function () { say(hex); });
+        else say(hex);
+        if (navigator.vibrate) navigator.vibrate(6);
+      });
+    });
+  }
+
+  /* FOREVER: at the end of the page the two cats come in from both sides, slow down and sit
+     together; the bond icon from the game appears above them, full. */
+  var meet = document.querySelector('.fv-meet');
+  if (meet) {
+    var mH = meet.querySelector('.fv-meet-heart'), mState = 0; // 0 waiting, 1 on the way, 2 together
+    var duo = [
+      { el: meet.children[0], dir: 1, delay: 450, head: 28, c: 'var(--lynx)' }, // Lynx from the left; his sheet faces right
+      { el: meet.children[1], dir: -1, delay: 0, head: 19, c: 'var(--nyx)' }    // Nyx from the right; walking she is flipped
+    ];
+    var mS = function () { return parseInt(getComputedStyle(meet).getPropertyValue('--s'), 10) || 3; };
+    var anim = function (el, row, n, d) { el.style.setProperty('--row', row); el.style.setProperty('--n', n); el.style.setProperty('--d', d); };
+    var put = function (c, flip) { c.el.style.transform = 'translateX(' + c.x + 'px)' + (flip ? ' scaleX(-1)' : ''); };
+    var aim = function () {
+      var s = mS(), m = Math.round(meet.clientWidth / 2 / s) * s;
+      // frame left edges: their bodies end up side by side, 4 game pixels apart, around the middle
+      duo[0].to = m - 40 * s; duo[1].to = m - 8 * s;
+      mH.style.left = (m - 8 * s) + 'px';
+      return s;
+    };
+    var together = function () {
+      aim();
+      duo.forEach(function (c) { c.x = c.pos = c.to; c.phase = 'sit'; c.el.classList.add('on'); anim(c.el, 0, 6, '2s'); put(c, false); });
+      mH.classList.add('on'); mState = 2;
+    };
+    var go = function () {
+      var s = aim(), t0 = performance.now(), last = t0;
+      duo[0].pos = -48 * s; duo[1].pos = Math.ceil(meet.clientWidth / s) * s;
+      duo.forEach(function (c) { c.x = c.pos; c.phase = 'wait'; });
+      mState = 1;
+      (function step(now) {
+        var dt = Math.min(0.05, (now - last) / 1000), sitting = 0;
+        last = now; s = mS();
+        duo.forEach(function (c) {
+          if (c.phase === 'sit') { sitting++; return; }
+          if (now - t0 < c.delay) return;
+          if (c.phase === 'wait') { c.phase = 'run'; c.el.classList.add('on'); anim(c.el, 7, 4, '0.42s'); }
+          var left = (c.to - c.pos) * c.dir;
+          if (left <= 0) { c.phase = 'sit'; c.pos = c.x = c.to; anim(c.el, 0, 6, '2s'); put(c, false); return; }
+          if (c.phase === 'run' && left < 40 * s) { c.phase = 'walk'; anim(c.el, 6, 6, '0.72s'); }
+          c.pos += c.dir * Math.min((c.phase === 'run' ? 86 : 30) * s * dt, left);
+          var nx = Math.round(c.pos / s) * s;
+          if (nx !== c.x || !c.el.style.transform) { c.x = nx; put(c, c.dir < 0); }
+        });
+        if (sitting < 2) { requestAnimationFrame(step); return; }
+        mState = 2;
+        setTimeout(function () { mH.classList.add('on'); }, 450);
+      })(t0);
+    };
+    var joy = function (c) {
+      if (mState !== 2) return;
+      anim(c.el, 1, 4, '1s');
+      clearTimeout(c.tm);
+      c.tm = setTimeout(function () { anim(c.el, 0, 6, '2s'); }, 2200);
+      if (reduce) return;
+      var s = mS(), r = c.el.getBoundingClientRect(), mr = meet.getBoundingClientRect();
+      fx(meet, PIX.heart, s, r.left - mr.left + (c.head - 2) * s, r.top - mr.top - s, 'fv-fx--up', c.c);
+    };
+    duo.forEach(function (c) { c.el.addEventListener('click', function () { joy(c); if (navigator.vibrate) navigator.vibrate(10); }); });
+    document.addEventListener('fv:meow', function () { duo.forEach(joy); });
+    if (reduce) together();
+    else {
+      var mIo = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting || mState) return;
+        mIo.disconnect();
+        go();
+      }, { threshold: 0.8 }); // not 1: a fraction of a pixel below the screen edge would never count as fully in
+      mIo.observe(meet);
+    }
+    window.addEventListener('resize', function () { if (mState === 2) together(); else if (mState === 1) aim(); });
+  }
+
+  /* FOREVER: type "miau" (or "meow") anywhere on the page and the cats answer. */
+  var meowBox = document.querySelector('.fv-meow');
+  if (meowBox) {
+    var typed = '', meowT = 0;
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      typed = (typed + e.key.toLowerCase()).slice(-4);
+      if (typed !== 'miau' && typed !== 'meow') return;
+      typed = '';
+      document.dispatchEvent(new CustomEvent('fv:meow'));
+      meowBox.classList.add('on');
+      clearTimeout(meowT);
+      meowT = setTimeout(function () { meowBox.classList.remove('on'); }, 3600);
+      if (navigator.vibrate) navigator.vibrate([10, 80, 10]);
+    });
+    document.addEventListener('fv:meow', function () {
+      document.querySelectorAll('.fv-rail .fv-mini').forEach(function (m) {
+        m.classList.add('happy');
+        setTimeout(function () { m.classList.remove('happy'); }, 2400);
+      });
+    });
+    // for whoever opens the console
+    if (window.console && console.log) {
+      console.log('%c /\\_/\\\n( o.o )  FOREVER\n > ^ <', 'color:#f3b969;font:700 13px/1.3 monospace');
+      console.log('%c' + (lang() === 'pl' ? 'Psst. Napisz tu \u201emiau\u201d. A dziewi\u0105te \u017cycie nie jest ostatnie.' : 'Psst. Type \u201cmeow\u201d here. And the ninth life is not the last one.'), 'color:#8d89a6;font:12px monospace');
+    }
+  }
 
   /* FOREVER: quiet pixel rain behind the last words. */
   var fr = document.querySelector('.fv-rain');
@@ -1853,9 +2087,15 @@
     var frLoop = function (now) {
       frRaf = requestAnimationFrame(frLoop);
       var t = (now - frT0) / 1000;
+      var snow = fvWeather === 'snow';
       frx.clearRect(0, 0, fr.width, fr.height);
-      frx.fillStyle = 'rgba(93, 100, 150, 0.5)';
+      frx.fillStyle = snow ? 'rgba(196, 202, 224, 0.42)' : 'rgba(93, 100, 150, 0.5)';
       frD.forEach(function (d) {
+        if (snow) {
+          var sy = Math.round(((d[1] * frH + t * 13 * d[2]) % (frH + 2)) - 1);
+          frx.fillRect(Math.floor(d[0] * frW + Math.sin(t * 0.8 + d[0] * 40) * 2) * frP, sy * frP, frP, frP);
+          return;
+        }
         var y = Math.round(((d[1] * frH + t * 60 * d[2]) % (frH + 6)) - 3);
         frx.fillRect(Math.floor(d[0] * frW) * frP, y * frP, frP, frP * 3);
       });

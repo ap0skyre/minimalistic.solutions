@@ -1482,7 +1482,7 @@ html { -webkit-tap-highlight-color: transparent; }
   input[type="range"] { height: 44px; }
   .btn { min-height: 52px; }
   .toc { display: none; }
-  .foot-grid a, .legal-links a { padding-block: 4px; }
+  .foot-grid a { padding-block: 4px; }
 }
 .galton-foot > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -2661,9 +2661,12 @@ html[data-lang="pl"] .cat-n::before { content: 'posiłki: '; }
 .fv-cat .fv-sprite { justify-self: end; margin: -12px -8px -8px 0; }
 .fv-cat + .fv-cat .fv-sprite { justify-self: start; margin: -12px 0 -8px -8px; }
 .fv-cat:hover .fv-sprite, .fv-cat.happy .fv-sprite { --row: 1; --n: 4; --d: 1s; }
+.fv-cat.sleep .fv-sprite { --row: 3; --n: 2; --d: 2.4s; } /* after a lot of petting; wins over hover */
 @keyframes fv-frames { to { background-position-x: calc(var(--n) * -48px * var(--s)); } }
 
 .fv-rail .fv-mini { --s: 3; margin: -8px 0 0 -10px; }
+/* the inline frames of each card lose to a meow for a moment */
+.fv-rail .fv-mini.happy { --row: 1 !important; --n: 4 !important; --d: 1s !important; }
 .fv-rail > li { min-height: 380px; }
 .fv-rail h3 { font-size: clamp(24px, 2.1vw, 32px); }
 
@@ -2685,15 +2688,56 @@ html[data-lang="pl"] .cat-n::before { content: 'posiłki: '; }
 .fv-strip img { aspect-ratio: 20 / 9; }
 .fv-strip figcaption span:last-child { color: var(--fg-3); }
 
-/* --- palette swatches --- */
-.fv-pal { display: flex; flex-wrap: wrap; margin-top: 32px; border: 1px solid var(--line); width: fit-content; }
+/* --- palette swatches: each one shows its colour and copies it --- */
+.fv-pal { position: relative; display: flex; flex-wrap: wrap; margin-top: 32px; border: 1px solid var(--line); width: fit-content; }
 @media (max-width: 520px) { .fv-pal { display: grid; grid-template-columns: repeat(7, 30px); } }
-.fv-pal i { width: 30px; height: 30px; background: var(--s); transition: transform 300ms cubic-bezier(0.3, 1.8, 0.5, 1); }
-@media (hover: hover) and (pointer: fine) { .fv-pal i:hover { transform: translateY(-6px); } }
+.fv-pal button { width: 30px; height: 30px; background: var(--s); cursor: copy; transition: transform 300ms cubic-bezier(0.3, 1.8, 0.5, 1); }
+.fv-pal button:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; transform: translateY(-6px); }
+@media (hover: hover) and (pointer: fine) { .fv-pal button:hover { transform: translateY(-6px); } }
+.fv-pal-tip { position: absolute; left: 0; top: calc(100% + 10px); /* below: above it is the text */ display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none;
+              padding: 7px 10px; background: var(--bg-2); border: 1px solid var(--line-2); font: 500 10.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); visibility: hidden; }
+.fv-pal-tip.on { visibility: visible; }
+.fv-pal-tip i { width: 8px; height: 8px; }
 
-/* --- final: a quiet pixel rain --- */
-.fv-final { overflow: hidden; isolation: isolate; }
+/* --- final: a quiet pixel rain, and the two cats meeting on the bottom line --- */
+.fv-final { overflow: hidden; isolation: isolate; padding-bottom: calc(clamp(88px, 12vw, 168px) + 40px); }
 .fv-rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.fv-meet { --s: 3; position: absolute; left: 0; right: 0; bottom: 0; height: calc(40px * var(--s)); pointer-events: none; }
+/* the 4 empty rows under the paws hang below the section, so the cats stand on its bottom line */
+.fv-meet .fv-sprite { --s: inherit; position: absolute; left: 0; bottom: calc(-4px * var(--s)); visibility: hidden; }
+.fv-meet .fv-sprite.on { visibility: visible; pointer-events: auto; cursor: pointer; }
+.fv-meet-heart { position: absolute; left: 0; bottom: calc(32px * var(--s)); width: calc(17px * var(--s)); height: calc(15px * var(--s)); visibility: hidden;
+                 background: url(../img/forever/bond.png) calc(-340px * var(--s)) 0 / calc(357px * var(--s)) calc(15px * var(--s)) no-repeat; image-rendering: pixelated; }
+.fv-meet-heart.on { visibility: visible; animation: fv-heart-in 560ms steps(5) both, fv-bob 1.6s steps(1) 560ms infinite; }
+@keyframes fv-heart-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes fv-bob { 50% { transform: translateY(calc(var(--s) * -1px)); } }
+
+/* --- small joys (site.js): hearts and sleep from petting, nine lives, meow --- */
+.fv-fx { position: absolute; z-index: 3; display: block; pointer-events: none; }
+.fv-fx svg { display: block; }
+.fv-fx--up { animation: fv-rise 0.9s steps(6) forwards, fv-blink 0.9s linear forwards; }
+.fv-fx--z { animation: fv-drift 2s steps(6) forwards, fv-blink 2s linear forwards; }
+@keyframes fv-rise { to { transform: translateY(calc(var(--p) * -6)); } } /* short: the card above the cat clips anything higher */
+@keyframes fv-drift { to { transform: translate(calc(var(--p) * 6 * var(--dir, 1)), calc(var(--p) * -6)); } }
+@keyframes fv-blink { 0%, 78% { opacity: 1; } 79%, 86% { opacity: 0; } 87%, 93% { opacity: 1; } 94%, 100% { opacity: 0; } }
+
+.fv-nine .n { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.fv-nine .n.fv-flip { animation: fv-flip 240ms steps(3) both; }
+@keyframes fv-flip { from { clip-path: inset(0 0 100% 0); transform: translateY(-0.12em); } to { clip-path: inset(0); transform: none; } }
+.fv-nine .n svg { display: inline-block; vertical-align: baseline; max-width: none; } /* the global svg rule would squeeze it into the digit's width */
+.fv-nine.inf .n, .fv-nine .fv-nine-inf { color: var(--acc); }
+
+.fv-meow { position: fixed; z-index: 70; left: var(--gutter); bottom: var(--gutter); display: grid; gap: 10px; width: min(300px, calc(100vw - 2 * var(--gutter)));
+           pointer-events: none; visibility: hidden; transition: visibility 0s 500ms; }
+.fv-meow.on { visibility: visible; transition-delay: 0s; }
+.fv-meow .fv-say { clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0, 0 0); transition: clip-path 450ms var(--ease-io); }
+.fv-meow .fv-say p { font-size: 20px; }
+.fv-meow.on .fv-say { clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+.fv-meow.on .fv-say--r { transition-delay: 650ms; }
+/* with the scene in view the two answer beside their own heads: Lynx on the left, Nyx on the right */
+.fv-meow.at-cats { position: absolute; bottom: auto; width: auto; grid-template-columns: auto auto; column-gap: var(--gap); align-items: center; transform: translate(-50%, -50%); }
+.fv-meow.at-cats .fv-say { grid-row: 1; grid-column: 2; justify-self: start; max-width: none; }
+.fv-meow.at-cats .fv-say--r { grid-column: 1; justify-self: end; }
 
 @media (max-width: 1080px) {
   .fv-story, .fv-feat { grid-template-columns: minmax(0, 1fr); }
@@ -2716,9 +2760,12 @@ html[data-lang="pl"] .cat-n::before { content: 'posiłki: '; }
   .fv-cat dl { grid-template-columns: 1fr; }
   .fv-cat dd { min-height: 0; }
   .fv-rail > li { min-height: 0; }
+  .fv-meet { --s: 2; }
+  .fv-final { padding-bottom: calc(88px + 64px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fv-sprite, .fv-mini { animation: none; }
+  .fv-sprite, .fv-mini, .fv-meet-heart.on, .fv-nine .n.fv-flip { animation: none; }
+  .fv-meow .fv-say { transition: none; }
   .rv .fv-talk .fv-say { clip-path: none; }
 }
 
