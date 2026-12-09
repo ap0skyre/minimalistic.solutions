@@ -1617,7 +1617,25 @@
       for (i = 0; i < 160; i++) drops.push([r2(), r2() * 200, 140 + r2() * 50]);
       for (i = 0; i < 150; i++) flakes.push([r2(), r2() * 200, 14 + r2() * 18, r2() * 6.28]);
 
+      // wide screens: when the copy would reach the title, the hero grows a little past the screen instead
+      function fit() {
+        var hero = fv.parentNode;
+        hero.style.minHeight = '';
+        if (band.matches || !copy) return;
+        var dpr = window.devicePixelRatio || 1, cw = fv.clientWidth * dpr, h = window.innerHeight;
+        var below = copy.offsetHeight + parseFloat(getComputedStyle(copy.parentNode).paddingBottom);
+        for (var i = 0; i < 4; i++) {
+          var kk = Math.max(1, Math.ceil(cw / TW), Math.ceil(h * dpr / TH));
+          var oyy = Math.max(h * dpr - TH * kk, Math.round(64 * dpr) + Math.round(16 * dpr) - (ty + 2) * kk);
+          var need = Math.ceil((oyy + (ty + 36 + 10) * kk) / dpr + below);
+          if (need <= h) break;
+          h = need;
+        }
+        if (h > window.innerHeight) hero.style.minHeight = h + 'px';
+      }
+
       function layout() {
+        fit();
         var dpr = window.devicePixelRatio || 1, W = Math.round(fv.clientWidth * dpr), H = Math.round(fv.clientHeight * dpr);
         if (!W || !H) return;
         fv.width = W; fv.height = H;
@@ -1626,10 +1644,12 @@
         // a narrow band never crops the title: the sky fills what the smaller scene leaves above
         if (!wide) k = Math.max(1, Math.min(k, Math.floor(W / (TWd + 12))));
         var oy = H - TH * k;
-        oy = Math.max(oy, clear - 22 * k);
+        // the whole title, glow included, stays 16px clear of the top bar
+        oy = Math.max(oy, clear + Math.round(16 * dpr) - (ty + 2) * k);
         var ox = Math.round((W - TW * k) / 2);
         bw = Math.ceil(W / k) + 1; bh = Math.ceil(H / k) + 1;
-        sx = Math.floor(ox / k); sy = Math.floor(oy / k);
+        // ceil: the buffer starts at or left of/above the canvas edge, so no strip of bare background shows
+        sx = Math.ceil(ox / k); sy = Math.ceil(oy / k);
         offX = ox - sx * k; offY = oy - sy * k;
         off.width = bw; off.height = bh;
         buf = octx.createImageData(bw, bh); b32 = new Uint32Array(buf.data.buffer);
@@ -1638,9 +1658,9 @@
         shade = null;
         if (wide && copy) {
           var cr = copy.getBoundingClientRect(), fr = fv.getBoundingClientRect();
-          var x1 = Math.ceil(((cr.right - fr.left) * dpr - offX) / k) + 18, y0 = Math.floor(((cr.top - fr.top) * dpr - offY) / k) - 10;
-          var full = x1 - 18 - Math.round(cr.width * dpr / k * 0.3);
-          shade = [x1, y0, full];
+          // fully dark under the whole copy (icon included), fading out after it and before the tabby (scene x 206)
+          var full = Math.ceil(((cr.right - fr.left) * dpr - offX) / k) + 2, y0 = Math.floor(((cr.top - fr.top) * dpr - offY) / k) - 10;
+          shade = [Math.max(full + 2, Math.min(full + 12, 204 + sx)), y0, full];
         }
       }
 
@@ -1689,7 +1709,7 @@
         if (shade && shadeOn > 0) {
           var x1 = shade[0], y0 = shade[1], fullX = shade[2];
           for (by = Math.max(0, y0); by < bh; by++) for (var bx = 0; bx < Math.min(bw, x1); bx++) {
-            var gx = bx < fullX ? 1 : 1 - (bx - fullX) / (x1 - fullX), gy = Math.min(1, (by - y0) / 28);
+            var gx = bx < fullX ? 1 : 1 - (bx - fullX) / (x1 - fullX), gy = Math.min(1, (by - y0) / 10);
             if (bay(bx, by) < gx * gy * 1.6 * shadeOn) {
               var a = b32[by * bw + bx];
               b32[by * bw + bx] = rgba(((a & 255) * 0.16 + 8) | 0, (((a >> 8) & 255) * 0.16 + 7) | 0, (((a >> 16) & 255) * 0.16 + 9) | 0);
