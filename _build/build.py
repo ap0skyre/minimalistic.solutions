@@ -116,6 +116,14 @@ def schema(lang, m):
                    'image': f'{SITE}/assets/img/badsector.svg',
                    'screenshot': [f'{SITE}/assets/img/badsector/{s}.webp' for s in shots],
                    'publisher': ORG}, crumbs(lang, m)]
+    elif kind == 'forever':
+        shots = ['plac', 'pralnia', 'plac_snieg', 'kawiarnia', 'mgla']
+        graph += [{'@type': ['MobileApplication', 'VideoGame'], 'name': 'Forever', 'url': url(lang, m['out']),
+                   'operatingSystem': 'Android', 'applicationCategory': 'GameApplication', 'genre': ['Adventure', 'Casual'],
+                   'gamePlatform': 'Android', 'description': desc, 'inLanguage': lang,
+                   'image': f'{SITE}/assets/img/forever/icon-192.png',
+                   'screenshot': [f'{SITE}/assets/img/forever/{s}{"-en" if lang == "en" else ""}.webp' for s in shots],
+                   'publisher': ORG}, crumbs(lang, m)]
     elif kind == 'doc':
         graph += [{'@type': 'WebPage', 'name': m[f'title_{lang}'].split(' | ')[0], 'url': url(lang, m['out']),
                    'description': desc, 'inLanguage': lang, 'publisher': ORG}, crumbs(lang, m)]
@@ -143,7 +151,7 @@ def head(lang, m, A):
                f'<meta property="og:url" content="{url(lang, m["out"])}">')
         alt = abspath(other, m['out'])
     prod = m.get('crumb') or m.get('active') or ''
-    og, og_alt = (f'assets/img/{prod}/og.jpg', prod.upper()) if prod in ('outlier', 'killswitch', 'deaddrop', 'badsector') else ('assets/img/og.png', 'minimalistic.solutions')
+    og, og_alt = (f'assets/img/{prod}/og.jpg', prod.upper()) if prod in ('outlier', 'killswitch', 'deaddrop', 'badsector', 'forever') else ('assets/img/og.png', 'minimalistic.solutions')
     return f'''<!DOCTYPE html>
 <html lang="{lang}" data-lang="{lang}" data-alt="{alt}">
 <head>
@@ -213,6 +221,7 @@ def topbar(lang, m, P):
             ('deaddrop', f'{P}deaddrop/', 'Deaddrop', L('Encrypted notes on a map', 'Szyfrowane notatki na mapie'), 'var(--deaddrop-core)', ' data-round'),
         ]),
         ('games', L('Games', 'Gry'), f'{P}#games', L('All games', 'Wszystkie gry'), [
+            ('forever', f'{P}forever/', 'Forever', L('Two cats, many lives', 'Dwa koty, wiele żyć'), 'var(--forever)', ''),
             ('badsector', f'{P}badsector/', 'Badsector', L('No-guess minesweeper', 'Saper bez zgadywania'), 'var(--badsector)', ''),
         ]),
     ]
@@ -276,6 +285,7 @@ def footer(lang, m, P, A):
           <li><a href="{P}outlier/">Outlier</a></li>
           <li><a href="{P}killswitch/">Killswitch</a></li>
           <li><a href="{P}deaddrop/">DEADDROP</a></li>
+          <li><a href="{P}forever/">Forever</a></li>
           <li><a href="{P}badsector/">BADSECTOR</a></li>
           <li><a href="{PLAY[lang]}" rel="noopener">{L('Outlier on Google Play', 'Outlier w Google Play')} &#8599;</a></li>
           <li><a href="{PLAY_KS[lang]}" rel="noopener">{L('Killswitch on Google Play', 'Killswitch w Google Play')} &#8599;</a></li>
@@ -289,6 +299,8 @@ def footer(lang, m, P, A):
           <li><a href="{P}killswitch/privacy-policy/">{L('Killswitch privacy', 'Killswitch: prywatność')}</a></li>
           <li><a href="{P}deaddrop/privacy-policy/">{L('DEADDROP privacy', 'DEADDROP: prywatność')}</a></li>
           <li><a href="{P}deaddrop/terms/">{L('DEADDROP terms', 'DEADDROP: warunki')}</a></li>
+          <li><a href="{P}forever/privacy-policy/">{L('Forever privacy', 'Forever: prywatność')}</a></li>
+          <li><a href="{P}forever/terms/">{L('Forever terms', 'Forever: warunki')}</a></li>
           <li><a href="{P}badsector/privacy-policy/">{L('BADSECTOR privacy', 'BADSECTOR: prywatność')}</a></li>
           <li><a href="{P}badsector/terms/">{L('BADSECTOR terms', 'BADSECTOR: warunki')}</a></li>
           <li><a href="{P}badsector/delete-data/">{L('BADSECTOR data deletion', 'BADSECTOR: usunięcie danych')}</a></li>

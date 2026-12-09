@@ -15,6 +15,9 @@ badsector/                         strona BADSECTOR (grywalne demo na silniku z 
 badsector/privacy-policy/          polityka prywatności BADSECTOR (EN + PL)
 badsector/delete-data/             usuwanie danych online BADSECTOR (EN + PL)
 badsector/terms/                   warunki korzystania z BADSECTOR (EN + PL)
+forever/                           strona Forever (scena z menu gry na żywo, ogony w serce)
+forever/privacy-policy/            polityka prywatności Forever (EN + PL)
+forever/terms/                     warunki korzystania z Forever (EN + PL)
 404.html
 assets/css  assets/js  assets/fonts (fonty lokalnie, bez Google Fonts = RODO ok)
 assets/img
@@ -82,6 +85,7 @@ Zaktualizuj w Play Console adresy, które dziś wskazują na `ap0skyre.github.io
 - Killswitch, polityka prywatności: `https://minimalistic.solutions/killswitch/privacy-policy/`
 - BADSECTOR, polityka prywatności: `https://minimalistic.solutions/badsector/privacy-policy/`
 - BADSECTOR, usuwanie konta/danych: `https://minimalistic.solutions/badsector/delete-data/`
+- Forever, polityka prywatności: `https://minimalistic.solutions/forever/privacy-policy/`
 
 Stare strony na `ap0skyre.github.io` zostaw włączone, dopóki Play Console nie zaakceptuje nowych adresów.
 
@@ -91,3 +95,14 @@ Stare strony na `ap0skyre.github.io` zostaw włączone, dopóki Play Console nie
   to kopia `design/engine/engine.js` z repo gry, więc kod sektora z demo otwiera tę samą planszę w aplikacji.
 - `assets/img/badsector/*.webp`: zrzuty z emulatora (wariant benchmark, 1080×2400 bez paska statusu), po angielsku.
 - `assets/img/badsector.svg`: ikona aplikacji (kot zza miny), źródło w repo gry: `design/icon/`.
+
+## Forever: skąd są pliki
+
+- `assets/img/forever/scene.png`, `title.png`, `tails.png`, `bond.png`, `lynx.png`, `nyx.png`, `icon-192.png`: rysowane
+  tymi samymi skryptami co w grze (`tools/art/menu.py`, `ogony.py`, `ikona.py` w repo gry, wspólna paleta `paleta.py`).
+- `assets/img/forever/*.webp`: zrzuty z gry (Godot, `tests/zrzut.gd`), obraz świata 1:1 w wersji `-800` i ×2 w pełnej.
+  Polskie: `<scena>.webp`, angielskie: `<scena>-en.webp` (strona /pl/ bierze polskie z atrybutów `src-pl`/`srcset-pl`).
+  Angielskie robi `_build/forever_zrzut_en.gd` (tłumaczy interfejs tylko na czas zrzutu, repo gry zostaje bez zmian):
+  `Godot --path <repo gry> --script <ten plik> -- <scena> <plik.png>`. Szyldy w mieście (KINO, SKLEP) są częścią grafiki i zostają po polsku.
+  Na zrzutach nie może być prywatnych tekstów z wersji prezentowej.
+- `assets/js/site.js` (blok FOREVER): scena z menu gry składana z warstw w pikselach gry; stuknięcie w koty splata ogony w serce.

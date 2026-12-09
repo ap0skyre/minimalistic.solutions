@@ -1551,4 +1551,297 @@
     if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 600 }); else setTimeout(go, 1);
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(optRun); else optRun();
+  /* ------------------------------------------------------------------
+     FOREVER: the game's menu scene, whole-pixel. Rain (or snow) on a
+     roof, the wet roof mirrors the wall, FOREVER forms from raindrops
+     and warms up from the left, and a tap on the cats twists their
+     tails into a heart. Same layers and numbers as the game's menu.
+     ------------------------------------------------------------------ */
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function bay(x, y) { return (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16; }
+  function rgba(r, g, b) { return (255 << 24 | b << 16 | g << 8 | r) >>> 0; }
+  function pixels(img) {
+    var c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    var x = c.getContext('2d');
+    x.drawImage(img, 0, 0);
+    return new Uint32Array(x.getImageData(0, 0, img.width, img.height).data.buffer);
+  }
+  function loadAll(srcs, done) {
+    var imgs = [], left = srcs.length;
+    srcs.forEach(function (s, i) {
+      var im = new Image();
+      im.onload = function () { if (--left === 0) done(imgs); };
+      im.src = s;
+      imgs[i] = im;
+    });
+  }
+  function seeded(n) { return function () { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; }; }
+
+  var fv = document.getElementById('fv-scene');
+  if (fv) {
+    var dir = document.querySelector('.app-id img').getAttribute('src').replace(/icon-192\.png.*$/, '');
+    loadAll([dir + 'scene.png', dir + 'title.png', dir + 'tails.png'], function (im) {
+      var TW = 440, TH = 184, LUSTRO = 152, N = 72, TAX = 184, TAY = 89, FR = 12;
+      var SKY = rgba(20, 21, 38), RAIN = rgba(60, 66, 96), SPLASH = rgba(96, 104, 138), SNOW = rgba(196, 202, 224),
+          DROP = rgba(120, 130, 165), COLD = rgba(124, 134, 168), WARM = rgba(168, 103, 58), KR = 38 * 0.25, KG = 40 * 0.25, KB = 51 * 0.25;
+      var bg = pixels(im[0]), work = new Uint32Array(TW * TH);
+      var puddle = [];
+      for (var i = 0; i < bg.length; i++) if ((bg[i] >>> 24) === 0) puddle.push(i);
+      // title: top half the letters, bottom half the glow (tools/art/menu.py: tytul)
+      var tp = pixels(im[1]), TWd = im[1].width, THh = im[1].height / 2, tx = TW / 2 - Math.floor(TWd / 2), ty = 18;
+      var rnd = seeded(5), letters = [], glow = [];
+      for (var y = 0; y < THh; y++) for (var x = 0; x < TWd; x++) {
+        var c = tp[y * TWd + x];
+        if (c >>> 24) letters.push([x, y, c, rnd() * 0.75 + x / TWd * 0.25, bay(x, y)]);
+        var g = tp[(y + THh) * TWd + x];
+        if (g >>> 24) glow.push([(ty + y) * TW + tx + x, g, bay(x, y)]);
+      }
+      var tl = pixels(im[2]), tails = [];
+      for (var f = 0; f < FR; f++) {
+        var list = [];
+        for (var yy = 0; yy < N; yy++) for (var xx = 0; xx < N; xx++) {
+          var p = tl[yy * N * FR + f * N + xx];
+          if ((p >>> 24) > 127) list.push([(TAY + yy) * TW + TAX + xx, p]);
+        }
+        tails.push(list);
+      }
+
+      var band = window.matchMedia('(max-width: 900px), (max-aspect-ratio: 5/4)');
+      var ctx = fv.getContext('2d'), buf, b32, bw = 0, bh = 0, k = 1, sx = 0, sy = 0, offX = 0, offY = 0;
+      var off = document.createElement('canvas'), octx = off.getContext('2d');
+      var shade = null, shadeOn = 0, copy = document.querySelector('.fv-copy');
+      var drops = [], flakes = [], splashes = [], nextSplash = 0, weather = 'rain';
+      var tail = 0, tailTo = 0, tailT = 0, touched = false, t0 = performance.now(), raf = 0, last = 0;
+      var r2 = seeded(8);
+      for (i = 0; i < 160; i++) drops.push([r2(), r2() * 200, 140 + r2() * 50]);
+      for (i = 0; i < 150; i++) flakes.push([r2(), r2() * 200, 14 + r2() * 18, r2() * 6.28]);
+
+      function layout() {
+        var dpr = window.devicePixelRatio || 1, W = Math.round(fv.clientWidth * dpr), H = Math.round(fv.clientHeight * dpr);
+        if (!W || !H) return;
+        fv.width = W; fv.height = H;
+        var wide = !band.matches, clear = wide ? Math.round(64 * dpr) : 0;
+        k = Math.max(1, Math.ceil(W / TW), Math.ceil(H / TH));
+        // a narrow band never crops the title: the sky fills what the smaller scene leaves above
+        if (!wide) k = Math.max(1, Math.min(k, Math.floor(W / (TWd + 12))));
+        var oy = H - TH * k;
+        oy = Math.max(oy, clear - 22 * k);
+        var ox = Math.round((W - TW * k) / 2);
+        bw = Math.ceil(W / k) + 1; bh = Math.ceil(H / k) + 1;
+        sx = Math.floor(ox / k); sy = Math.floor(oy / k);
+        offX = ox - sx * k; offY = oy - sy * k;
+        off.width = bw; off.height = bh;
+        buf = octx.createImageData(bw, bh); b32 = new Uint32Array(buf.data.buffer);
+        ctx.imageSmoothingEnabled = false;
+        // a dithered shadow under the copy, like the shadow under the game's menu list
+        shade = null;
+        if (wide && copy) {
+          var cr = copy.getBoundingClientRect(), fr = fv.getBoundingClientRect();
+          var x1 = Math.ceil(((cr.right - fr.left) * dpr - offX) / k) + 18, y0 = Math.floor(((cr.top - fr.top) * dpr - offY) / k) - 10;
+          var full = x1 - 18 - Math.round(cr.width * dpr / k * 0.3);
+          shade = [x1, y0, full];
+        }
+      }
+
+      function draw(now) {
+        var t = (now - t0) / 1000;
+        work.set(bg);
+        // title: drops land on the letters, then warmth sweeps in from the left
+        var come = Math.min(1, Math.max(0, (t - 0.6) / 2.3)), warm = Math.min(1, Math.max(0, (t - 3.1) / 1.0));
+        if (warm > 0) glow.forEach(function (g) {
+          if (g[2] >= warm) return;
+          var a = work[g[0]], b = g[1];
+          work[g[0]] = rgba(((a & 255) * 0.65 + (b & 255) * 0.35) | 0, (((a >> 8) & 255) * 0.65 + ((b >> 8) & 255) * 0.35) | 0, (((a >> 16) & 255) * 0.65 + ((b >> 16) & 255) * 0.35) | 0);
+        });
+        var front = (warm * 1.25 - 0.1) * TWd;
+        for (var i = 0; i < letters.length; i++) {
+          var L = letters[i];
+          if (L[3] <= come) work[(ty + L[1]) * TW + tx + L[0]] = L[4] > (L[0] - front) / 10 + 0.5 ? L[2] : COLD;
+          else if (L[3] <= come + 0.3) {
+            var dy = Math.floor(L[1] - (L[3] - come) * 300);
+            for (var q = 0; q < 3; q++) if (dy + q < L[1] && ty + dy + q >= 0) work[(ty + dy + q) * TW + tx + L[0]] = DROP;
+          }
+        }
+        // tails
+        if (tail !== tailTo && now - tailT > 55) { tail += tail < tailTo ? 1 : -1; tailT = now; }
+        tails[tail].forEach(function (p) { work[p[0]] = p[1]; });
+        // the puddle mirrors everything above the roof line, rows ripple, every third darker
+        for (i = 0; i < puddle.length; i++) {
+          var idx = puddle[i], y = (idx / TW) | 0, x = idx - y * TW;
+          var src = 2 * LUSTRO - y - 1, fl = Math.round(Math.sin(y * 0.9 + t * 2) * 0.8);
+          var s = work[src * TW + ((x - fl + TW) % TW)], kk = (y - LUSTRO) % 3 ? 0.42 : 0.3;
+          var col = rgba(((s & 255) * kk + KR) | 0, (((s >> 8) & 255) * kk + KG) | 0, (((s >> 16) & 255) * kk + KB) | 0);
+          if (warm > 0 && y > LUSTRO + 4 && y < LUSTRO + 22) {
+            var w2 = 0.5 + 0.5 * Math.sin(x * 0.31 + y * 2.3 + t * 2) * Math.sin(x * 0.07 - y * 0.9);
+            if (w2 * (1 - Math.abs(x - TW / 2) / 70) * warm > 0.42 + bay(x, y) * 0.25) col = WARM;
+          }
+          work[idx] = col;
+        }
+        // into the visible buffer: sky above, the scene where it lands
+        b32.fill(SKY);
+        for (var by = 0; by < bh; by++) {
+          var yy = by - sy;
+          if (yy < 0 || yy >= TH) continue;
+          var xa = Math.max(0, -sx), xb = Math.min(TW, bw - sx);
+          if (xb > xa) b32.set(work.subarray(yy * TW + xa, yy * TW + xb), by * bw + sx + xa);
+        }
+        if (shade && shadeOn > 0) {
+          var x1 = shade[0], y0 = shade[1], fullX = shade[2];
+          for (by = Math.max(0, y0); by < bh; by++) for (var bx = 0; bx < Math.min(bw, x1); bx++) {
+            var gx = bx < fullX ? 1 : 1 - (bx - fullX) / (x1 - fullX), gy = Math.min(1, (by - y0) / 28);
+            if (bay(bx, by) < gx * gy * 1.6 * shadeOn) {
+              var a = b32[by * bw + bx];
+              b32[by * bw + bx] = rgba(((a & 255) * 0.16 + 8) | 0, (((a >> 8) & 255) * 0.16 + 7) | 0, (((a >> 16) & 255) * 0.16 + 9) | 0);
+            }
+          }
+        }
+        // weather
+        if (weather === 'rain') {
+          for (i = 0; i < drops.length; i++) {
+            var d = drops[i], dx = Math.floor(d[0] * bw), dy0 = Math.round(((d[1] + d[2] * t) % (bh + 10)) - 5);
+            for (q = 0; q < 3; q++) if (dy0 + q >= 0 && dy0 + q < bh) b32[(dy0 + q) * bw + dx] = RAIN;
+          }
+          if (t >= nextSplash) {
+            nextSplash = t + 0.12;
+            splashes.push([puddle[(r2() * puddle.length) | 0], t]);
+          }
+          while (splashes.length && t - splashes[0][1] > 0.22) splashes.shift();
+          splashes.forEach(function (sp) {
+            var py = ((sp[0] / TW) | 0) + sy, px = sp[0] % TW + sx;
+            if (py < 0 || py >= bh) return;
+            if (t - sp[1] < 0.08) { if (px >= 0 && px < bw) b32[py * bw + px] = SPLASH; }
+            else { if (px > 0 && px <= bw) b32[py * bw + px - 1] = SPLASH; if (px + 1 >= 0 && px + 1 < bw) b32[py * bw + px + 1] = SPLASH; }
+          });
+        } else {
+          for (i = 0; i < flakes.length; i++) {
+            var fk = flakes[i], fx = Math.floor(((fk[0] * bw + Math.sin(t * 0.8 + fk[3]) * 4) % bw + bw) % bw),
+                fy = Math.round(((fk[1] + fk[2] * t) % (bh + 4)) - 2);
+            if (fy >= 0 && fy < bh) b32[fy * bw + fx] = SNOW;
+          }
+        }
+        octx.putImageData(buf, 0, 0);
+        ctx.drawImage(off, offX, offY, bw * k, bh * k);
+      }
+
+      function loop(now) {
+        raf = requestAnimationFrame(loop);
+        if (now - last < 33) return;
+        last = now;
+        var t = (now - t0) / 1000;
+        shadeOn = Math.min(1, Math.max(0, (t - 0.45) / 0.9));
+        if (!touched && t > 4.6 && tailTo === 0) tailTo = FR - 1;
+        draw(now);
+      }
+      function start() { if (!raf) raf = requestAnimationFrame(loop); }
+      function stop() { cancelAnimationFrame(raf); raf = 0; }
+
+      function onCats(e) {
+        var r = fv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        var x = ((e.clientX - r.left) * dpr - offX) / k - sx, y = ((e.clientY - r.top) * dpr - offY) / k - sy;
+        return x > TAX + 6 && x < TAX + N - 6 && y > TAY + 6 && y < 146;
+      }
+      fv.addEventListener('pointermove', function (e) { fv.classList.toggle('can-tap', onCats(e)); });
+      fv.addEventListener('click', function (e) {
+        if (!onCats(e)) return;
+        touched = true;
+        tailTo = tailTo ? 0 : FR - 1;
+        if (navigator.vibrate) navigator.vibrate(12);
+        if (reduce) { tail = tailTo; draw(t0 + 10000); }
+      });
+      document.querySelectorAll('[data-weather]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          weather = b.getAttribute('data-weather');
+          document.querySelectorAll('[data-weather]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+          if (reduce) draw(t0 + 10000);
+        });
+      });
+
+      layout();
+      if (reduce) { tail = tailTo = FR - 1; shadeOn = 1; draw(t0 + 10000); }
+      else whileVisible(fv, start, stop);
+      var rs = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(rs);
+        rs = setTimeout(function () { layout(); if (reduce) draw(t0 + 10000); }, 120);
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); if (reduce) draw(t0 + 10000); });
+    });
+  }
+
+  /* FOREVER: the bond icon from the game, 0 to 100 in steps of 5. */
+  var fb = document.getElementById('fv-bond');
+  if (fb) {
+    var fbImg = new Image(), fbR = document.getElementById('fv-bond-r'), fbN = document.getElementById('fv-bond-n'),
+        fbW = document.getElementById('fv-bond-word'), fbFig = fb.closest('.fv-bond'), fbx = fb.getContext('2d');
+    var WORDS = { en: ['Apart', 'Curious', 'Closer', 'Almost', 'Forever'], pl: ['Osobno', 'Ciekawość', 'Bliżej', 'Prawie', 'Na zawsze'] };
+    var fbSet = function (v) {
+      v = Math.round(v / 5) * 5;
+      fbR.value = v;
+      fbR.style.setProperty('--p', v + '%');
+      fbN.textContent = ('00' + v).slice(-3);
+      fbx.clearRect(0, 0, 17, 15);
+      if (fbImg.complete) fbx.drawImage(fbImg, v / 5 * 17, 0, 17, 15, 0, 0, 17, 15);
+      fbW.textContent = WORDS[lang()][v >= 100 ? 4 : v >= 80 ? 3 : v >= 50 ? 2 : v >= 20 ? 1 : 0];
+      fbFig.classList.toggle('full', v >= 100);
+    };
+    fbImg.onload = function () { fbSet(+fbR.value); };
+    fbImg.src = document.querySelector('.app-id img').getAttribute('src').replace(/icon-192\.png.*$/, 'bond.png');
+    fbR.addEventListener('input', function () { fbSet(+fbR.value); });
+    document.addEventListener('langchange', function () { fbSet(+fbR.value); });
+    fbSet(0);
+    // the first time it scrolls in, the tails find each other on their own
+    var fbIo = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      fbIo.disconnect();
+      if (reduce) { fbSet(100); return; }
+      var s0 = performance.now();
+      (function step(now) {
+        if (fbR.dataset.user === '1') return;
+        var p = Math.min(1, (now - s0) / 2600);
+        fbSet(p * p * 100);
+        if (p < 1) requestAnimationFrame(step);
+      })(s0);
+    }, { threshold: 0.6 });
+    fbIo.observe(fb);
+    fbR.addEventListener('pointerdown', function () { fbR.dataset.user = '1'; });
+    fbR.addEventListener('keydown', function () { fbR.dataset.user = '1'; });
+  }
+
+  /* FOREVER: a tap makes a cat happy for a moment (hover does it with a mouse). */
+  document.querySelectorAll('.fv-cat').forEach(function (c) {
+    var tm = 0;
+    c.addEventListener('click', function () {
+      c.classList.add('happy');
+      clearTimeout(tm);
+      tm = setTimeout(function () { c.classList.remove('happy'); }, 2200);
+      if (navigator.vibrate) navigator.vibrate(10);
+    });
+  });
+
+  /* FOREVER: quiet pixel rain behind the last words. */
+  var fr = document.querySelector('.fv-rain');
+  if (fr && !reduce) {
+    var frx = fr.getContext('2d'), frD = [], frRaf = 0, frP = 3, frW = 0, frH = 0, frT0 = performance.now();
+    var frR = seeded(3);
+    for (var fi = 0; fi < 140; fi++) frD.push([frR(), frR(), 0.5 + frR() * 0.5]);
+    var frLayout = function () {
+      var dpr = window.devicePixelRatio || 1;
+      fr.width = Math.round(fr.clientWidth * dpr); fr.height = Math.round(fr.clientHeight * dpr);
+      frP = Math.max(2, Math.round(3 * dpr)); frW = Math.ceil(fr.width / frP); frH = Math.ceil(fr.height / frP);
+    };
+    var frLoop = function (now) {
+      frRaf = requestAnimationFrame(frLoop);
+      var t = (now - frT0) / 1000;
+      frx.clearRect(0, 0, fr.width, fr.height);
+      frx.fillStyle = 'rgba(93, 100, 150, 0.5)';
+      frD.forEach(function (d) {
+        var y = Math.round(((d[1] * frH + t * 60 * d[2]) % (frH + 6)) - 3);
+        frx.fillRect(Math.floor(d[0] * frW) * frP, y * frP, frP, frP * 3);
+      });
+    };
+    frLayout();
+    window.addEventListener('resize', frLayout);
+    whileVisible(fr, function () { if (!frRaf) frRaf = requestAnimationFrame(frLoop); }, function () { cancelAnimationFrame(frRaf); frRaf = 0; });
+  }
 })();

@@ -4,9 +4,9 @@
 "active": "",
 "title_en": "minimalistic.solutions | Apps and games with no ads and no tracking",
 "title_pl": "minimalistic.solutions | Aplikacje i gry bez reklam i śledzenia",
-"desc": "Independent studio making apps and games with no ads. Outlier, an RPG fitness tracker; Killswitch, an infinite scroll blocker; DEADDROP, encrypted notes on a map; BADSECTOR, a no-guess minesweeper.",
+"desc": "Independent studio making apps and games with no ads. Outlier, an RPG fitness tracker; Killswitch, an infinite scroll blocker; DEADDROP, encrypted notes on a map; BADSECTOR, a no-guess minesweeper; Forever, a story game about two cats.",
 "schema": "home",
-"desc_pl": "Niezależne studio aplikacji i gier bez reklam. Outlier, fitness tracker RPG; Killswitch, blokada nieskończonego scrollowania; DEADDROP, szyfrowane notatki na mapie; BADSECTOR, saper bez zgadywania."
+"desc_pl": "Niezależne studio aplikacji i gier bez reklam. Outlier, fitness tracker RPG; Killswitch, blokada nieskończonego scrollowania; DEADDROP, szyfrowane notatki na mapie; BADSECTOR, saper bez zgadywania; Forever, opowieść o dwóch kotach."
 }-->
 
 <div class="ambient" aria-hidden="true"></div>
@@ -50,7 +50,7 @@
     <dl class="hero-meta hero-fade">
       <div><dt><span lang="en">Live</span><span lang="pl">Opublikowane</span></dt><dd>Outlier, Killswitch</dd></div>
       <div><dt><span lang="en">Coming soon</span><span lang="pl">Wkrótce</span></dt><dd>DEADDROP</dd></div>
-      <div><dt><span lang="en">In development</span><span lang="pl">W produkcji</span></dt><dd>BADSECTOR</dd></div>
+      <div><dt><span lang="en">In development</span><span lang="pl">W produkcji</span></dt><dd>Forever, BADSECTOR</dd></div>
     </dl>
   </div>
 </section>
@@ -157,16 +157,51 @@
 
 <!-- ============================ GAMES ============================ -->
 <section class="section" id="games">
-  <canvas class="sector-bg" aria-hidden="true"></canvas>
+  <canvas class="fv-rain" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="apps-head">
       <h2 class="h2" data-reveal><span lang="en">Games</span><span lang="pl">Gry</span></h2>
       <p class="lede" data-reveal style="--i:1">
-        <span lang="en">Games that make you think instead of keeping you hooked. No ads, no tracking, and they work offline.</span>
-        <span lang="pl">Gry, które wymagają myślenia, a nie trzymają Cię na siłę. Bez reklam, bez śledzenia, działają offline.</span>
+        <span lang="en">Games that never keep you hooked. No ads, no tracking, and they work offline.</span>
+        <span lang="pl">Gry, które nie trzymają Cię na siłę. Bez reklam, bez śledzenia, działają offline.</span>
       </p>
     </div>
 
+    <!-- FOREVER -->
+    <article class="app theme-forever" data-reveal data-amb>
+      <div class="app-info">
+        <div>
+          <span class="status"><i></i><span lang="en">In development</span><span lang="pl">W trakcie tworzenia</span></span>
+          <h3 class="app-name h-display" style="margin-top:28px">For<span class="acc">ever</span></h3>
+          <p class="app-tag">
+            <span lang="en">Two cats who keep finding each other, life after life. A calm pixel-art story set in a rainy city at night.</span>
+            <span lang="pl">Dwa koty, które odnajdują się w kolejnych życiach. Spokojna pikselowa opowieść w nocnym, deszczowym mieście.</span>
+          </p>
+        </div>
+        <div style="display:grid;gap:24px">
+          <dl class="app-specs">
+            <div><dt><span lang="en">Category</span><span lang="pl">Kategoria</span></dt><dd><span lang="en">Story adventure</span><span lang="pl">Przygoda fabularna</span></dd></div>
+            <div><dt><span lang="en">Price</span><span lang="pl">Cena</span></dt><dd><span lang="en">To be announced</span><span lang="pl">Do ogłoszenia</span></dd></div>
+            <div><dt><span lang="en">Ways to lose</span><span lang="pl">Sposoby na przegraną</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Żadne</span></dd></div>
+            <div><dt><span lang="en">Plays offline</span><span lang="pl">Gra offline</span></dt><dd><span lang="en">Fully</span><span lang="pl">W pełni</span></dd></div>
+          </dl>
+          <div class="app-cta">
+            <a class="btn btn--solid" href="{{P}}forever/"><span class="t"><span lang="en">Explore Forever</span><span lang="pl">Poznaj Forever</span></span><span class="g" aria-hidden="true"><i>&#8594;</i></span></a>
+            <a class="btn btn--ghost" href="{{P}}forever/privacy-policy/"><span class="t"><span lang="en">Privacy policy</span><span lang="pl">Polityka prywatności</span></span><span class="g" aria-hidden="true"><i>&#8599;</i></span></a>
+          </div>
+        </div>
+      </div>
+      <a class="app-visual" href="{{P}}forever/" tabindex="-1" aria-hidden="true">
+        <span class="fv-lives"><img src-pl="{{A}}assets/img/forever/plac_snieg-800.webp" src="{{A}}assets/img/forever/plac_snieg-en-800.webp" width="800" height="360" alt="" loading="lazy" decoding="async"><img src-pl="{{A}}assets/img/forever/kawiarnia-800.webp" src="{{A}}assets/img/forever/kawiarnia-en-800.webp" width="800" height="360" alt="" loading="lazy" decoding="async"><img src-pl="{{A}}assets/img/forever/plac-800.webp" src="{{A}}assets/img/forever/plac-en-800.webp" width="800" height="360" alt="" loading="lazy" decoding="async"></span>
+      </a>
+    </article>
+
+  </div>
+</section>
+
+<section class="section" id="games-badsector">
+  <canvas class="sector-bg" aria-hidden="true"></canvas>
+  <div class="wrap">
     <!-- BADSECTOR -->
     <article class="app theme-badsector" data-reveal data-amb>
       <div class="app-info">
@@ -244,19 +279,20 @@
     <a class="contact-mail" href="mailto:{{MAIL}}" data-reveal>{{MAIL}}</a>
 
     <dl class="contact-grid" data-reveal>
-      <div><dt><span lang="en">Support</span><span lang="pl">Wsparcie</span></dt><dd>Outlier, Killswitch, DEADDROP, BADSECTOR</dd></div>
+      <div><dt><span lang="en">Support</span><span lang="pl">Wsparcie</span></dt><dd>Outlier, Killswitch, DEADDROP, BADSECTOR, Forever</dd></div>
       <div><dt><span lang="en">Data requests</span><span lang="pl">Wnioski o dane</span></dt><dd><button type="button" class="dr-toggle" aria-expanded="false" aria-controls="dr-menu"><span lang="en">Request data deletion</span><span lang="pl">Poproś o usunięcie danych</span><i aria-hidden="true"></i></button></dd></div>
       <div><dt><span lang="en">Languages</span><span lang="pl">Języki</span></dt><dd><span lang="en">English, Polish</span><span lang="pl">Polski, angielski</span></dd></div>
     </dl>
 
     <div class="dr" id="dr-menu">
       <div class="dr-in">
-        <p class="dr-head"><span lang="en">Which app?</span><span lang="pl">Która aplikacja?</span><span class="dr-n">04</span></p>
+        <p class="dr-head"><span lang="en">Which app?</span><span lang="pl">Która aplikacja?</span><span class="dr-n">05</span></p>
         <ul class="dr-list">
           <li style="--c:var(--outlier)"><a href="{{P}}outlier/delete-account/"><i class="sw"></i><b>Outlier</b><span><span lang="en">Deletes your account and everything stored with it</span><span lang="pl">Usuwa konto i wszystko, co jest z nim zapisane</span></span><em><span lang="en">Delete account</span><span lang="pl">Usuń konto</span> &#8594;</em></a></li>
           <li style="--c:var(--badsector)"><a href="{{P}}badsector/delete-data/"><i class="sw"></i><b>Badsector</b><span><span lang="en">Deletes your game data</span><span lang="pl">Usuwa dane z gry</span></span><em><span lang="en">Delete data</span><span lang="pl">Usuń dane</span> &#8594;</em></a></li>
           <li style="--c:var(--killswitch)" class="none"><a lang="en" href="{{P}}killswitch/privacy-policy/#no-data"><i class="sw"></i><b>Killswitch</b><span>Nothing to delete: it collects no data at all</span><em>See where it says so &#8599;</em></a><a lang="pl" href="{{P}}killswitch/privacy-policy/#pl-no-data"><i class="sw"></i><b>Killswitch</b><span>Nie ma czego usuwać: nie zbiera żadnych danych</span><em>Zobacz, gdzie to piszemy &#8599;</em></a></li>
           <li style="--c:var(--deaddrop)" class="none round"><a lang="en" href="{{P}}deaddrop/privacy-policy/#no-data"><i class="sw"></i><b>Deaddrop</b><span>Nothing to delete: it collects no data at all</span><em>See where it says so &#8599;</em></a><a lang="pl" href="{{P}}deaddrop/privacy-policy/#pl-no-data"><i class="sw"></i><b>Deaddrop</b><span>Nie ma czego usuwać: nie zbiera żadnych danych</span><em>Zobacz, gdzie to piszemy &#8599;</em></a></li>
+          <li style="--c:var(--forever)" class="none"><a lang="en" href="{{P}}forever/privacy-policy/#no-data"><i class="sw"></i><b>Forever</b><span>Nothing to delete: it collects no data at all</span><em>See where it says so &#8599;</em></a><a lang="pl" href="{{P}}forever/privacy-policy/#pl-no-data"><i class="sw"></i><b>Forever</b><span>Nie ma czego usuwać: nie zbiera żadnych danych</span><em>Zobacz, gdzie to piszemy &#8599;</em></a></li>
         </ul>
       </div>
     </div>

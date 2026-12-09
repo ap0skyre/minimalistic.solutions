@@ -1,0 +1,284 @@
+<!--{
+"out": "forever/index.html",
+"depth": 1,
+"active": "forever",
+"crumb": "forever",
+"theme": "theme-forever",
+"favicon": "forever/icon-192.png",
+"title_en": "Forever: two cats, many lives, one promise | minimalistic.solutions",
+"title_pl": "Forever: dwa koty, wiele żyć, jedna obietnica | minimalistic.solutions",
+"desc": "Forever is a calm pixel-art game for Android about two cats who look for each other in every life. A rainy city at night, no way to lose, no ads and no internet access.",
+"schema": "forever",
+"desc_pl": "Forever to spokojna gra w pixel arcie na Androida o dwóch kotach, które szukają się w każdym życiu. Nocne, deszczowe miasto, nie da się przegrać, bez reklam i bez internetu."
+}-->
+
+<!-- ============================ HERO ============================ -->
+<section class="p-hero fv-hero">
+  <canvas class="fv-scene" id="fv-scene" aria-label="The game's menu scene: two cats sit on a wall over a city at night in the rain, the title FOREVER forms from raindrops. Tap the cats and their tails twist into a heart." aria-label-pl="Scena z menu gry: dwa koty siedzą na murku nad nocnym miastem w deszczu, napis FOREVER składa się z kropli. Stuknij koty, a ich ogony splotą się w serce." role="img"></canvas>
+  <div class="wrap fv-hero-in">
+    <div class="fv-copy">
+      <div class="app-id hero-fade">
+        <img src="{{A}}assets/img/forever/icon-192.png" width="96" height="96" alt="Forever icon" alt-pl="Ikona Forever">
+        <div>
+          <div class="mono-label" style="color:var(--fg)">Forever</div>
+          <span class="status" style="margin-top:4px"><i></i><span lang="en">In development</span><span lang="pl">W trakcie tworzenia</span></span>
+        </div>
+      </div>
+      <h1 class="h-display">
+        <span lang="en"><span class="ln"><span>Two cats.</span></span> <span class="ln"><span class="dim">Many lives.</span></span> <span class="ln"><span>One promise<span class="acc-text">.</span></span></span></span>
+        <span lang="pl"><span class="ln"><span>Dwa koty.</span></span> <span class="ln"><span class="dim">Wiele żyć.</span></span> <span class="ln"><span>Jedna obietnica<span class="acc-text">.</span></span></span></span>
+      </h1>
+      <div class="hero-fade">
+        <p class="lede">
+          <span lang="en">A calm pixel-art game about two cats who look for each other in every life. A rainy city at night, warm windows, and no way to lose.</span>
+          <span lang="pl">Spokojna gra w pixel arcie o dwóch kotach, które szukają się w każdym życiu. Nocne, deszczowe miasto, ciepłe okna i nie da się przegrać.</span>
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--solid" href="#story" data-dir="down"><span class="t"><span lang="en">The story</span><span lang="pl">Historia</span></span><span class="g" aria-hidden="true"><i>&#8595;</i></span></a>
+          <a class="btn btn--ghost" href="privacy-policy/"><span class="t"><span lang="en">Privacy policy</span><span lang="pl">Polityka prywatności</span></span><span class="g" aria-hidden="true"><i>&#8599;</i></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fv-ctl hero-fade">
+    <span class="fv-hint"><span lang="en">Tap the cats</span><span lang="pl">Stuknij koty</span></span>
+    <div class="fv-weather" role="group" aria-label="Weather" aria-label-pl="Pogoda">
+      <button type="button" data-weather="rain" aria-pressed="true"><span lang="en">Rain</span><span lang="pl">Deszcz</span></button>
+      <button type="button" data-weather="snow" aria-pressed="false"><span lang="en">Snow</span><span lang="pl">Śnieg</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ STATS ============================ -->
+<div class="stats" aria-label="Forever in numbers" aria-label-pl="Forever w liczbach">
+  <div class="stat" data-reveal style="--c:var(--lynx)"><div class="n">2</div><div class="l"><span lang="en">Cats, switch between them</span><span lang="pl">Koty, między którymi się przełączasz</span></div></div>
+  <div class="stat" data-reveal style="--i:1;--c:var(--nyx)"><div class="n">9</div><div class="l"><span lang="en">Lives, one promise</span><span lang="pl">Żyć, jedna obietnica</span></div></div>
+  <div class="stat" data-reveal style="--i:2"><div class="n">0</div><div class="l"><span lang="en">Ways to lose</span><span lang="pl">Sposobów na przegraną</span></div></div>
+  <div class="stat" data-reveal style="--i:3"><div class="n">~2<span class="acc-text">h</span></div><div class="l"><span lang="en">Of story, then the city is yours</span><span lang="pl">Fabuły, potem miasto jest Twoje</span></div></div>
+</div>
+
+<!-- ============================ STORY ============================ -->
+<section class="section" id="story" style="border-top:0">
+  <div class="wrap fv-story">
+    <div>
+      <p class="mono-label" data-scramble><span lang="en">Story</span><span lang="pl">Historia</span></p>
+      <h2 class="h2" style="margin-top:20px" data-reveal><span lang="en">She remembers a promise. <span class="acc-text">He remembers her.</span></span><span lang="pl">Ona pamięta obietnicę. <span class="acc-text">On pamięta ją.</span></span></h2>
+      <p class="body" style="margin-top:28px" data-reveal><span lang="en">Nyx has already lived a few lives, and one thing came with her from each of them: a promise she once made to another cat, to find him in every life. Now she is looking for him. Lynx has known it is him since the first night. She has to feel it for herself.</span><span lang="pl">Nyx przeżyła już kilka żyć i z każdego wyniosła jedno: obietnicę, którą dała kiedyś innemu kotu. Że znajdzie go w każdym życiu. Teraz go szuka. Lynx od pierwszej nocy wie, że to on. Ona musi to poczuć sama.</span></p>
+    </div>
+    <div class="fv-talk" data-reveal style="--i:1">
+      <div class="fv-say" style="--c:var(--nyx)"><b>Nyx</b><p><span lang="en">Forever, in every life, right?</span><span lang="pl">Na zawsze, w każdym życiu, prawda?</span></p></div>
+      <div class="fv-say fv-say--r" style="--c:var(--lynx)"><b>Lynx</b><p><span lang="en">Yes.</span><span lang="pl">Tak.</span></p></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="fv-cats">
+      <button type="button" class="fv-cat" style="--c:var(--lynx)" data-reveal aria-label="Lynx. Tap and he is happy." aria-label-pl="Lynx. Stuknij, a się ucieszy.">
+        <span class="fv-sprite" data-cat="lynx" aria-hidden="true"></span>
+        <span class="fv-cat-name">Lynx</span>
+        <span class="fv-cat-line"><span lang="en">He knew it from the first night.</span><span lang="pl">Wiedział od pierwszej nocy.</span></span>
+        <dl>
+          <div><dt><span lang="en">Breed</span><span lang="pl">Rasa</span></dt><dd><span lang="en">Maine coon, brown tabby</span><span lang="pl">Maine coon, brązowy pręgowany</span></dd></div>
+          <div><dt><span lang="en">Eyes</span><span lang="pl">Oczy</span></dt><dd><span lang="en">One brown, one green</span><span lang="pl">Jedno brązowe, drugie zielone</span></dd></div>
+          <div><dt><span lang="en">His colour</span><span lang="pl">Jego kolor</span></dt><dd class="fv-c"><span lang="en">Cornflower</span><span lang="pl">Chabrowy</span></dd></div>
+        </dl>
+      </button>
+      <button type="button" class="fv-cat" style="--c:var(--nyx)" data-reveal aria-label="Nyx. Tap and she is happy." aria-label-pl="Nyx. Stuknij, a się ucieszy.">
+        <span class="fv-sprite" data-cat="nyx" aria-hidden="true"></span>
+        <span class="fv-cat-name">Nyx</span>
+        <span class="fv-cat-line"><span lang="en">She trusts the promise more than herself.</span><span lang="pl">Obietnicy ufa bardziej niż sobie.</span></span>
+        <dl>
+          <div><dt><span lang="en">Breed</span><span lang="pl">Rasa</span></dt><dd><span lang="en">Maine coon, black</span><span lang="pl">Maine coon, czarna</span></dd></div>
+          <div><dt><span lang="en">Eyes</span><span lang="pl">Oczy</span></dt><dd><span lang="en">Green and blue at once</span><span lang="pl">Zielononiebieskie</span></dd></div>
+          <div><dt><span lang="en">Her colour</span><span lang="pl">Jej kolor</span></dt><dd class="fv-c"><span lang="en">Raspberry</span><span lang="pl">Malinowy</span></dd></div>
+        </dl>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HOW ============================ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <h2 class="h2" data-reveal><span lang="en">Live like a cat.<br>Remember like one.</span><span lang="pl">Żyj jak kot.<br>Pamiętaj jak kot.</span></h2>
+    <ol class="rail fv-rail">
+      <li data-reveal>
+        <span class="fv-mini" style="--row:2;--n:4;--d:.5s" aria-hidden="true"></span>
+        <h3><span lang="en">Be a cat</span><span lang="pl">Bądź kotem</span></h3>
+        <p><span lang="en">Hunt mice, sleep in hidden corners, scratch, wash, knock things off the edge. Everything a cat does gives it something.</span><span lang="pl">Poluj na myszy, śpij w zakamarkach, drap, myj się, zrzucaj rzeczy z krawędzi. Każda kocia czynność coś daje.</span></p>
+      </li>
+      <li data-reveal style="--i:1">
+        <span class="fv-mini" data-cat="nyx" style="--row:0;--n:6;--d:2s" aria-hidden="true"></span>
+        <h3><span lang="en">Play both</span><span lang="pl">Graj obojgiem</span></h3>
+        <p><span lang="en">When the story lets you, the camera lifts over the rooftops and comes down at the other cat. Each has their own days.</span><span lang="pl">Gdy fabuła pozwala, kamera unosi się nad dachy i zjeżdża do drugiego kota. Każde ma swoje dni.</span></p>
+      </li>
+      <li data-reveal style="--i:2">
+        <span class="fv-mini" style="--row:4;--n:4;--d:1s" aria-hidden="true"></span>
+        <h3><span lang="en">Grow close</span><span lang="pl">Zbliżaj się</span></h3>
+        <p><span lang="en">Dates, gifts, petting, sleeping side by side. Every evening spent together brings them a little closer.</span><span lang="pl">Randki, prezenty, głaskanie, wspólne spanie. Każdy wieczór razem zbliża ich trochę bardziej.</span></p>
+      </li>
+      <li data-reveal style="--i:3">
+        <span class="fv-mini" data-cat="nyx" style="--row:3;--n:2;--d:2.5s" aria-hidden="true"></span>
+        <h3><span lang="en">Remember</span><span lang="pl">Wspominaj</span></h3>
+        <p><span lang="en">Old lives come back as short scenes you play. A few moments each, never a wall of text.</span><span lang="pl">Dawne życia wracają jako krótkie scenki do zagrania. Kilka chwil, nigdy ściana tekstu.</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ BOND ============================ -->
+<section class="section" id="bond">
+  <div class="wrap feat fv-feat">
+    <figure class="hud fv-bond" data-reveal>
+      <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+      <div class="hud-in">
+        <div class="hud-bar"><span><b>bond</b>.icon</span><span><span lang="en">Bond</span><span lang="pl">Więź</span> <output id="fv-bond-n">000</output></span></div>
+        <div class="fv-bond-stage"><canvas id="fv-bond" width="17" height="15"></canvas><p class="fv-bond-word" id="fv-bond-word" aria-live="polite"></p></div>
+        <div class="fv-bond-ctl">
+          <label for="fv-bond-r"><span><span lang="en">Drag the bond</span><span lang="pl">Przesuń więź</span></span></label>
+          <input type="range" id="fv-bond-r" min="0" max="100" step="5" value="0">
+        </div>
+      </div>
+    </figure>
+    <div>
+      <span class="k" data-reveal>&gt; <span lang="en">bond</span><span lang="pl">więź</span></span>
+      <h2 class="h2" data-reveal><span lang="en">Two tails. <span class="acc-text">One heart.</span></span><span lang="pl">Dwa ogony. <span class="acc-text">Jedno serce.</span></span></h2>
+      <p class="body" data-reveal><span lang="en">The bond grows with time spent together and can slip, gently, when one of them is left alone for a whole day. In the game it is two tails: his cornflower, hers raspberry. The closer they are, the warmer the city looks.</span><span lang="pl">Więź rośnie od wspólnego czasu i może łagodnie spaść, gdy któreś zostanie samo na cały dzień. W grze to dwa ogony: jego chabrowy, jej malinowy. Im są bliżej, tym cieplejsze jest miasto.</span></p>
+      <div class="readout" data-reveal>
+        <div class="hud-bar"><span><b>bond</b>.sources</span><span>0..100</span></div>
+        <dl>
+          <div><dt><span lang="en">A date</span><span lang="pl">Randka</span></dt><dd class="acc-text">+6</dd></div>
+          <div><dt><span lang="en">Sleeping together</span><span lang="pl">Wspólne spanie</span></dt><dd class="acc-text">+4</dd></div>
+          <div><dt><span lang="en">Petting or washing</span><span lang="pl">Głaskanie albo mycie</span></dt><dd class="acc-text">+3</dd></div>
+          <div><dt><span lang="en">A favourite gift</span><span lang="pl">Ulubiony prezent</span></dt><dd class="acc-text">+8</dd></div>
+          <div><dt><span lang="en">A cold answer</span><span lang="pl">Zimna odpowiedź</span></dt><dd>&minus;2</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CITY ============================ -->
+<section class="section" id="city" data-strip>
+  <div class="wrap strip-head">
+    <div>
+      <p class="mono-label" data-scramble><span lang="en">The city</span><span lang="pl">Miasto</span></p>
+      <h2 class="h2" style="margin-top:20px" data-reveal><span lang="en">Rain. Fog.<br>First snow.</span><span lang="pl">Deszcz. Mgła.<br>Pierwszy śnieg.</span></h2>
+    </div>
+    <div class="strip-ctrl" data-reveal>
+      <button type="button" data-strip-dir="-1" aria-label="Previous" aria-label-pl="Poprzedni">&#8592;</button>
+      <button type="button" data-strip-dir="1" aria-label="Next" aria-label-pl="Następny">&#8594;</button>
+    </div>
+  </div>
+  <div class="wrap"><p class="body" style="margin-top:24px" data-reveal><span lang="en">An invented city seen from above, like a model on a table: rooftops, alleys, a laundromat glowing at night, a café full of cats. Weather and the hour change on their own and with the story. These are real frames from the game.</span><span lang="pl">Wymyślone miasto widziane z góry, jak makieta na stole: dachy, zaułki, pralnia świecąca w nocy, kawiarnia pełna kotów. Pogoda i pora dnia zmieniają się same i razem z fabułą. To prawdziwe klatki z gry.</span></p></div>
+  <div class="strip fv-strip" tabindex="0" aria-label="Screens from the game" aria-label-pl="Ekrany z gry">
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/plac.webp" srcset-pl="{{A}}assets/img/forever/plac-800.webp 800w, {{A}}assets/img/forever/plac.webp 1600w" src="{{A}}assets/img/forever/plac-en.webp" srcset="{{A}}assets/img/forever/plac-en-800.webp 800w, {{A}}assets/img/forever/plac-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="Rooftops, an autumn square and a cinema sign at night, warm windows in every house." alt-pl="Dachy, jesienny plac i neon kina nocą, ciepłe okna w każdej kamienicy." loading="lazy" decoding="async"></div><figcaption><span>01 // <span lang="en">The square by the cinema</span><span lang="pl">Plac pod kinem</span></span><span><span lang="en">Night · rain</span><span lang="pl">Noc · deszcz</span></span></figcaption></figure>
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/pralnia.webp" srcset-pl="{{A}}assets/img/forever/pralnia-800.webp 800w, {{A}}assets/img/forever/pralnia.webp 1600w" src="{{A}}assets/img/forever/pralnia-en.webp" srcset="{{A}}assets/img/forever/pralnia-en-800.webp 800w, {{A}}assets/img/forever/pralnia-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="Inside a lit laundromat at night: washing machines, a table and a cat by the window." alt-pl="Wnętrze oświetlonej pralni nocą: pralki, stół i kot przy oknie." loading="lazy" decoding="async"></div><figcaption><span>02 // <span lang="en">The 24-hour laundromat</span><span lang="pl">Pralnia 24h</span></span><span><span lang="en">Night · shelter</span><span lang="pl">Noc · schronienie</span></span></figcaption></figure>
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/kawiarnia.webp" srcset-pl="{{A}}assets/img/forever/kawiarnia-800.webp 800w, {{A}}assets/img/forever/kawiarnia.webp 1600w" src="{{A}}assets/img/forever/kawiarnia-en.webp" srcset="{{A}}assets/img/forever/kawiarnia-en-800.webp 800w, {{A}}assets/img/forever/kawiarnia-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="A warm café interior with a rug, a cat tree and several cats." alt-pl="Ciepłe wnętrze kawiarni z dywanem, drapakiem i kilkoma kotami." loading="lazy" decoding="async"></div><figcaption><span>03 // <span lang="en">A café full of cats</span><span lang="pl">Kawiarnia pełna kotów</span></span><span><span lang="en">Inside</span><span lang="pl">Wnętrze</span></span></figcaption></figure>
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/dach.webp" srcset-pl="{{A}}assets/img/forever/dach-800.webp 800w, {{A}}assets/img/forever/dach.webp 1600w" src="{{A}}assets/img/forever/dach-en.webp" srcset="{{A}}assets/img/forever/dach-en-800.webp 800w, {{A}}assets/img/forever/dach-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="Night rooftops with a water tower, string lights and a cat on a ledge." alt-pl="Nocne dachy z wieżą ciśnień, girlandą światełek i kotem na gzymsie." loading="lazy" decoding="async"></div><figcaption><span>04 // <span lang="en">Rooftops and the water tower</span><span lang="pl">Dachy i wieża ciśnień</span></span><span><span lang="en">Night</span><span lang="pl">Noc</span></span></figcaption></figure>
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/glaskanie.webp" srcset-pl="{{A}}assets/img/forever/glaskanie-800.webp 800w, {{A}}assets/img/forever/glaskanie.webp 1600w" src="{{A}}assets/img/forever/glaskanie-en.webp" srcset="{{A}}assets/img/forever/glaskanie-en-800.webp 800w, {{A}}assets/img/forever/glaskanie-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="Lynx and Nyx side by side in the rain while petting, a purr meter below them." alt-pl="Lynx i Nyx obok siebie w deszczu podczas głaskania, pod nimi pasek mruczenia." loading="lazy" decoding="async"></div><figcaption><span>05 // <span lang="en">Petting</span><span lang="pl">Głaskanie</span></span><span><span lang="en">Behind the ears, under the chin</span><span lang="pl">Za uszami, pod brodą</span></span></figcaption></figure>
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/mgla.webp" srcset-pl="{{A}}assets/img/forever/mgla-800.webp 800w, {{A}}assets/img/forever/mgla.webp 1600w" src="{{A}}assets/img/forever/mgla-en.webp" srcset="{{A}}assets/img/forever/mgla-en-800.webp 800w, {{A}}assets/img/forever/mgla-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="Fog drifting over a street at night, the glowing laundromat behind it." alt-pl="Mgła płynie nocą nad ulicą, za nią świeci pralnia." loading="lazy" decoding="async"></div><figcaption><span>06 // <span lang="en">Fog over the street</span><span lang="pl">Mgła nad ulicą</span></span><span><span lang="en">Night · fog</span><span lang="pl">Noc · mgła</span></span></figcaption></figure>
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/plac_dzien.webp" srcset-pl="{{A}}assets/img/forever/plac_dzien-800.webp 800w, {{A}}assets/img/forever/plac_dzien.webp 1600w" src="{{A}}assets/img/forever/plac_dzien-en.webp" srcset="{{A}}assets/img/forever/plac_dzien-en-800.webp 800w, {{A}}assets/img/forever/plac_dzien-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="The square by day: red brick and pastel houses, autumn trees, a crossing." alt-pl="Plac w dzień: czerwona cegła i pastelowe kamienice, jesienne drzewa, przejście dla pieszych." loading="lazy" decoding="async"></div><figcaption><span>07 // <span lang="en">The same square by day</span><span lang="pl">Ten sam plac w dzień</span></span><span><span lang="en">Day</span><span lang="pl">Dzień</span></span></figcaption></figure>
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/plac_snieg.webp" srcset-pl="{{A}}assets/img/forever/plac_snieg-800.webp 800w, {{A}}assets/img/forever/plac_snieg.webp 1600w" src="{{A}}assets/img/forever/plac_snieg-en.webp" srcset="{{A}}assets/img/forever/plac_snieg-en-800.webp 800w, {{A}}assets/img/forever/plac_snieg-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="The square at night under the first snow, roofs and trees turning white." alt-pl="Plac nocą pod pierwszym śniegiem, dachy i drzewa bieleją." loading="lazy" decoding="async"></div><figcaption><span>08 // <span lang="en">First snow</span><span lang="pl">Pierwszy śnieg</span></span><span><span lang="en">Night · snow</span><span lang="pl">Noc · śnieg</span></span></figcaption></figure>
+    <figure><div class="frame"><img src-pl="{{A}}assets/img/forever/zamiec.webp" srcset-pl="{{A}}assets/img/forever/zamiec-800.webp 800w, {{A}}assets/img/forever/zamiec.webp 1600w" src="{{A}}assets/img/forever/zamiec-en.webp" srcset="{{A}}assets/img/forever/zamiec-en-800.webp 800w, {{A}}assets/img/forever/zamiec-en.webp 1600w" sizes="(max-width: 930px) 86vw, 800px" width="1600" height="720" alt="A street in a blizzard, lamps glowing through the snow." alt-pl="Ulica w zamieci, latarnie świecą przez śnieg." loading="lazy" decoding="async"></div><figcaption><span>09 // <span lang="en">Blizzard</span><span lang="pl">Zamieć</span></span><span><span lang="en">Night · blizzard</span><span lang="pl">Noc · zamieć</span></span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================ CRAFT ============================ -->
+<section class="section" id="craft">
+  <div class="wrap split">
+    <div>
+      <p class="mono-label" data-scramble><span lang="en">Pixel by pixel</span><span lang="pl">Piksel po pikselu</span></p>
+      <h2 class="h2" style="margin-top:20px" data-reveal><span lang="en">Every pixel drawn by code.</span><span lang="pl">Każdy piksel narysowany kodem.</span></h2>
+      <p class="body" style="margin-top:28px" data-reveal><span lang="en">No tilesets and no asset packs. The cats, the rain, the windows and even the title come out of short scripts that share one palette. Light falls from the top left, everything with height gets three tones and a 1-pixel outline in a darker shade of its own colour, and soft transitions are dithered, never blurred.</span><span lang="pl">Bez gotowych kafelków i paczek grafik. Koty, deszcz, okna, a nawet napis tytułowy wychodzą z krótkich skryptów, które dzielą jedną paletę. Światło pada z lewej góry, wszystko, co ma wysokość, dostaje trzy tony i kontur 1 px w ciemniejszym odcieniu własnego koloru, a miękkie przejścia robi raster, nigdy rozmycie.</span></p>
+      <div class="fv-pal" data-reveal aria-hidden="true">
+        <i style="--s:#141526"></i><i style="--s:#262946"></i><i style="--s:#3a3654"></i><i style="--s:#5d6496"></i><i style="--s:#9aa6c8"></i><i style="--s:#262833"></i><i style="--s:#6f7c95"></i><i style="--s:#a8673a"></i><i style="--s:#d9924e"></i><i style="--s:#f3b969"></i><i style="--s:#ffe1a0"></i><i style="--s:#fff0c0"></i><i style="--s:#6a9be0"></i><i style="--s:#e3475b"></i>
+      </div>
+    </div>
+    <div class="readout" data-reveal style="--i:1">
+      <div class="hud-bar"><span><b>world</b>.render</span><span><span lang="en">From the game's settings</span><span lang="pl">Z ustawień gry</span></span></div>
+      <dl>
+        <div><dt><span lang="en">World image</span><span lang="pl">Obraz świata</span></dt><dd>640 &times; 360 px</dd></div>
+        <div><dt><span lang="en">Scaling</span><span lang="pl">Powiększanie</span></dt><dd><span lang="en">Whole pixels only</span><span lang="pl">Tylko o całe piksele</span></dd></div>
+        <div><dt><span lang="en">Filter</span><span lang="pl">Filtr</span></dt><dd>Nearest</dd></div>
+        <div><dt><span lang="en">Anti-aliasing</span><span lang="pl">Wygładzanie</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Gradients</span><span lang="pl">Przejścia</span></dt><dd><span lang="en">Bayer 4&times;4 dither</span><span lang="pl">Raster Bayera 4&times;4</span></dd></div>
+        <div><dt><span lang="en">Outline</span><span lang="pl">Kontur</span></dt><dd><span lang="en">1 px, own colour, darker</span><span lang="pl">1 px, własny kolor, ciemniej</span></dd></div>
+        <div><dt><span lang="en">Light</span><span lang="pl">Światło</span></dt><dd><span lang="en">From the top left</span><span lang="pl">Z lewej góry</span></dd></div>
+        <div><dt><span lang="en">Interface</span><span lang="pl">Interfejs</span></dt><dd><span lang="en">Sharp, at screen resolution</span><span lang="pl">Ostry, w rozdzielczości ekranu</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRIVACY ============================ -->
+<section class="section" id="privacy">
+  <div class="wrap split">
+    <div>
+      <p class="mono-label" data-scramble><span lang="en">Privacy</span><span lang="pl">Prywatność</span></p>
+      <h2 class="h2" style="margin-top:20px" data-reveal><span lang="en">Nothing leaves the phone.</span><span lang="pl">Nic nie wychodzi z telefonu.</span></h2>
+      <p class="body" style="margin-top:28px" data-reveal><span lang="en">Forever never asks Android for internet access, so it cannot send anything anywhere. Your progress is one save file in the game's private storage. There is no account, no ads and no analytics. The only permission it uses is vibration, for the small bump when a cat lands.</span><span lang="pl">Forever nigdy nie prosi Androida o dostęp do internetu, więc nie może niczego nikomu wysłać. Postęp to jeden plik zapisu w prywatnej pamięci gry. Nie ma konta, reklam ani analityki. Jedyne uprawnienie to wibracje, do lekkiego stuknięcia, gdy kot ląduje.</span></p>
+    </div>
+    <div class="readout" data-reveal style="--i:1">
+      <div class="hud-bar"><span><b>forever</b>.audit</span><span><span lang="en">From the privacy policy</span><span lang="pl">Z polityki prywatności</span></span></div>
+      <dl>
+        <div><dt><span lang="en">Internet access</span><span lang="pl">Dostęp do internetu</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Account</span><span lang="pl">Konto</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Analytics / crash SDK</span><span lang="pl">SDK analityki / crashy</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Advertising</span><span lang="pl">Reklamy</span></dt><dd class="acc-text"><span lang="en">None</span><span lang="pl">Brak</span></dd></div>
+        <div><dt><span lang="en">Progress</span><span lang="pl">Postęp</span></dt><dd><span lang="en">One save file, on the phone</span><span lang="pl">Jeden plik zapisu, na telefonie</span></dd></div>
+        <div><dt><span lang="en">Cloud backup</span><span lang="pl">Kopia w chmurze</span></dt><dd><span lang="en">Switched off</span><span lang="pl">Wyłączona</span></dd></div>
+        <div><dt><span lang="en">Permissions</span><span lang="pl">Uprawnienia</span></dt><dd><span lang="en">Vibration only</span><span lang="pl">Tylko wibracje</span></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="perm" data-reveal style="margin-top:clamp(56px,7vw,104px)">
+      <div>
+        <code>VIBRATE</code>
+        <h3 class="h3"><span lang="en">Small bumps you feel</span><span lang="pl">Drobne stuknięcia</span></h3>
+        <ul>
+          <li><span lang="en">A short vibration when a cat lands, purrs or is petted</span><span lang="pl">Krótka wibracja, gdy kot ląduje, mruczy albo jest głaskany</span></li>
+          <li><span lang="en">One switch in Settings turns it off</span><span lang="pl">Jeden przełącznik w ustawieniach ją wyłącza</span></li>
+          <li class="no"><span lang="en">Reads nothing from the phone</span><span lang="pl">Niczego nie odczytuje z telefonu</span></li>
+        </ul>
+      </div>
+      <div>
+        <code>INTERNET</code>
+        <h3 class="h3"><span lang="en">Not requested</span><span lang="pl">Nie wymagane</span></h3>
+        <ul>
+          <li><span lang="en">Everything the game needs is inside the app</span><span lang="pl">Wszystko, czego gra potrzebuje, jest w aplikacji</span></li>
+          <li class="no"><span lang="en">No server, no account, no sign-in</span><span lang="pl">Bez serwera, konta i logowania</span></li>
+          <li class="no"><span lang="en">Plays the same in airplane mode</span><span lang="pl">Działa tak samo w trybie samolotowym</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-links" style="margin-top:clamp(40px,5vw,72px)" data-reveal>
+      <a href="privacy-policy/">
+        <span class="mono-label">v1.0 / 09.12.2026</span>
+        <span class="h3"><span><span lang="en">Privacy policy</span><span lang="pl">Polityka prywatności</span></span><i>&#8599;</i></span>
+      </a>
+      <a href="terms/">
+        <span class="mono-label">v1.0 / 09.12.2026</span>
+        <span class="h3"><span><span lang="en">Terms of use</span><span lang="pl">Warunki korzystania</span></span><i>&#8599;</i></span>
+      </a>
+      <a href="mailto:{{MAIL}}">
+        <span class="mono-label">{{MAIL}}</span>
+        <span class="h3"><span><span lang="en">Ask a question</span><span lang="pl">Zadaj pytanie</span></span><i>&#8599;</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FINAL ============================ -->
+<section class="section fv-final">
+  <canvas class="fv-rain" aria-hidden="true"></canvas>
+  <div class="wrap final">
+    <p class="h-display" data-wipe style="font-size:clamp(44px,8.4vw,150px)"><span lang="en">In every<br><span class="acc-text">life.</span></span><span lang="pl">W każdym<br><span class="acc-text">życiu.</span></span></p>
+    <p class="lede" data-reveal><span lang="en">Forever is in development for Android. Want to know when it reaches Google Play? Send one line.</span><span lang="pl">Forever powstaje na Androida. Chcesz wiedzieć, kiedy trafi do Google Play? Napisz jedno zdanie.</span></p>
+    <div class="btn-row" data-reveal>
+      <a class="btn btn--solid" href="mailto:{{MAIL}}?subject=Forever"><span class="t"><span lang="en">Notify me</span><span lang="pl">Powiadom mnie</span></span><span class="g" aria-hidden="true"><i>@</i></span></a>
+      <a class="btn btn--ghost" href="#main"><span class="t"><span lang="en">Back to the rooftop</span><span lang="pl">Wróć na dach</span></span><span class="g" aria-hidden="true"><i>&#8593;</i></span></a>
+    </div>
+  </div>
+</section>
